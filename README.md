@@ -69,7 +69,7 @@ npx eas-cli@latest submit --platform ios
 npx eas-cli@latest submit --platform android
 ```
 
-The app icon (a hammer) is in `assets/`. Its source drawing is `assets/source/hammer-icon.svg`, and `assets/source/make_icons.py` regenerates the SVG variants. Change `com.mijale.app` in `app.json` if you use a different bundle ID.
+The app icon (a hammer) is in `assets/`. Its source drawing is `assets/source/hammer-icon.svg`, and `assets/source/make_icons.py` writes an SVG for each icon size. Change `com.mijale.app` in `app.json` if you use a different bundle ID.
 
 ## Project layout
 
