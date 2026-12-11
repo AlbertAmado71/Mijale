@@ -1,47 +1,47 @@
 # Store listing text
 
-Paste these into App Store Connect and Google Play Console. Spanish (Mexico) is the primary language; English (U.S.) is the second localization. Character limits were checked by `store/check_limits.py`.
+Paste these into App Store Connect and Google Play Console. Spanish is the primary language, written in neutral Latin American Spanish. In App Store Connect choose **Spanish (Mexico)** (Apple's only Latin American Spanish option); in Google Play choose **Spanish (Latin America) – es-419**. English (U.S.) is the second localization. Character limits were checked by `store/check_limits.py`.
 
 ---
 
-## Español (México)
+## Español (Latinoamérica)
 
 **App name** (App Store ≤30, Google Play ≤30)
-MiJale: Cotizaciones y Jale
+MiJale: Cotizaciones y Trabajo
 
 **Subtitle** (App Store ≤30)
 Tus cotizaciones, en inglés
 
 **Short description** (Google Play ≤80)
-Cotizaciones bien hechas, traducidas al inglés, y jale cerca de ti.
+Cotizaciones profesionales traducidas al inglés y trabajo cerca de ti.
 
 **Promotional text** (App Store ≤170)
-Haz tus cotizaciones en español y mándale a tu cliente un PDF profesional en inglés. Publica vacantes o encuentra jale por tu zona. 14 días gratis.
+Haz tus cotizaciones en español y envíale a tu cliente un PDF profesional en inglés. Publica vacantes o encuentra trabajo en tu zona. 14 días gratis.
 
 **Keywords** (App Store ≤100, separadas por comas, sin espacios)
-cotizacion,contratista,jale,chamba,trabajo,traductor,pintura,tablaroca,techos,jardineria
+cotizacion,presupuesto,contratista,trabajo,empleo,traductor,pintura,construccion,techos,jardineria
 
 **Description** (≤4000)
-MiJale es la app para contratistas y trabajadores mexicanos y latinos en Estados Unidos. Tú trabaja en tu idioma; MiJale se encarga de hablarle a tus clientes en inglés.
+MiJale es la app para contratistas y trabajadores hispanos en Estados Unidos. Tú trabaja en tu idioma; MiJale se encarga de hablarles a tus clientes en inglés.
 
 PARA CONTRATISTAS
-• Haz cotizaciones profesionales en minutos: cliente, trabajo a realizar, conceptos, tax y condiciones.
-• Escríbela en español y MiJale la traduce al inglés solita, con las palabras correctas del oficio. Antes de mandarla puedes revisar y corregir la traducción.
-• Mándale a tu cliente un PDF profesional con los datos de tu negocio, en inglés o en los dos idiomas.
-• Lleva el control de cada cotización: borrador, mandada, aceptada o rechazada.
-• ¿Te faltan manos? Publica vacantes con pago, ubicación y fecha de inicio. El anuncio se traduce solo para que cualquier trabajador lo entienda.
-• Recibe solicitudes y llámale o mándale mensaje al trabajador con un solo toque.
+• Haz cotizaciones profesionales en minutos: cliente, trabajo a realizar, conceptos, impuesto (tax) y condiciones.
+• Escríbela en español y MiJale la traduce al inglés automáticamente, con los términos correctos de cada oficio. Antes de enviarla puedes revisar y corregir la traducción.
+• Envíale a tu cliente un PDF profesional con los datos de tu negocio, en inglés o en los dos idiomas.
+• Lleva el control de cada cotización: borrador, enviada, aceptada o rechazada.
+• ¿Necesitas más trabajadores? Publica vacantes con pago, ubicación y fecha de inicio. El anuncio se traduce automáticamente para que cualquier trabajador lo entienda.
+• Recibe solicitudes y llama o envía un mensaje al trabajador con un solo toque.
 
 PARA TRABAJADORES
-• Encuentra jale cerca de ti, de 10 a 100 millas, o busca por ciudad y código postal.
-• Filtra por oficio: pintura, tablaroca, techos, concreto, plomería, electricidad, jardinería, limpieza y más.
+• Encuentra trabajo cerca de ti, de 10 a 100 millas, o busca por ciudad y código postal.
+• Filtra por oficio: pintura, drywall, techos, concreto, plomería, electricidad, jardinería, limpieza y más.
 • Lee cada vacante en español, aunque la hayan publicado en inglés.
-• Pide el jale con un mensaje; MiJale se lo traduce al contratista.
+• Solicita el trabajo con un mensaje; MiJale se lo traduce al contratista.
 
 PRUEBA GRATIS
-Usa todo gratis por 14 días, sin tarjeta. Después escoge el plan mensual o anual, para contratistas o para trabajadores.
+Usa todas las funciones gratis por 14 días, sin tarjeta. Después elige el plan mensual o anual, para contratistas o para trabajadores.
 
-Suscripciones: el pago se cobra a tu cuenta de Apple o Google cuando confirmas la compra. La suscripción se renueva sola, a menos que la canceles por lo menos 24 horas antes de que termine el periodo. Puedes administrarla o cancelarla en la configuración de tu cuenta de la tienda.
+Suscripciones: el pago se cobra a tu cuenta de Apple o Google cuando confirmas la compra. La suscripción se renueva automáticamente, a menos que la canceles por lo menos 24 horas antes de que termine el periodo. Puedes administrarla o cancelarla en la configuración de tu cuenta de la tienda.
 
 Términos de uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacidad: https://github.com/AlbertAmado71/Mijale/blob/main/PRIVACY.md

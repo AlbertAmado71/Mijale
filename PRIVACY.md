@@ -34,20 +34,20 @@ MiJale helps contractors write translated quotes and post job openings, and help
 
 ## Español
 
-MiJale les ayuda a los contratistas a hacer cotizaciones traducidas y publicar vacantes, y a los trabajadores a encontrar jale. Esta política explica qué datos recopilamos y para qué.
+MiJale les ayuda a los contratistas a hacer cotizaciones traducidas y publicar vacantes, y a los trabajadores a encontrar trabajo. Esta política explica qué datos recopilamos y para qué.
 
 **Qué recopilamos**
 - **Datos de la cuenta:** nombre, correo electrónico, contraseña (guardada cifrada por nuestro proveedor), rol (contratista o trabajador) e idioma.
-- **Datos de perfil que decides agregar:** celular, nombre del negocio, número de licencia, ciudad, código postal y oficios.
-- **Contenido que creas:** cotizaciones, incluidos los datos del cliente que escribas (nombre, celular, correo, dirección de la obra); vacantes, con su ubicación y celular de contacto; y solicitudes de trabajo con sus mensajes.
-- **Ubicación:** con tu permiso, usamos la ubicación de tu celular para buscar trabajos cercanos y llenar la dirección de una vacante. La ubicación de una vacante se guarda con ella. Tu ubicación al buscar no se guarda.
+- **Datos de perfil que decides agregar:** teléfono, nombre del negocio, número de licencia, ciudad, código postal y oficios.
+- **Contenido que creas:** cotizaciones, incluidos los datos del cliente que escribas (nombre, teléfono, correo, dirección de la obra); vacantes, con su ubicación y teléfono de contacto; y solicitudes de trabajo con sus mensajes.
+- **Ubicación:** con tu permiso, usamos la ubicación de tu teléfono para buscar trabajos cercanos y llenar la dirección de una vacante. La ubicación de una vacante se guarda con ella. Tu ubicación al buscar no se guarda.
 - **Estado de la suscripción:** si tienes una suscripción activa, información que Apple o Google nos envían a través de nuestro proveedor de suscripciones. No recibimos los datos de tu tarjeta.
 
 **Para qué los usamos:** para que la app funcione: tu cuenta, cotizaciones, PDF, vacantes y solicitudes, la búsqueda por distancia, la traducción de textos y la revisión de tu prueba gratis y suscripción. No vendemos tus datos, no los usamos para publicidad y no te rastreamos en otras apps o sitios.
 
 **Quién los ve**
-- Las vacantes (excepto el teléfono de contacto) son visibles para los usuarios registrados. El celular sólo lo ven usuarios con prueba gratis o suscripción activa.
-- Tus solicitudes, con tu nombre, celular y mensaje, las ve el contratista que publicó la vacante.
+- Las vacantes (excepto el teléfono de contacto) son visibles para los usuarios registrados. El teléfono sólo lo ven usuarios con prueba gratis o suscripción activa.
+- Tus solicitudes, con tu nombre, teléfono y mensaje, las ve el contratista que publicó la vacante.
 - Tus cotizaciones sólo las ves tú, hasta que tú compartas el PDF.
 
 **Proveedores:** Supabase (servidores y base de datos), Anthropic (traducción automática; el texto a traducir se envía para procesarlo), RevenueCat (suscripciones), y Apple y Google (pagos).

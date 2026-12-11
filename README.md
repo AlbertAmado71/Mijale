@@ -40,7 +40,7 @@ supabase secrets set ANTHROPIC_API_KEY=sk-ant-...
 supabase functions deploy translate
 ```
 
-`supabase/functions/translate` translates every text in a quote or job posting in a single request to `claude-opus-5-5`, with instructions specific to construction terms (e.g. *tablaroca* → drywall, *anticipo* → deposit). Spanish output is written the way Mexican tradespeople in the US talk. It keeps numbers, prices, names and addresses unchanged. It only serves signed-in users with an active trial or subscription. If the service can't be reached, the app falls back to the built-in word list so the contractor isn't blocked. The contractor can always edit the translation before saving.
+`supabase/functions/translate` translates every text in a quote or job posting in a single request to `claude-opus-5-5`, with instructions specific to construction terms (e.g. *tablaroca* → drywall, *anticipo* → deposit). Spanish output is neutral Latin American Spanish, without regional slang, so Hispanics from any country understand it. It keeps numbers, prices, names and addresses unchanged. It only serves signed-in users with an active trial or subscription. If the service can't be reached, the app falls back to the built-in word list so the contractor isn't blocked. The contractor can always edit the translation before saving.
 
 ### 3. Subscriptions (RevenueCat → App Store / Google Play)
 
@@ -63,7 +63,7 @@ The free trial is managed by the app and the database (14 days from sign-up, no 
 
 ### 4. Build and publish
 
-Follow **`store/README.md`**. It covers the developer accounts, EAS builds, the store listings (Mexican Spanish and English), screenshots, privacy forms and notes for App Review. All the store assets are in `store/`.
+Follow **`store/README.md`**. It covers the developer accounts, EAS builds, the store listings (Latin American Spanish and English), screenshots, privacy forms and notes for App Review. All the store assets are in `store/`.
 
 The app icon (an illustrated framing hammer) is in `assets/`. Its source drawing is `assets/source/hammer-icon.svg`, and `assets/source/make_icons.py` writes an SVG for each icon size.
 

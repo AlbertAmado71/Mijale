@@ -73,7 +73,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "MiJale usa tu ubicación para enseñarte jales cerca de ti y ubicar tus vacantes. / MiJale uses your location to show nearby jobs and place your job postings."
+          "locationWhenInUsePermission": "MiJale usa tu ubicación para mostrarte trabajos cerca de ti y ubicar tus vacantes. / MiJale uses your location to show nearby jobs and place your job postings."
         }
       ]
     ],

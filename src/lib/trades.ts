@@ -8,7 +8,7 @@ export const TRADES: { key: string; es: string; en: string }[] = [
   { key: 'concrete', es: 'Concreto', en: 'Concrete' },
   { key: 'framing', es: 'Carpintería / Framing', en: 'Carpentry / Framing' },
   { key: 'flooring', es: 'Pisos', en: 'Flooring' },
-  { key: 'tile', es: 'Azulejo y loseta', en: 'Tile' },
+  { key: 'tile', es: 'Azulejo / Cerámica', en: 'Tile' },
   { key: 'plumbing', es: 'Plomería', en: 'Plumbing' },
   { key: 'electrical', es: 'Electricidad', en: 'Electrical' },
   { key: 'hvac', es: 'Aire acondicionado y calefacción', en: 'HVAC' },
