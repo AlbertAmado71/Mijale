@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import React from 'react';
 import {
   ActivityIndicator,
+  Linking,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -16,6 +17,7 @@ import {
 } from 'react-native';
 import { useApp } from '../context/AppContext';
 import { useSubscription } from '../context/SubscriptionContext';
+import { config } from '../lib/config';
 import { TRADES } from '../lib/trades';
 import { colors, radius, spacing } from '../lib/theme';
 
@@ -212,6 +214,27 @@ export function TrialBanner() {
       <Text style={styles.bannerText}>{over ? t.trialOver : t.trialActive(trialDaysLeft)}</Text>
       <Text style={[styles.bannerText, { fontWeight: '800', flexGrow: 0 }]}>{t.subscribe} ›</Text>
     </Pressable>
+  );
+}
+
+/** Terms of Use and Privacy Policy links (required on subscription screens by the App Store). */
+export function LegalLinks() {
+  const { t } = useApp();
+  const link = { color: colors.muted, fontSize: 12, textDecorationLine: 'underline' as const };
+  return (
+    <View style={{ flexDirection: 'row', justifyContent: 'center', gap: spacing.lg, marginTop: spacing.md }}>
+      <Text style={link} onPress={() => Linking.openURL(config.termsUrl)}>
+        {t.terms}
+      </Text>
+      <Text style={link} onPress={() => Linking.openURL(config.privacyUrl)}>
+        {t.privacy}
+      </Text>
+      {config.supportEmail ? (
+        <Text style={link} onPress={() => Linking.openURL(`mailto:${config.supportEmail}`)}>
+          {t.support}
+        </Text>
+      ) : null}
+    </View>
   );
 }
 

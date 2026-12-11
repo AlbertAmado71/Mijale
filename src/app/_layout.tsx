@@ -1,8 +1,10 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { Text, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AppProvider, useApp } from '../context/AppContext';
 import { SubscriptionProvider } from '../context/SubscriptionContext';
+import { isMisconfiguredRelease } from '../lib/config';
 import { colors } from '../lib/theme';
 
 function RootStack() {
@@ -29,13 +31,22 @@ function RootStack() {
   );
 }
 
+function Misconfigured() {
+  const { t } = useApp();
+  return (
+    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 32, backgroundColor: colors.bg }}>
+      <Text style={{ fontSize: 16, textAlign: 'center', color: colors.text }}>{t.misconfigured}</Text>
+    </View>
+  );
+}
+
 export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <AppProvider>
         <SubscriptionProvider>
           <StatusBar style="dark" />
-          <RootStack />
+          {isMisconfiguredRelease ? <Misconfigured /> : <RootStack />}
         </SubscriptionProvider>
       </AppProvider>
     </SafeAreaProvider>

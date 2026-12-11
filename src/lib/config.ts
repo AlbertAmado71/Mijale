@@ -11,7 +11,21 @@ export const config = {
       : env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY ?? '',
   /** RevenueCat entitlement identifier that unlocks the app. */
   entitlementId: env.EXPO_PUBLIC_REVENUECAT_ENTITLEMENT ?? 'pro',
+  /** 'production' in store builds (set in eas.json). */
+  appEnv: env.EXPO_PUBLIC_APP_ENV ?? 'development',
+  privacyUrl:
+    env.EXPO_PUBLIC_PRIVACY_URL ?? 'https://github.com/AlbertAmado71/Mijale/blob/main/PRIVACY.md',
+  /** Apple's standard EULA unless you publish your own terms. */
+  termsUrl:
+    env.EXPO_PUBLIC_TERMS_URL ?? 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',
+  supportEmail: env.EXPO_PUBLIC_SUPPORT_EMAIL ?? '',
 };
 
 /** Without Supabase credentials the app runs fully on-device (demo mode). */
 export const isDemoMode = !config.supabaseUrl || !config.supabaseAnonKey;
+
+/**
+ * A store build must never fall back to demo mode (fake accounts and simulated purchases).
+ * When this is true the app shows a configuration error instead of running.
+ */
+export const isMisconfiguredRelease = config.appEnv === 'production' && isDemoMode;

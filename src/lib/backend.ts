@@ -25,6 +25,8 @@ export interface Backend {
   signUp(input: SignUpInput): Promise<{ needsConfirmation: boolean }>;
   signIn(email: string, password: string): Promise<void>;
   signOut(): Promise<void>;
+  /** Permanently deletes the signed-in user's account and all their data. */
+  deleteAccount(): Promise<void>;
 
   getProfile(userId: string): Promise<Profile | null>;
   updateProfile(userId: string, patch: Partial<Profile>): Promise<Profile>;
@@ -102,6 +104,10 @@ function createSupabaseBackend(): Backend {
       if (error) throw new Error(error.message);
     },
     async signOut() {
+      await sb.auth.signOut();
+    },
+    async deleteAccount() {
+      check(await sb.rpc('delete_my_account'));
       await sb.auth.signOut();
     },
 
@@ -390,6 +396,20 @@ function createDemoBackend(): Backend {
     },
     async signOut() {
       const db = await load();
+      db.session = null;
+      await persist();
+      emit(null);
+    },
+    async deleteAccount() {
+      const db = await load();
+      const id = db.session;
+      if (!id) return;
+      const myJobs = new Set(db.jobs.filter((j) => j.owner_id === id).map((j) => j.id));
+      db.users = db.users.filter((u) => u.id !== id);
+      db.profiles = db.profiles.filter((p) => p.id !== id);
+      db.quotes = db.quotes.filter((q) => q.owner_id !== id);
+      db.jobs = db.jobs.filter((j) => j.owner_id !== id);
+      db.applications = db.applications.filter((a) => a.worker_id !== id && !myJobs.has(a.job_id));
       db.session = null;
       await persist();
       emit(null);

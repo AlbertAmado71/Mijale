@@ -48,7 +48,7 @@ const PDF_LABELS: Record<Lang, Record<string, string>> = {
     date: 'Fecha',
     validUntil: 'Válida hasta',
     preparedFor: 'Preparada para',
-    jobSite: 'Lugar del trabajo',
+    jobSite: 'Dirección de la obra',
     scope: 'Trabajo a realizar',
     desc: 'Descripción',
     qty: 'Cant.',
@@ -56,7 +56,7 @@ const PDF_LABELS: Record<Lang, Record<string, string>> = {
     amount: 'Importe',
     notes: 'Notas y condiciones',
     license: 'Licencia',
-    sign: 'Aceptación del cliente (firma y fecha)',
+    sign: 'Acepto (firma y fecha del cliente)',
   },
 };
 

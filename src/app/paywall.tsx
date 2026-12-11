@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Button, Muted } from '../components/ui';
+import { Button, LegalLinks, Muted } from '../components/ui';
 import { useApp } from '../context/AppContext';
 import { useSubscription, type Plan } from '../context/SubscriptionContext';
 import { colors, radius, spacing } from '../lib/theme';
@@ -104,6 +104,7 @@ export default function Paywall() {
           }}
         />
         <Button title={t.notNow} variant="ghost" onPress={close} />
+        <LegalLinks />
       </ScrollView>
     </SafeAreaView>
   );

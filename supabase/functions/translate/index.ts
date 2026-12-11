@@ -4,7 +4,7 @@
 import Anthropic from 'npm:@anthropic-ai/sdk';
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
-const LANGS: Record<string, string> = { es: 'Spanish (US Latino)', en: 'American English' };
+const LANGS: Record<string, string> = { es: 'Mexican Spanish, the way Mexican tradespeople in the US talk (use "tú", everyday words like "celular", "recámara", "tablaroca", "loseta"; keep it clear and respectful, no heavy slang in quotes)', en: 'American English' };
 
 const CONTEXT: Record<string, string> = {
   quote:

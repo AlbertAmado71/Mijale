@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Alert, Text, View } from 'react-native';
-import { Button, Card, Chip, Field, H2, Muted, Screen, Segmented } from '../../components/ui';
+import { Button, Card, Chip, Field, H2, LegalLinks, Muted, Screen, Segmented } from '../../components/ui';
 import { useApp } from '../../context/AppContext';
 import { useSubscription } from '../../context/SubscriptionContext';
 import { backend } from '../../lib/backend';
@@ -128,6 +128,27 @@ export default function ProfileTab() {
         onPress={() => void backend.signOut()}
         style={{ marginTop: spacing.lg }}
       />
+      <Button
+        title={t.deleteAccount}
+        variant="ghost"
+        onPress={() =>
+          Alert.alert(t.deleteAccount, t.deleteAccountConfirm, [
+            { text: t.cancel, style: 'cancel' },
+            {
+              text: t.deleteAccount,
+              style: 'destructive',
+              onPress: async () => {
+                try {
+                  await backend.deleteAccount();
+                } catch (e) {
+                  Alert.alert(t.error, (e as Error).message);
+                }
+              },
+            },
+          ])
+        }
+      />
+      <LegalLinks />
     </Screen>
   );
 }

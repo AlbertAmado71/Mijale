@@ -42,3 +42,7 @@ yarn-error.*
 
 # secrets
 .env
+
+# store credentials
+google-service-account.json
+*.p8
