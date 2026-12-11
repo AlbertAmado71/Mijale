@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<rect width="1024" height="1024" rx="0" fill="#C2410C"/><g transform="translate(-76.79999999999995 -76.79999999999995) scale(1.15)">
+  <g transform="translate(51 85) rotate(-38 512 512) translate(38 -43)">
+    <!-- handle -->
+    <rect x="466" y="372" width="92" height="520" rx="40" fill="#FFF7ED"/>
+    <!-- grip wrap -->
+    <rect x="458" y="660" width="108" height="236" rx="48" fill="#FDBA74"/>
+    <g stroke="#FFF7ED" stroke-width="10" stroke-linecap="round" opacity=".55"><line x1="472" y1="712" x2="552" y2="696"/><line x1="472" y1="762" x2="552" y2="746"/><line x1="472" y1="812" x2="552" y2="796"/></g>
+    <!-- head: neck + striking face -->
+    <rect x="430" y="246" width="250" height="138" rx="22" fill="#1C1917"/>
+    <rect x="640" y="214" width="112" height="202" rx="26" fill="#1C1917"/>
+    <!-- claw -->
+    <path d="M 452 246 L 452 384 C 380 384 300 400 236 456 C 220 470 196 462 200 440
+             C 210 380 260 330 330 320 C 300 316 262 300 246 276 C 236 260 248 244 268 246 Z"
+          fill="#1C1917"/>
+    <rect x="660" y="236" width="20" height="158" rx="10" fill="#57534E"/><rect x="452" y="264" width="170" height="16" rx="8" fill="#57534E"/>
+  </g></g></svg>

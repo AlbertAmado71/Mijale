@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button, Muted, Segmented } from '../../components/ui';
 import { useApp } from '../../context/AppContext';
@@ -29,6 +29,7 @@ export default function Welcome() {
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }}>
       <View style={{ flex: 1, padding: spacing.xl }}>
         <View style={s.hero}>
+          <Image source={require('../../../assets/icon.png')} style={s.mark} accessibilityIgnoresInvertColors />
           <Text style={s.logo}>
             Mi<Text style={{ color: colors.primary }}>Jale</Text>
           </Text>
@@ -67,6 +68,7 @@ export default function Welcome() {
 
 const s = StyleSheet.create({
   hero: { alignItems: 'center', marginTop: spacing.xl, marginBottom: spacing.xxl },
+  mark: { width: 88, height: 88, borderRadius: 22, marginBottom: spacing.md },
   logo: { fontSize: 48, fontWeight: '900', color: colors.text, letterSpacing: -1 },
   tagline: { fontSize: 16, color: colors.muted, textAlign: 'center', marginTop: spacing.sm },
   label: { fontWeight: '700', color: colors.text, marginBottom: spacing.sm, fontSize: 15 },
