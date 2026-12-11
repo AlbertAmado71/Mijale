@@ -1,0 +1,100 @@
+export type Lang = 'es' | 'en';
+export type Role = 'contractor' | 'worker';
+
+export interface Profile {
+  id: string;
+  email: string;
+  full_name: string;
+  role: Role;
+  language: Lang;
+  phone: string;
+  business_name: string;
+  license_number: string;
+  trades: string[];
+  city: string;
+  zip: string;
+  created_at: string;
+  /** End of the free trial (ISO). Set by the server on sign-up. */
+  trial_ends_at: string;
+  /** Paid access until this date (ISO). Maintained by the RevenueCat webhook. */
+  pro_until: string | null;
+}
+
+export interface LineItem {
+  id: string;
+  description: string;
+  description_tr: string;
+  qty: number;
+  unit_price: number;
+}
+
+export type QuoteStatus = 'draft' | 'sent' | 'accepted' | 'declined';
+
+export interface Quote {
+  id: string;
+  owner_id: string;
+  quote_number: number;
+  customer_name: string;
+  customer_email: string;
+  customer_phone: string;
+  job_address: string;
+  title: string;
+  title_tr: string;
+  notes: string;
+  notes_tr: string;
+  items: LineItem[];
+  tax_rate: number;
+  valid_days: number;
+  /** Language the contractor wrote in. */
+  source_lang: Lang;
+  /** Language the customer reads. */
+  target_lang: Lang;
+  status: QuoteStatus;
+  created_at: string;
+}
+
+export type PayType = 'hour' | 'day' | 'job';
+
+export interface Job {
+  id: string;
+  owner_id: string;
+  owner_name: string;
+  title: string;
+  title_tr: string;
+  description: string;
+  description_tr: string;
+  source_lang: Lang;
+  trade: string;
+  pay_rate: number;
+  pay_type: PayType;
+  city: string;
+  state: string;
+  zip: string;
+  lat: number | null;
+  lng: number | null;
+  start_date: string;
+  status: 'open' | 'closed';
+  created_at: string;
+  /** Present on search results. */
+  distance_miles?: number | null;
+}
+
+export interface Application {
+  id: string;
+  job_id: string;
+  worker_id: string;
+  worker_name: string;
+  worker_phone: string;
+  message: string;
+  message_tr: string;
+  source_lang: Lang;
+  created_at: string;
+}
+
+export interface JobSearch {
+  lat?: number | null;
+  lng?: number | null;
+  radiusMiles: number;
+  text?: string;
+  trade?: string | null;
+}
