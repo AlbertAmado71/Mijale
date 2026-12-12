@@ -9,7 +9,7 @@
       "env": {
         "EXPO_PUBLIC_SUPABASE_URL": "https://fuyylitwtwhvvlakbcpr.supabase.co",
         "EXPO_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ1eXlsaXR3dHdodnZsYWtiY3ByIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5NTk4NDYsImV4cCI6MjExMjUzNTg0Nn0.P_6bU_5bm0vFrtVb6Ap7vkjD7CN90b3-GrKxKn3gFLk",
-        "EXPO_PUBLIC_REVENUECAT_ENTITLEMENT": "pro"
+        "EXPO_PUBLIC_REVENUECAT_ENTITLEMENT": "mijale_pro"
       }
     },
     "development": {
@@ -18,7 +18,9 @@
       "distribution": "internal",
       "environment": "development",
       "env": {
-        "EXPO_PUBLIC_APP_ENV": "development"
+        "EXPO_PUBLIC_APP_ENV": "development",
+        "EXPO_PUBLIC_REVENUECAT_IOS_KEY": "test_EprxGGJBEPOEXZGgDtPDeWnyRCb",
+        "EXPO_PUBLIC_REVENUECAT_ANDROID_KEY": "test_EprxGGJBEPOEXZGgDtPDeWnyRCb"
       }
     },
     "preview": {
@@ -26,7 +28,9 @@
       "distribution": "internal",
       "environment": "preview",
       "env": {
-        "EXPO_PUBLIC_APP_ENV": "preview"
+        "EXPO_PUBLIC_APP_ENV": "preview",
+        "EXPO_PUBLIC_REVENUECAT_IOS_KEY": "test_EprxGGJBEPOEXZGgDtPDeWnyRCb",
+        "EXPO_PUBLIC_REVENUECAT_ANDROID_KEY": "test_EprxGGJBEPOEXZGgDtPDeWnyRCb"
       },
       "android": {
         "buildType": "apk"

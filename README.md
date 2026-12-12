@@ -49,7 +49,7 @@ supabase functions deploy translate
    - `worker_monthly`, `worker_yearly`
 2. In RevenueCat:
    - add both apps (bundle ID / package `com.mijale.app`);
-   - create the entitlement **`pro`** and attach all 4 products;
+   - create the entitlement **`mijale_pro`** and attach all 4 products;
    - create two **offerings** named **`contractor`** and **`worker`**, each with a Monthly and an Annual package. The app shows the offering that matches the user's role.
 3. Put the public SDK keys into `.env` (`EXPO_PUBLIC_REVENUECAT_IOS_KEY`, `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY`).
 4. Server sync: deploy the webhook and point RevenueCat at it.

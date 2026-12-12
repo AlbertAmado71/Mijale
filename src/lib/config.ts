@@ -10,7 +10,7 @@ export const config = {
       ? env.EXPO_PUBLIC_REVENUECAT_IOS_KEY ?? ''
       : env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY ?? '',
   /** RevenueCat entitlement identifier that unlocks the app. */
-  entitlementId: env.EXPO_PUBLIC_REVENUECAT_ENTITLEMENT ?? 'pro',
+  entitlementId: env.EXPO_PUBLIC_REVENUECAT_ENTITLEMENT ?? 'mijale_pro',
   /** 'production' in store builds (set in eas.json). */
   appEnv: env.EXPO_PUBLIC_APP_ENV ?? 'development',
   privacyUrl:
