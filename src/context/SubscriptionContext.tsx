@@ -119,7 +119,13 @@ export function SubscriptionProvider({ children }: { children: React.ReactNode }
     async (plan: Plan) => {
       if (!userId) return false;
       if (!plan.pkg) {
-        await backend.demoGrantPro?.(userId, plan.period === 'yearly' ? 365 : 30);
+        // No store products (RevenueCat not set up): only demo mode may simulate a purchase.
+        if (!backend.demoGrantPro) {
+          throw new Error(
+            'Las suscripciones aún no están disponibles. / Subscriptions are not available yet.',
+          );
+        }
+        await backend.demoGrantPro(userId, plan.period === 'yearly' ? 365 : 30);
         await refreshProfile();
         return true;
       }
