@@ -5,7 +5,12 @@
   },
   "build": {
     "base": {
-      "node": "22.23.5"
+      "node": "22.23.5",
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://fuyylitwtwhvvlakbcpr.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ1eXlsaXR3dHdodnZsYWtiY3ByIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5NTk4NDYsImV4cCI6MjExMjUzNTg0Nn0.P_6bU_5bm0vFrtVb6Ap7vkjD7CN90b3-GrKxKn3gFLk",
+        "EXPO_PUBLIC_REVENUECAT_ENTITLEMENT": "pro"
+      }
     },
     "development": {
       "extends": "base",
