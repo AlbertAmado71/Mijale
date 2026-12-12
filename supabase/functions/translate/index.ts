@@ -89,7 +89,7 @@ Deno.serve(async (req) => {
     if (e instanceof Anthropic.RateLimitError) return json({ error: 'rate_limited' }, 429);
     if (e instanceof Anthropic.APIError) {
       console.error('Anthropic API error', e.status, e.message);
-      return json({ error: 'translation_failed' }, 502);
+      return json({ error: 'translation_failed', upstream_status: e.status ?? null }, 502);
     }
     console.error(e);
     return json({ error: 'translation_failed' }, 500);
