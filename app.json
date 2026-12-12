@@ -81,6 +81,12 @@
     "experiments": {
       "typedRoutes": true
     },
-    "description": "Cotizaciones profesionales traducidas y bolsa de trabajo para contratistas y trabajadores hispanos. / Translated professional quotes and a job board for Hispanic contractors and workers."
+    "description": "Cotizaciones profesionales traducidas y bolsa de trabajo para contratistas y trabajadores hispanos. / Translated professional quotes and a job board for Hispanic contractors and workers.",
+    "extra": {
+      "eas": {
+        "projectId": "d2066895-3293-4a55-9cde-cc76867d0e8e"
+      }
+    },
+    "owner": "alberto2019"
   }
 }
