@@ -31,7 +31,7 @@ const Ctx = createContext<SubState | null>(null);
 /** Demo-mode prices shown when RevenueCat is not configured. */
 const DEMO_PRICES = {
   contractor: { monthly: '$19.99', yearly: '$179.99' },
-  worker: { monthly: '$7.99', yearly: '$39.99' },
+  worker: { monthly: '$7.99', yearly: '$69.99' },
 };
 
 const rcEnabled = !!config.revenueCatKey && Platform.OS !== 'web';
