@@ -4,7 +4,7 @@ _Last updated / Última actualización: December 11, 2026_
 
 > **Draft for the app owner to review.** Fill in the bracketed details and have it checked before publishing. It describes what the app does as built.
 
-**Owner / Responsable:** [Your name or company], [contact email]
+**Owner / Responsable:** Armando M, [contact email]
 
 ## English
 
