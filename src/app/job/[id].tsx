@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, Alert, Linking, Text, View } from 'react-native';
@@ -9,7 +9,7 @@ import { useSubscription } from '../../context/SubscriptionContext';
 import { backend } from '../../lib/backend';
 import { money, otherLang } from '../../lib/i18n';
 import { colors, spacing } from '../../lib/theme';
-import { tradeLabel } from '../../lib/trades';
+import { tradeIcon, tradeLabel } from '../../lib/trades';
 import type { Application, Job } from '../../lib/types';
 
 export default function JobDetail() {
@@ -86,6 +86,23 @@ export default function JobDetail() {
   return (
     <Screen>
       <Stack.Screen options={{ title: tradeLabel(job.trade, lang) }} />
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginBottom: spacing.sm }}>
+        <View
+          style={{
+            width: 44,
+            height: 44,
+            borderRadius: 22,
+            backgroundColor: colors.primarySoft,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <MaterialCommunityIcons name={tradeIcon(job.trade)} size={24} color={colors.primary} />
+        </View>
+        <Text style={{ color: colors.primary, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.5 }}>
+          {tradeLabel(job.trade, lang)}
+        </Text>
+      </View>
       <Text style={{ fontSize: 24, fontWeight: '800', color: colors.text }}>{title}</Text>
       <Muted style={{ marginTop: 4 }}>
         {t.postedBy} {job.owner_name}

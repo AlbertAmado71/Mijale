@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import React from 'react';
 import {
@@ -18,7 +18,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { useSubscription } from '../context/SubscriptionContext';
 import { config } from '../lib/config';
-import { TRADES } from '../lib/trades';
+import { TRADES, type TradeIconName } from '../lib/trades';
 import { colors, radius, spacing } from '../lib/theme';
 
 export function Screen({
@@ -134,16 +134,20 @@ export function Chip({
   label,
   active,
   onPress,
+  icon,
 }: {
   label: string;
   active?: boolean;
   onPress?: () => void;
+  /** Optional trade icon shown before the label. */
+  icon?: TradeIconName;
 }) {
   return (
     <Pressable
       onPress={onPress}
       style={[styles.chip, active && { backgroundColor: colors.primary, borderColor: colors.primary }]}
     >
+      {icon && <MaterialCommunityIcons name={icon} size={16} color={active ? '#fff' : colors.primary} />}
       <Text style={[styles.chipText, active && { color: '#fff' }]}>{label}</Text>
     </Pressable>
   );
@@ -194,7 +198,7 @@ export function TradePicker({
     >
       {allowAll && <Chip label={t.allTrades} active={!value} onPress={() => onChange(null)} />}
       {TRADES.map((tr) => (
-        <Chip key={tr.key} label={tr[lang]} active={value === tr.key} onPress={() => onChange(tr.key)} />
+        <Chip key={tr.key} icon={tr.icon} label={tr[lang]} active={value === tr.key} onPress={() => onChange(tr.key)} />
       ))}
     </ScrollView>
   );
@@ -288,6 +292,9 @@ export const styles = StyleSheet.create({
     borderColor: colors.border,
     backgroundColor: colors.card,
     marginRight: spacing.sm,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
   },
   chipText: { color: colors.text, fontWeight: '600', fontSize: 14 },
   seg: {

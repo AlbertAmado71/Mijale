@@ -1,10 +1,10 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useApp } from '../context/AppContext';
 import { money } from '../lib/i18n';
 import { colors, radius, spacing } from '../lib/theme';
-import { tradeLabel } from '../lib/trades';
+import { tradeIcon, tradeLabel } from '../lib/trades';
 import type { Job } from '../lib/types';
 
 /** Show text in the reader's language: the original if it matches, otherwise the translation. */
@@ -24,6 +24,9 @@ export function JobCard({ job }: { job: Job }) {
   return (
     <Pressable style={s.card} onPress={() => router.push(`/job/${job.id}`)}>
       <View style={s.row}>
+        <View style={s.tradeIcon}>
+          <MaterialCommunityIcons name={tradeIcon(job.trade)} size={16} color={colors.primary} />
+        </View>
         <Text style={s.trade}>{tradeLabel(job.trade, lang)}</Text>
         {job.status === 'closed' && <Text style={[s.trade, { color: colors.danger }]}>{t.closed}</Text>}
         {job.distance_miles != null && (
@@ -69,6 +72,14 @@ const s = StyleSheet.create({
     borderColor: colors.border,
   },
   row: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  tradeIcon: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: colors.primarySoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   trade: {
     fontSize: 11,
     fontWeight: '800',

@@ -116,7 +116,7 @@ export default function ProfileTab() {
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginBottom: spacing.lg }}>
         {TRADES.map((tr) => (
           <View key={tr.key} style={{ marginRight: -spacing.sm }}>
-            <Chip label={tr[lang]} active={form.trades.includes(tr.key)} onPress={() => toggleTrade(tr.key)} />
+            <Chip icon={tr.icon} label={tr[lang]} active={form.trades.includes(tr.key)} onPress={() => toggleTrade(tr.key)} />
           </View>
         ))}
       </View>
