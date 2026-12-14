@@ -41,7 +41,8 @@
       "autoIncrement": true,
       "environment": "production",
       "env": {
-        "EXPO_PUBLIC_APP_ENV": "production"
+        "EXPO_PUBLIC_APP_ENV": "production",
+        "EXPO_PUBLIC_REVENUECAT_IOS_KEY": "appl_sKLJwezhVgtYJvlSLZsUfhkkZbb"
       },
       "android": {
         "buildType": "app-bundle"
