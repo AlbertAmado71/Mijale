@@ -1,7 +1,12 @@
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 import { money, STRINGS } from './i18n';
+import { ICON_PATHS } from './iconPaths';
+import { groupBySection, tradeIcon, tradeLabel } from './trades';
 import type { Lang, LineItem, Profile, Quote } from './types';
+
+const svgIcon = (name: string, size: number, color = '#C2410C') =>
+  `<svg width="${size}" height="${size}" viewBox="0 0 24 24"><path fill="${color}" d="${ICON_PATHS[name] ?? ''}"/></svg>`;
 
 export function quoteTotals(items: LineItem[], taxRate: number) {
   const subtotal = items.reduce((s, i) => s + (Number(i.qty) || 0) * (Number(i.unit_price) || 0), 0);
@@ -42,6 +47,7 @@ const PDF_LABELS: Record<Lang, Record<string, string>> = {
     notes: 'Notes & terms',
     license: 'License',
     sign: 'Customer acceptance (signature & date)',
+    sectionSubtotal: 'Section subtotal',
   },
   es: {
     quote: 'COTIZACIÓN',
@@ -57,6 +63,7 @@ const PDF_LABELS: Record<Lang, Record<string, string>> = {
     notes: 'Notas y condiciones',
     license: 'Licencia',
     sign: 'Acepto (firma y fecha del cliente)',
+    sectionSubtotal: 'Subtotal de la sección',
   },
 };
 
@@ -73,16 +80,23 @@ export function quoteHtml(q: Quote, contractor: Profile | null, bilingual: boole
   const showOrig = bilingual && q.source_lang !== q.target_lang;
   const orig = (s: string) => (showOrig && s ? `<div class="orig">${esc(s)}</div>` : '');
 
-  const rows = q.items
-    .map(
-      (i) => `<tr>
+  const itemRow = (i: LineItem) => `<tr>
         <td>${esc(c.item(i))}${orig(i.description)}</td>
         <td class="n">${i.qty}</td>
         <td class="n">${money(i.unit_price, lang)}</td>
         <td class="n">${money(i.qty * i.unit_price, lang)}</td>
-      </tr>`,
+      </tr>`;
+  const rows = groupBySection(q.items)
+    .map(
+      (sec) => `<tr class="sec"><td colspan="4"><span class="ico">${svgIcon(sec.icon, 16)}</span>${esc(sec[lang])}</td></tr>
+      ${sec.items.map(itemRow).join('')}
+      <tr class="secsub"><td colspan="3">${L.sectionSubtotal}</td><td class="n">${money(
+        quoteTotals(sec.items, 0).subtotal,
+        lang,
+      )}</td></tr>`,
     )
     .join('');
+  const trade = q.trade || 'general';
 
   const biz = contractor?.business_name || contractor?.full_name || '';
 
@@ -104,6 +118,13 @@ export function quoteHtml(q: Quote, contractor: Profile | null, bilingual: boole
   th { text-align: left; font-size: 10px; text-transform: uppercase; color: #78716c; border-bottom: 1px solid #e7e5e4; padding: 8px 6px; }
   td { padding: 10px 6px; border-bottom: 1px solid #f5f5f4; vertical-align: top; }
   .n { text-align: right; white-space: nowrap; }
+  .scope { display: flex; align-items: center; gap: 10px; margin: 20px 0 6px; }
+  .scope h2 { margin: 0; }
+  .tbadge { width: 40px; height: 40px; border-radius: 20px; background: #FFEDD5; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .trade { font-size: 10px; font-weight: 700; color: #C2410C; text-transform: uppercase; letter-spacing: 1px; }
+  tr.sec td { background: #FFF7ED; font-weight: 700; color: #1c1917; border-bottom: 2px solid #FED7AA; padding: 8px 6px; }
+  .ico { display: inline-block; vertical-align: -3px; margin-right: 6px; }
+  tr.secsub td { color: #78716c; font-size: 11px; text-align: right; border-bottom: none; padding: 4px 6px 12px; }
   .orig { color: #a8a29e; font-size: 11px; font-style: italic; margin-top: 2px; }
   .totals { margin-left: auto; width: 260px; margin-top: 12px; }
   .totals div { display: flex; justify-content: space-between; padding: 4px 6px; }
@@ -134,7 +155,10 @@ export function quoteHtml(q: Quote, contractor: Profile | null, bilingual: boole
     </div>
     ${q.job_address ? `<div><div class="label">${L.jobSite}</div><div>${esc(q.job_address)}</div></div>` : ''}
   </div>
-  <h2>${L.scope}</h2>
+  <div class="scope">
+    <div class="tbadge">${svgIcon(tradeIcon(trade), 24)}</div>
+    <div><div class="trade">${esc(tradeLabel(trade, lang))}</div><h2>${L.scope}</h2></div>
+  </div>
   <div>${esc(c.title)}</div>${orig(q.title)}
   <table>
     <thead><tr><th>${L.desc}</th><th class="n">${L.qty}</th><th class="n">${L.price}</th><th class="n">${L.amount}</th></tr></thead>

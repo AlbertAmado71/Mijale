@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { FlatList, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
@@ -9,6 +9,7 @@ import { backend } from '../../lib/backend';
 import { money } from '../../lib/i18n';
 import { quoteTotals } from '../../lib/quote';
 import { colors, quoteStatusColor as statusColor, radius, spacing } from '../../lib/theme';
+import { tradeIcon, tradeLabel } from '../../lib/trades';
 import type { Quote } from '../../lib/types';
 
 export default function Quotes() {
@@ -46,7 +47,14 @@ export default function Quotes() {
         renderItem={({ item: q }) => {
           const { total } = quoteTotals(q.items, q.tax_rate);
           return (
-            <Pressable style={s.item} onPress={() => router.push(`/quote/${q.id}`)}>
+            <Pressable
+              style={s.item}
+              onPress={() => router.push(`/quote/${q.id}`)}
+              accessibilityLabel={`${tradeLabel(q.trade || 'general', lang)}, ${q.customer_name}`}
+            >
+              <View style={s.icon}>
+                <MaterialCommunityIcons name={tradeIcon(q.trade)} size={24} color={colors.primary} />
+              </View>
               <View style={{ flex: 1 }}>
                 <Text style={s.title} numberOfLines={1}>
                   {q.customer_name}
@@ -79,6 +87,14 @@ const s = StyleSheet.create({
     marginBottom: spacing.sm,
     borderWidth: 1,
     borderColor: colors.border,
+  },
+  icon: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: colors.primarySoft,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   title: { fontSize: 16, fontWeight: '700', color: colors.text },
   sub: { color: colors.muted, marginTop: 2 },

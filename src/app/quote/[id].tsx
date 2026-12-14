@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, Alert, Linking, Text, View } from 'react-native';
@@ -8,6 +8,7 @@ import { backend } from '../../lib/backend';
 import { money } from '../../lib/i18n';
 import { quoteTotals, shareQuotePdf } from '../../lib/quote';
 import { colors, quoteStatusColor, radius, spacing } from '../../lib/theme';
+import { groupBySection, tradeIcon, tradeLabel } from '../../lib/trades';
 import type { Quote, QuoteStatus } from '../../lib/types';
 
 export default function QuoteDetail() {
@@ -71,8 +72,23 @@ export default function QuoteDetail() {
           ),
         }}
       />
-      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md }}>
+        <View
+          style={{
+            width: 52,
+            height: 52,
+            borderRadius: 26,
+            backgroundColor: colors.primarySoft,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <MaterialCommunityIcons name={tradeIcon(q.trade)} size={30} color={colors.primary} />
+        </View>
         <View style={{ flex: 1 }}>
+          <Text style={{ fontSize: 12, fontWeight: '800', color: colors.primary, textTransform: 'uppercase' }}>
+            {tradeLabel(q.trade || 'general', lang)}
+          </Text>
           <Text style={{ fontSize: 22, fontWeight: '800', color: colors.text }}>{q.customer_name}</Text>
           {q.job_address ? <Muted>{q.job_address}</Muted> : null}
         </View>
@@ -118,19 +134,39 @@ export default function QuoteDetail() {
 
       <H2>{t.lineItems}</H2>
       <Card>
-        {q.items.map((i) => (
-          <View
-            key={i.id}
-            style={{ flexDirection: 'row', paddingVertical: 8, borderBottomWidth: 1, borderColor: colors.border }}
-          >
-            <View style={{ flex: 1, paddingRight: spacing.sm }}>
-              <Text style={{ color: colors.text }}>{tr ? i.description_tr || i.description : i.description}</Text>
-              {tr && <Muted style={{ fontStyle: 'italic', fontSize: 12 }}>{i.description}</Muted>}
-              <Muted style={{ fontSize: 12 }}>
-                {i.qty} × {money(i.unit_price, lang)}
-              </Muted>
+        {groupBySection(q.items).map((sec) => (
+          <View key={sec.key} style={{ marginBottom: spacing.sm }}>
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 8,
+                paddingVertical: 6,
+                borderBottomWidth: 2,
+                borderColor: colors.primarySoft,
+              }}
+            >
+              <MaterialCommunityIcons name={sec.icon} size={18} color={colors.primary} />
+              <Text style={{ flex: 1, fontWeight: '800', color: colors.text }}>{sec[lang]}</Text>
+              <Text style={{ fontWeight: '700', color: colors.muted }}>
+                {money(quoteTotals(sec.items, 0).subtotal, lang)}
+              </Text>
             </View>
-            <Text style={{ fontWeight: '700', color: colors.text }}>{money(i.qty * i.unit_price, lang)}</Text>
+            {sec.items.map((i) => (
+              <View
+                key={i.id}
+                style={{ flexDirection: 'row', paddingVertical: 8, borderBottomWidth: 1, borderColor: colors.border }}
+              >
+                <View style={{ flex: 1, paddingRight: spacing.sm }}>
+                  <Text style={{ color: colors.text }}>{tr ? i.description_tr || i.description : i.description}</Text>
+                  {tr && <Muted style={{ fontStyle: 'italic', fontSize: 12 }}>{i.description}</Muted>}
+                  <Muted style={{ fontSize: 12 }}>
+                    {i.qty} × {money(i.unit_price, lang)}
+                  </Muted>
+                </View>
+                <Text style={{ fontWeight: '700', color: colors.text }}>{money(i.qty * i.unit_price, lang)}</Text>
+              </View>
+            ))}
           </View>
         ))}
         <View style={{ marginTop: spacing.sm }}>

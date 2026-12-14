@@ -1,17 +1,19 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { Button, Card, Field, H2, Muted, Screen, Segmented } from '../../components/ui';
+import { Button, Card, Chip, Field, H2, Muted, Screen, Segmented, TradePicker } from '../../components/ui';
 import { useApp } from '../../context/AppContext';
 import { backend } from '../../lib/backend';
 import { money, otherLang } from '../../lib/i18n';
 import { quoteTotals } from '../../lib/quote';
 import { colors, radius, spacing } from '../../lib/theme';
-import type { Lang, LineItem, Quote } from '../../lib/types';
+import { groupBySection, QUOTE_SECTIONS, tradeIcon, tradeLabel } from '../../lib/trades';
+import type { Lang, LineItem, Quote, QuoteSection } from '../../lib/types';
 
-const newItem = (): LineItem => ({
+const newItem = (section: QuoteSection = 'labor'): LineItem => ({
   id: Math.random().toString(36).slice(2),
+  section,
   description: '',
   description_tr: '',
   qty: 1,
@@ -31,6 +33,7 @@ export default function QuoteEditor() {
   const [customerPhone, setCustomerPhone] = useState('');
   const [address, setAddress] = useState('');
   const [targetLang, setTargetLang] = useState<Lang>(otherLang(lang));
+  const [trade, setTrade] = useState('general');
   const [title, setTitle] = useState('');
   const [titleTr, setTitleTr] = useState('');
   const [notes, setNotes] = useState('');
@@ -56,6 +59,7 @@ export default function QuoteEditor() {
       setCustomerPhone(q.customer_phone);
       setAddress(q.job_address);
       setTargetLang(q.target_lang);
+      setTrade(q.trade || 'general');
       setTitle(q.title);
       setTitleTr(q.title_tr);
       setNotes(q.notes);
@@ -117,6 +121,7 @@ export default function QuoteEditor() {
         customer_email: customerEmail.trim(),
         customer_phone: customerPhone.trim(),
         job_address: address.trim(),
+        trade,
         title: title.trim(),
         title_tr: needsTranslation ? tr.title : '',
         notes: notes.trim(),
@@ -175,48 +180,83 @@ export default function QuoteEditor() {
       <H2>{t.workTitle} *</H2>
       <Field value={title} onChangeText={setTitle} placeholder={t.workTitlePh} multiline />
 
+      <H2>{t.jobType}</H2>
+      <View style={s.tradeHead}>
+        <View style={s.tradeBadge}>
+          <MaterialCommunityIcons name={tradeIcon(trade)} size={26} color={colors.primary} />
+        </View>
+        <Text style={s.tradeName}>{tradeLabel(trade, lang)}</Text>
+      </View>
+      <TradePicker value={trade} onChange={(v) => setTrade(v ?? 'general')} />
+
       <H2>{t.lineItems} *</H2>
-      {items.map((it, idx) => (
-        <Card key={it.id} style={{ padding: spacing.md }}>
-          <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm }}>
-            <TextInput
-              value={it.description}
-              onChangeText={(v) => updateItem(it.id, { description: v })}
-              placeholder={`${t.description} ${idx + 1}`}
-              placeholderTextColor={colors.muted}
-              multiline
-              style={[s.input, { flex: 1 }]}
-            />
-            {items.length > 1 && (
-              <Pressable onPress={() => setItems((xs) => xs.filter((x) => x.id !== it.id))} hitSlop={8}>
-                <Ionicons name="trash-outline" size={20} color={colors.danger} style={{ marginTop: 10 }} />
-              </Pressable>
-            )}
+      {groupBySection(items).map((sec) => (
+        <View key={sec.key} style={{ marginBottom: spacing.md }}>
+          <View style={s.secHead}>
+            <MaterialCommunityIcons name={sec.icon} size={20} color={colors.primary} />
+            <Text style={s.secTitle}>{sec[lang]}</Text>
+            <Text style={s.secTotal}>{money(quoteTotals(sec.items, 0).subtotal, lang)}</Text>
           </View>
-          <View style={{ flexDirection: 'row', gap: spacing.sm, marginTop: spacing.sm, alignItems: 'center' }}>
-            <Text style={s.small}>{t.qty}</Text>
-            <TextInput
-              value={String(it.qty)}
-              onChangeText={(v) => updateItem(it.id, { qty: v.replace(/[^0-9.]/g, '') as unknown as number })}
-              keyboardType="decimal-pad"
-              style={[s.input, { width: 64 }]}
-            />
-            <Text style={s.small}>{t.unitPrice} $</Text>
-            <TextInput
-              value={String(it.unit_price)}
-              onChangeText={(v) =>
-                updateItem(it.id, { unit_price: v.replace(/[^0-9.]/g, '') as unknown as number })
-              }
-              keyboardType="decimal-pad"
-              style={[s.input, { flex: 1 }]}
-            />
-          </View>
-          <Text style={[s.small, { textAlign: 'right', marginTop: 6 }]}>
-            {money((Number(it.qty) || 0) * (Number(it.unit_price) || 0), lang)}
-          </Text>
-        </Card>
+          {sec.items.map((it, idx) => (
+            <Card key={it.id} style={{ padding: spacing.md }}>
+              <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm }}>
+                <TextInput
+                  value={it.description}
+                  onChangeText={(v) => updateItem(it.id, { description: v })}
+                  placeholder={`${t.description} ${idx + 1}`}
+                  placeholderTextColor={colors.muted}
+                  multiline
+                  style={[s.input, { flex: 1 }]}
+                />
+                {items.length > 1 && (
+                  <Pressable onPress={() => setItems((xs) => xs.filter((x) => x.id !== it.id))} hitSlop={8}>
+                    <Ionicons name="trash-outline" size={20} color={colors.danger} style={{ marginTop: 10 }} />
+                  </Pressable>
+                )}
+              </View>
+              <View style={{ flexDirection: 'row', gap: spacing.sm, marginTop: spacing.sm, alignItems: 'center' }}>
+                <Text style={s.small}>{t.qty}</Text>
+                <TextInput
+                  value={String(it.qty)}
+                  onChangeText={(v) => updateItem(it.id, { qty: v.replace(/[^0-9.]/g, '') as unknown as number })}
+                  keyboardType="decimal-pad"
+                  style={[s.input, { width: 64 }]}
+                />
+                <Text style={s.small} numberOfLines={1}>
+                  {t.unitPrice} $
+                </Text>
+                <TextInput
+                  value={String(it.unit_price)}
+                  onChangeText={(v) =>
+                    updateItem(it.id, { unit_price: v.replace(/[^0-9.]/g, '') as unknown as number })
+                  }
+                  keyboardType="decimal-pad"
+                  style={[s.input, { flex: 1, minWidth: 0 }]}
+                />
+              </View>
+              <Text style={[s.small, { textAlign: 'right', marginTop: 6 }]}>
+                {money((Number(it.qty) || 0) * (Number(it.unit_price) || 0), lang)}
+              </Text>
+            </Card>
+          ))}
+          <Pressable style={s.addLine} onPress={() => setItems((x) => [...x, newItem(sec.key)])} hitSlop={6}>
+            <Ionicons name="add-circle-outline" size={18} color={colors.primary} />
+            <Text style={s.addLineText}>{t.addItem}</Text>
+          </Pressable>
+        </View>
       ))}
-      <Button title={t.addItem} icon="add" variant="secondary" onPress={() => setItems((x) => [...x, newItem()])} />
+      <Text style={s.label}>{t.addSection}</Text>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginBottom: spacing.md }}>
+        {QUOTE_SECTIONS.map((sec) => (
+          <Chip
+            key={sec.key}
+            icon={sec.icon}
+            label={sec[lang]}
+            active={false}
+            onPress={() => setItems((x) => [...x, newItem(sec.key)])}
+          />
+        ))}
+      </View>
 
       <H2>{t.notes}</H2>
       <Field value={notes} onChangeText={setNotes} placeholder={t.notesPh} multiline />
@@ -300,4 +340,27 @@ const s = StyleSheet.create({
     color: colors.text,
   },
   tr: { marginBottom: spacing.sm, backgroundColor: '#fff' },
+  tradeHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginBottom: spacing.sm },
+  tradeName: { flex: 1, fontSize: 17, fontWeight: '800', color: colors.text },
+  tradeBadge: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: colors.primarySoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  secHead: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingBottom: 6,
+    marginBottom: spacing.sm,
+    borderBottomWidth: 2,
+    borderColor: colors.primarySoft,
+  },
+  secTitle: { flex: 1, fontSize: 15, fontWeight: '800', color: colors.text },
+  secTotal: { fontSize: 14, fontWeight: '700', color: colors.muted },
+  addLine: { flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start', paddingVertical: 4 },
+  addLineText: { color: colors.primary, fontWeight: '700' },
 });

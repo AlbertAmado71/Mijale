@@ -1,4 +1,4 @@
-import type { Lang } from './types';
+import type { Lang, LineItem, QuoteSection } from './types';
 
 /** Icon names from MaterialCommunityIcons (bundled with @expo/vector-icons). */
 export type TradeIconName =
@@ -19,7 +19,13 @@ export type TradeIconName =
   | 'broom'
   | 'dolly'
   | 'torch'
-  | 'toolbox';
+  | 'toolbox'
+  | 'account-hard-hat'
+  | 'package-variant-closed'
+  | 'tools'
+  | 'file-certificate'
+  | 'dump-truck'
+  | 'dots-horizontal-circle';
 
 export const TRADES: { key: string; es: string; en: string; icon: TradeIconName }[] = [
   { key: 'general', icon: 'hard-hat', es: 'Construcción general', en: 'General construction' },
@@ -49,4 +55,23 @@ export function tradeLabel(key: string, lang: Lang): string {
 
 export function tradeIcon(key: string): TradeIconName {
   return TRADES.find((x) => x.key === key)?.icon ?? 'toolbox';
+}
+
+/** Sections a quote's line items are grouped into, in display order. */
+export const QUOTE_SECTIONS: { key: QuoteSection; es: string; en: string; icon: TradeIconName }[] = [
+  { key: 'labor', icon: 'account-hard-hat', es: 'Mano de obra', en: 'Labor' },
+  { key: 'materials', icon: 'package-variant-closed', es: 'Materiales', en: 'Materials' },
+  { key: 'equipment', icon: 'tools', es: 'Equipo y renta', en: 'Equipment & rental' },
+  { key: 'permits', icon: 'file-certificate', es: 'Permisos', en: 'Permits' },
+  { key: 'cleanup', icon: 'dump-truck', es: 'Limpieza y desecho', en: 'Cleanup & disposal' },
+  { key: 'other', icon: 'dots-horizontal-circle', es: 'Otros', en: 'Other' },
+];
+
+export const itemSection = (i: LineItem): QuoteSection => i.section ?? 'other';
+
+/** Items grouped by section, in section order, skipping empty sections. Keeps item order. */
+export function groupBySection<T extends LineItem>(items: T[]) {
+  return QUOTE_SECTIONS.map((sec) => ({ ...sec, items: items.filter((i) => itemSection(i) === sec.key) })).filter(
+    (g) => g.items.length > 0,
+  );
 }

@@ -28,7 +28,11 @@ export interface LineItem {
   description_tr: string;
   qty: number;
   unit_price: number;
+  /** Section of the quote this line belongs to (labor, materials...). Missing on old quotes. */
+  section?: QuoteSection;
 }
+
+export type QuoteSection = 'labor' | 'materials' | 'equipment' | 'permits' | 'cleanup' | 'other';
 
 export type QuoteStatus = 'draft' | 'sent' | 'accepted' | 'declined';
 
@@ -44,6 +48,8 @@ export interface Quote {
   title_tr: string;
   notes: string;
   notes_tr: string;
+  /** Trade key (see TRADES); sets the quote's icon. */
+  trade: string;
   items: LineItem[];
   tax_rate: number;
   valid_days: number;
