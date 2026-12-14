@@ -1,8 +1,6 @@
 # MiJale Privacy Policy / Política de privacidad
 
-_Last updated / Última actualización: December 11, 2026_
-
-> **Draft for the app owner to review.** Fill in the bracketed details and have it checked before publishing. It describes what the app does as built.
+_Last updated / Última actualización: December 14, 2026_
 
 **Owner / Responsable:** Armando M, armandocmata@gmail.com
 
