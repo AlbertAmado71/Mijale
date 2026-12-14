@@ -100,7 +100,7 @@ where email in ('review.contractor@yourdomain.com', 'review.worker@yourdomain.co
 
 Paste into "Notes for review" (both stores):
 
-> MiJale is for Spanish-speaking contractors and workers in the US. Contractor test account: review.contractor@… / password … : create a quote under "Cotizaciones" (use the Profile tab to switch the app to English); the quote is translated automatically and can be shared as a PDF. Under "Mis vacantes" you can post a job. Worker test account: review.worker@… / password … : the "Trabajos" tab searches jobs by location. New accounts get a 14-day free trial with no payment; after that the app offers monthly and yearly auto-renewing subscriptions (separate plans for contractors and workers). Accounts can be deleted in Profile → "Eliminar mi cuenta".
+> MiJale is for Spanish-speaking contractors and workers in the US. Contractor test account: review.contractor@… / password … : create a quote under "Cotizaciones" (use the Profile tab to switch the app to English); the quote is translated automatically and can be shared as a PDF. Under "Mis trabajos" you can post a job. Worker test account: review.worker@… / password … : the "Trabajos" tab searches jobs by location. New accounts get a 14-day free trial with no payment; after that the app offers monthly and yearly auto-renewing subscriptions (separate plans for contractors and workers). Accounts can be deleted in Profile → "Eliminar mi cuenta".
 
 ## Things that often get apps rejected, already handled
 

@@ -16,7 +16,7 @@ Tus cotizaciones, en inglés
 Cotizaciones profesionales traducidas al inglés y trabajo cerca de ti.
 
 **Promotional text** (App Store ≤170)
-Haz tus cotizaciones en español y envíale a tu cliente un PDF profesional en inglés. Publica vacantes o encuentra trabajo en tu zona. 14 días gratis.
+Haz tus cotizaciones en español y envíale a tu cliente un PDF profesional en inglés. Publica trabajos o encuentra empleo en tu zona. 14 días gratis.
 
 **Keywords** (App Store ≤100, separadas por comas, sin espacios)
 cotizacion,presupuesto,contratista,trabajo,empleo,traductor,pintura,construccion,techos,jardineria
@@ -29,13 +29,13 @@ PARA CONTRATISTAS
 • Escríbela en español y MiJale la traduce al inglés automáticamente, con los términos correctos de cada oficio. Antes de enviarla puedes revisar y corregir la traducción.
 • Envíale a tu cliente un PDF profesional con los datos de tu negocio, en inglés o en los dos idiomas.
 • Lleva el control de cada cotización: borrador, enviada, aceptada o rechazada.
-• ¿Necesitas más trabajadores? Publica vacantes con pago, ubicación y fecha de inicio. El anuncio se traduce automáticamente para que cualquier trabajador lo entienda.
+• ¿Necesitas más trabajadores? Publica trabajos con pago, ubicación y fecha de inicio. El anuncio se traduce automáticamente para que cualquier trabajador lo entienda.
 • Recibe solicitudes y llama o envía un mensaje al trabajador con un solo toque.
 
 PARA TRABAJADORES
 • Encuentra trabajo cerca de ti, de 10 a 100 millas, o busca por ciudad y código postal.
 • Filtra por oficio: pintura, drywall, techos, concreto, plomería, electricidad, jardinería, limpieza y más.
-• Lee cada vacante en español, aunque la hayan publicado en inglés.
+• Lee cada trabajo en español, aunque lo hayan publicado en inglés.
 • Solicita el trabajo con un mensaje; MiJale se lo traduce al contratista.
 
 PRUEBA GRATIS
