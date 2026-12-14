@@ -1,9 +1,14 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Redirect } from 'expo-router';
-import { ActivityIndicator, View } from 'react-native';
+import { useState } from 'react';
+import { ActivityIndicator, Alert, Linking, ScrollView, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Tabs } from 'expo-router/js-tabs';
+import { Button, H1 } from '../../components/ui';
 import { useApp } from '../../context/AppContext';
-import { colors } from '../../lib/theme';
+import { backend } from '../../lib/backend';
+import { config } from '../../lib/config';
+import { colors, spacing } from '../../lib/theme';
 
 export default function TabsLayout() {
   const { ready, userId, profile, t } = useApp();
@@ -15,6 +20,7 @@ export default function TabsLayout() {
       </View>
     );
   }
+  if (!profile.terms_accepted_at) return <TermsGate />;
   const isContractor = profile.role === 'contractor';
 
   return (
@@ -51,5 +57,38 @@ export default function TabsLayout() {
         }}
       />
     </Tabs>
+  );
+}
+
+/** Accounts created before terms acceptance was required must accept before using the app. */
+function TermsGate() {
+  const { t, refreshProfile } = useApp();
+  const [busy, setBusy] = useState(false);
+  const accept = async () => {
+    setBusy(true);
+    try {
+      await backend.acceptTerms();
+      await refreshProfile();
+    } catch (e) {
+      Alert.alert(t.error, (e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }}>
+      <ScrollView contentContainerStyle={{ padding: spacing.xl }}>
+        <H1>{t.termsGateTitle}</H1>
+        <Text style={{ fontSize: 16, lineHeight: 24, color: colors.text, marginBottom: spacing.lg }}>{t.termsGateBody}</Text>
+        <Text
+          style={{ color: colors.primaryDark, fontWeight: '700', textDecorationLine: 'underline', marginBottom: spacing.xl }}
+          onPress={() => Linking.openURL(config.termsUrl)}
+        >
+          {t.terms}
+        </Text>
+        <Button title={t.termsGateAccept} onPress={accept} loading={busy} />
+        <Button title={t.signOut} variant="ghost" onPress={() => void backend.signOut()} style={{ marginTop: spacing.sm }} />
+      </ScrollView>
+    </SafeAreaView>
   );
 }

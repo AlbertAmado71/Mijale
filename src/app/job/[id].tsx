@@ -3,6 +3,7 @@ import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, Alert, Linking, Text, View } from 'react-native';
 import { localized } from '../../components/JobCard';
+import { SafetyLinks, useSafetyActions } from '../../components/Safety';
 import { Button, Card, Field, H2, Muted, Screen } from '../../components/ui';
 import { useApp } from '../../context/AppContext';
 import { useSubscription } from '../../context/SubscriptionContext';
@@ -23,12 +24,15 @@ export default function JobDetail() {
   const [message, setMessage] = useState('');
   const [showOriginal, setShowOriginal] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const safety = useSafetyActions();
 
   const isOwner = !!job && job.owner_id === userId;
 
   const load = useCallback(async () => {
     const j = await backend.getJob(id);
     setJob(j);
+    setLoaded(true);
     if (!j) return;
     setPhone(await backend.getJobContact(id));
     if (j.owner_id === userId) setApps(await backend.listApplications(id));
@@ -41,7 +45,14 @@ export default function JobDetail() {
     }, [load]),
   );
 
-  if (!job) return <ActivityIndicator style={{ marginTop: 40 }} color={colors.primary} />;
+  if (!job) {
+    if (!loaded) return <ActivityIndicator style={{ marginTop: 40 }} color={colors.primary} />;
+    return (
+      <Screen>
+        <Muted style={{ textAlign: 'center', marginTop: 40 }}>{t.jobUnavailable}</Muted>
+      </Screen>
+    );
+  }
 
   const loc = localized(job, lang);
   const title = showOriginal ? job.title : loc.title;
@@ -144,6 +155,10 @@ export default function JobDetail() {
                     <Button title={t.text} icon="chatbubble" variant="secondary" style={{ flex: 1 }} onPress={() => Linking.openURL(`sms:${a.worker_phone}`)} />
                   </View>
                 ) : null}
+                <SafetyLinks
+                  onReport={() => safety.report({ application_id: a.id, reported_user_id: a.worker_id })}
+                  onBlock={() => safety.block(a.worker_id, a.worker_name, () => void load())}
+                />
               </Card>
             );
           })}
@@ -186,8 +201,14 @@ export default function JobDetail() {
               )}
             </>
           )}
+
+          <SafetyLinks
+            onReport={() => safety.report({ job_id: job.id, reported_user_id: job.owner_id }, () => router.back())}
+            onBlock={() => safety.block(job.owner_id, job.owner_name, () => router.back())}
+          />
         </>
       )}
+      {safety.sheet}
     </Screen>
   );
 }

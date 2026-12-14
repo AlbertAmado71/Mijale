@@ -8,6 +8,17 @@ import { TRIAL_DAYS } from './theme';
 import type { Application, Job, JobSearch, Lang, Profile, Quote, Role } from './types';
 
 export type TranslateKind = 'quote' | 'job' | 'message';
+export type ReportReason = 'offensive' | 'spam' | 'scam' | 'other';
+export interface BlockedUser {
+  blocked_id: string;
+  blocked_name: string;
+}
+export interface ReportInput {
+  reason: ReportReason;
+  reported_user_id?: string | null;
+  job_id?: string;
+  application_id?: string;
+}
 
 export interface SignUpInput {
   email: string;
@@ -15,6 +26,8 @@ export interface SignUpInput {
   full_name: string;
   role: Role;
   language: Lang;
+  /** The user checked the terms of use box. */
+  terms_accepted: boolean;
 }
 
 export interface Backend {
@@ -48,6 +61,15 @@ export interface Backend {
   hasApplied(jobId: string): Promise<boolean>;
 
   translate(texts: string[], from: Lang, to: Lang, kind: TranslateKind): Promise<string[]>;
+
+  /** Records acceptance of the terms of use for the signed-in user. */
+  acceptTerms(): Promise<void>;
+  /** Report a job posting, an application or a user as objectionable. */
+  report(r: ReportInput): Promise<void>;
+  /** Hide this user's jobs and applications from me, and theirs from me. */
+  blockUser(userId: string, name: string): Promise<void>;
+  unblockUser(userId: string): Promise<void>;
+  listBlocked(): Promise<BlockedUser[]>;
   /** Demo mode only: simulate a successful purchase. */
   demoGrantPro?(userId: string, days: number): Promise<void>;
 }
@@ -90,11 +112,11 @@ function createSupabaseBackend(): Backend {
       const { data } = sb.auth.onAuthStateChange((_e, session) => cb(session?.user.id ?? null));
       return () => data.subscription.unsubscribe();
     },
-    async signUp({ email, password, full_name, role, language }) {
+    async signUp({ email, password, full_name, role, language, terms_accepted }) {
       const { data, error } = await sb.auth.signUp({
         email,
         password,
-        options: { data: { full_name, role, language } },
+        options: { data: { full_name, role, language, terms_accepted: terms_accepted ? 'true' : 'false' } },
       });
       if (error) throw new Error(error.message);
       return { needsConfirmation: !data.session };
@@ -116,7 +138,15 @@ function createSupabaseBackend(): Backend {
     },
     async updateProfile(userId, patch) {
       // trial_ends_at / pro_until are server-controlled; never send them from the client.
-      const { trial_ends_at: _t, pro_until: _p, id: _i, created_at: _c, email: _e, ...safe } = patch;
+      const {
+        trial_ends_at: _t,
+        pro_until: _p,
+        id: _i,
+        created_at: _c,
+        email: _e,
+        terms_accepted_at: _a,
+        ...safe
+      } = patch;
       return check(
         await sb.from('profiles').update(safe).eq('id', userId).select('*').single(),
       ) as Profile;
@@ -216,6 +246,31 @@ function createSupabaseBackend(): Backend {
       }
       return data.translations as string[];
     },
+
+    async acceptTerms() {
+      check(await sb.rpc('accept_terms'));
+    },
+    async report(r) {
+      const reporter_id = await me();
+      check(await sb.from('reports').insert({ ...r, reporter_id }));
+    },
+    async blockUser(userId, name) {
+      const blocker_id = await me();
+      check(
+        await sb
+          .from('blocks')
+          .upsert({ blocker_id, blocked_id: userId, blocked_name: name }, { ignoreDuplicates: true }),
+      );
+    },
+    async unblockUser(userId) {
+      const blocker_id = await me();
+      check(await sb.from('blocks').delete().eq('blocker_id', blocker_id).eq('blocked_id', userId));
+    },
+    async listBlocked() {
+      return check(
+        await sb.from('blocks').select('blocked_id, blocked_name').order('created_at', { ascending: false }),
+      ) as BlockedUser[];
+    },
   };
 }
 
@@ -230,6 +285,8 @@ interface DemoDb {
   jobs: (Job & { contact_phone: string })[];
   applications: Application[];
   session: string | null;
+  blocks?: { blocker_id: string; blocked_id: string; blocked_name: string }[];
+  reports?: (ReportInput & { reporter_id: string; created_at: string })[];
 }
 
 const DEMO_KEY = 'mijale.demo.db.v1';
@@ -348,6 +405,12 @@ function createDemoBackend(): Backend {
     !!p &&
     (Date.parse(p.trial_ends_at) > Date.now() || (!!p.pro_until && Date.parse(p.pro_until) > Date.now()));
   const strip = ({ contact_phone: _c, ...j }: Job & { contact_phone: string }): Job => j;
+  const blockedEither = (db: DemoDb, a: string | null, b: string) =>
+    !!a && (db.blocks ?? []).some((x) => (x.blocker_id === a && x.blocked_id === b) || (x.blocker_id === b && x.blocked_id === a));
+  const visibleJob = (db: DemoDb, j: Job) =>
+    j.owner_id === db.session ||
+    (!blockedEither(db, db.session, j.owner_id) &&
+      !(db.reports ?? []).some((r) => r.job_id === j.id && r.reporter_id === db.session));
 
   return {
     mode: 'demo',
@@ -358,7 +421,7 @@ function createDemoBackend(): Backend {
       listeners.add(cb);
       return () => listeners.delete(cb);
     },
-    async signUp({ email, password, full_name, role, language }) {
+    async signUp({ email, password, full_name, role, language, terms_accepted }) {
       const db = await load();
       const e = email.trim().toLowerCase();
       if (db.users.some((u) => u.email === e)) throw new Error('Email already registered');
@@ -380,6 +443,7 @@ function createDemoBackend(): Backend {
         created_at: now.toISOString(),
         trial_ends_at: new Date(now.getTime() + TRIAL_DAYS * 86400_000).toISOString(),
         pro_until: null,
+        terms_accepted_at: terms_accepted ? now.toISOString() : null,
       });
       db.session = id;
       await persist();
@@ -410,6 +474,8 @@ function createDemoBackend(): Backend {
       db.quotes = db.quotes.filter((q) => q.owner_id !== id);
       db.jobs = db.jobs.filter((j) => j.owner_id !== id);
       db.applications = db.applications.filter((a) => a.worker_id !== id && !myJobs.has(a.job_id));
+      db.blocks = (db.blocks ?? []).filter((b) => b.blocker_id !== id && b.blocked_id !== id);
+      db.reports = (db.reports ?? []).filter((r) => r.reporter_id !== id);
       db.session = null;
       await persist();
       emit(null);
@@ -471,7 +537,7 @@ function createDemoBackend(): Backend {
       const db = await load();
       const text = s.text?.trim().toLowerCase();
       return db.jobs
-        .filter((j) => j.status === 'open')
+        .filter((j) => j.status === 'open' && visibleJob(db, j))
         .filter((j) => !s.trade || j.trade === s.trade)
         .map((j) => ({
           ...strip(j),
@@ -499,14 +565,15 @@ function createDemoBackend(): Backend {
         .sort((a, b) => b.created_at.localeCompare(a.created_at));
     },
     async getJob(id) {
-      const j = (await load()).jobs.find((x) => x.id === id);
-      return j ? strip(j) : null;
+      const db = await load();
+      const j = db.jobs.find((x) => x.id === id);
+      return j && visibleJob(db, j) ? strip(j) : null;
     },
     async getJobContact(id) {
       const db = await load();
       const p = db.profiles.find((x) => x.id === db.session);
       const j = db.jobs.find((x) => x.id === id);
-      if (!j) return null;
+      if (!j || blockedEither(db, db.session, j.owner_id)) return null;
       return hasAccess(p) || j.owner_id === p?.id ? j.contact_phone : null;
     },
     async saveJob(j) {
@@ -542,8 +609,9 @@ function createDemoBackend(): Backend {
       await persist();
     },
     async listApplications(jobId) {
-      return (await load()).applications
-        .filter((a) => a.job_id === jobId)
+      const db = await load();
+      return db.applications
+        .filter((a) => a.job_id === jobId && !blockedEither(db, db.session, a.worker_id))
         .sort((a, b) => b.created_at.localeCompare(a.created_at));
     },
     async hasApplied(jobId) {
@@ -554,10 +622,43 @@ function createDemoBackend(): Backend {
     async translate(texts, from, to) {
       return texts.map((t) => glossaryTranslate(t, from, to));
     },
+    async acceptTerms() {
+      const db = await load();
+      // Replace the object (not mutate it) so React sees the profile change.
+      db.profiles = db.profiles.map((x) =>
+        x.id === db.session ? { ...x, terms_accepted_at: new Date().toISOString() } : x,
+      );
+      await persist();
+    },
+    async report(r) {
+      const db = await load();
+      const reporter_id = await me();
+      (db.reports ??= []).push({ ...r, reporter_id, created_at: new Date().toISOString() });
+      await persist();
+    },
+    async blockUser(userId, name) {
+      const db = await load();
+      const blocker_id = await me();
+      db.blocks ??= [];
+      if (!db.blocks.some((b) => b.blocker_id === blocker_id && b.blocked_id === userId))
+        db.blocks.push({ blocker_id, blocked_id: userId, blocked_name: name });
+      await persist();
+    },
+    async unblockUser(userId) {
+      const db = await load();
+      db.blocks = (db.blocks ?? []).filter((b) => !(b.blocker_id === db.session && b.blocked_id === userId));
+      await persist();
+    },
+    async listBlocked() {
+      const db = await load();
+      return (db.blocks ?? [])
+        .filter((b) => b.blocker_id === db.session)
+        .map(({ blocked_id, blocked_name }) => ({ blocked_id, blocked_name }));
+    },
     async demoGrantPro(userId, days) {
       const db = await load();
-      const i = db.profiles.findIndex((p) => p.id === userId);
-      db.profiles[i].pro_until = new Date(Date.now() + days * 86400_000).toISOString();
+      const pro_until = new Date(Date.now() + days * 86400_000).toISOString();
+      db.profiles = db.profiles.map((p) => (p.id === userId ? { ...p, pro_until } : p));
       await persist();
     },
   };

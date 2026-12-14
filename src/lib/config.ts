@@ -15,9 +15,9 @@ export const config = {
   appEnv: env.EXPO_PUBLIC_APP_ENV ?? 'development',
   privacyUrl:
     env.EXPO_PUBLIC_PRIVACY_URL ?? 'https://github.com/AlbertAmado71/Mijale/blob/main/PRIVACY.md',
-  /** Apple's standard EULA unless you publish your own terms. */
+  /** Our terms (zero tolerance for objectionable content; also incorporates Apple's standard EULA). */
   termsUrl:
-    env.EXPO_PUBLIC_TERMS_URL ?? 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',
+    env.EXPO_PUBLIC_TERMS_URL ?? 'https://github.com/AlbertAmado71/Mijale/blob/main/TERMS.md',
   supportEmail: env.EXPO_PUBLIC_SUPPORT_EMAIL ?? 'armandocmata@gmail.com',
 };
 

@@ -43,7 +43,7 @@ Usa todas las funciones gratis por 14 días, sin tarjeta. Después elige el plan
 
 Suscripciones: el pago se cobra a tu cuenta de Apple o Google cuando confirmas la compra. La suscripción se renueva automáticamente, a menos que la canceles por lo menos 24 horas antes de que termine el periodo. Puedes administrarla o cancelarla en la configuración de tu cuenta de la tienda.
 
-Términos de uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Términos de uso: https://github.com/AlbertAmado71/Mijale/blob/main/TERMS.md
 Privacidad: https://github.com/AlbertAmado71/Mijale/blob/main/PRIVACY.md
 
 ---
@@ -87,7 +87,7 @@ Every feature free for 14 days, no card required. Then choose a monthly or yearl
 
 Subscriptions: payment is charged to your Apple or Google account when you confirm the purchase. The subscription renews automatically unless you cancel at least 24 hours before the end of the current period. Manage or cancel it in your store account settings.
 
-Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Terms of Use: https://github.com/AlbertAmado71/Mijale/blob/main/TERMS.md
 Privacy: https://github.com/AlbertAmado71/Mijale/blob/main/PRIVACY.md
 
 ---

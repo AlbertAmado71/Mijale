@@ -1,11 +1,12 @@
+import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Pressable, Text, View } from 'react-native';
+import { Alert, Linking, Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button, Field, H1, Muted, Screen } from '../../components/ui';
 import { useApp } from '../../context/AppContext';
 import { backend } from '../../lib/backend';
-import { isDemoMode } from '../../lib/config';
+import { config, isDemoMode } from '../../lib/config';
 import { colors, spacing } from '../../lib/theme';
 import type { Role } from '../../lib/types';
 
@@ -17,11 +18,16 @@ export default function SignIn() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
+  const [agreed, setAgreed] = useState(false);
   const role: Role = params.role === 'worker' ? 'worker' : 'contractor';
 
   const submit = async () => {
     if (!email || password.length < 6 || (mode === 'signup' && !name)) {
       Alert.alert(t.error, t.required);
+      return;
+    }
+    if (mode === 'signup' && !agreed) {
+      Alert.alert(t.error, t.acceptTermsRequired);
       return;
     }
     setBusy(true);
@@ -33,6 +39,7 @@ export default function SignIn() {
           full_name: name,
           role,
           language: lang,
+          terms_accepted: agreed,
         });
         if (needsConfirmation) {
           Alert.alert(t.checkEmail);
@@ -80,7 +87,31 @@ export default function SignIn() {
           secureTextEntry
           autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
         />
-        <Button title={mode === 'signup' ? t.signUp : t.signIn} onPress={submit} loading={busy} />
+        {mode === 'signup' && (
+          <Pressable
+            onPress={() => setAgreed((v) => !v)}
+            accessibilityRole="checkbox"
+            accessibilityState={{ checked: agreed }}
+            style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start', marginBottom: spacing.lg }}
+          >
+            <Ionicons name={agreed ? 'checkbox' : 'square-outline'} size={24} color={colors.primary} />
+            <Text style={{ flex: 1, color: colors.text, lineHeight: 20 }}>
+              {t.acceptTermsLabel}{' '}
+              <Text
+                style={{ color: colors.primaryDark, fontWeight: '700', textDecorationLine: 'underline' }}
+                onPress={() => Linking.openURL(config.termsUrl)}
+              >
+                {t.terms}
+              </Text>
+            </Text>
+          </Pressable>
+        )}
+        <Button
+          title={mode === 'signup' ? t.signUp : t.signIn}
+          onPress={submit}
+          loading={busy}
+          disabled={mode === 'signup' && !agreed}
+        />
         <Button
           variant="ghost"
           title={mode === 'signup' ? t.haveAccount : t.noAccount}

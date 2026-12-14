@@ -1,10 +1,10 @@
-import { router } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback, useEffect, useState } from 'react';
 import { Alert, Text, View } from 'react-native';
 import { Button, Card, Chip, Field, H2, LegalLinks, Muted, Screen, Segmented } from '../../components/ui';
 import { useApp } from '../../context/AppContext';
 import { useSubscription } from '../../context/SubscriptionContext';
-import { backend } from '../../lib/backend';
+import { backend, type BlockedUser } from '../../lib/backend';
 import { isDemoMode } from '../../lib/config';
 import { colors, spacing } from '../../lib/theme';
 import { TRADES } from '../../lib/trades';
@@ -23,6 +23,13 @@ export default function ProfileTab() {
     trades: [] as string[],
   });
   const [busy, setBusy] = useState(false);
+  const [blocked, setBlocked] = useState<BlockedUser[]>([]);
+
+  useFocusEffect(
+    useCallback(() => {
+      backend.listBlocked().then(setBlocked).catch(() => setBlocked([]));
+    }, []),
+  );
 
   useEffect(() => {
     if (profile) {
@@ -122,6 +129,30 @@ export default function ProfileTab() {
       </View>
 
       <Button title={t.save} onPress={save} loading={busy} />
+      <H2>{t.blockedUsers}</H2>
+      {blocked.length === 0 ? (
+        <Muted style={{ marginBottom: spacing.md }}>{t.noBlocked}</Muted>
+      ) : (
+        blocked.map((b) => (
+          <Card key={b.blocked_id} style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <Text style={{ flex: 1, fontWeight: '600', color: colors.text }}>{b.blocked_name || '—'}</Text>
+            <Text
+              style={{ color: colors.primaryDark, fontWeight: '700' }}
+              onPress={async () => {
+                try {
+                  await backend.unblockUser(b.blocked_id);
+                  setBlocked((list) => list.filter((x) => x.blocked_id !== b.blocked_id));
+                } catch (e) {
+                  Alert.alert(t.error, (e as Error).message);
+                }
+              }}
+            >
+              {t.unblock}
+            </Text>
+          </Card>
+        ))
+      )}
+
       <Button
         title={t.signOut}
         variant="ghost"

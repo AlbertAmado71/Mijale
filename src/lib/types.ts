@@ -18,6 +18,8 @@ export interface Profile {
   trial_ends_at: string;
   /** Paid access until this date (ISO). Maintained by the RevenueCat webhook. */
   pro_until: string | null;
+  /** When the user accepted the terms of use (required before using the app). */
+  terms_accepted_at?: string | null;
 }
 
 export interface LineItem {
