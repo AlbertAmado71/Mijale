@@ -7,6 +7,8 @@ export type TradeIconName =
   | 'texture-box'
   | 'home-roof'
   | 'wall'
+  | 'wheel-barrow'
+  | 'excavator'
   | 'hand-saw'
   | 'layers'
   | 'view-grid'
@@ -21,10 +23,12 @@ export type TradeIconName =
 
 export const TRADES: { key: string; es: string; en: string; icon: TradeIconName }[] = [
   { key: 'general', icon: 'hard-hat', es: 'Construcción general', en: 'General construction' },
+  { key: 'demolition', icon: 'excavator', es: 'Demolición', en: 'Demolition' },
   { key: 'painting', icon: 'format-paint', es: 'Pintura', en: 'Painting' },
   { key: 'drywall', icon: 'texture-box', es: 'Tablaroca / Drywall', en: 'Drywall' },
   { key: 'roofing', icon: 'home-roof', es: 'Techos (roofing)', en: 'Roofing' },
-  { key: 'concrete', icon: 'wall', es: 'Concreto', en: 'Concrete' },
+  { key: 'concrete', icon: 'wheel-barrow', es: 'Concreto', en: 'Concrete' },
+  { key: 'masonry', icon: 'wall', es: 'Albañilería (piedra y ladrillo)', en: 'Masonry (stone & brick)' },
   { key: 'framing', icon: 'hand-saw', es: 'Carpintería / Framing', en: 'Carpentry / Framing' },
   { key: 'flooring', icon: 'layers', es: 'Pisos', en: 'Flooring' },
   { key: 'tile', icon: 'view-grid', es: 'Azulejo / Cerámica', en: 'Tile' },
