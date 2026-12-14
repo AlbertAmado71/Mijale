@@ -65,14 +65,14 @@ eas build --profile production --platform all
 ## 6. Create the store entries
 
 **App Store Connect** (appstoreconnect.apple.com → Apps → +):
-1. Platform iOS; name `MiJale: Cotizaciones y Trabajo`; primary language Spanish (Mexico); bundle ID `com.mijale.app`; SKU `mijale`.
+1. Platform iOS; name `MiJale: Cotizaciones y Empleo`; primary language Spanish (Mexico); bundle ID `com.mijale.app`; SKU `mijale`.
 2. Add an English (U.S.) localization. Paste the text from `listing.md` and upload the screenshots from `screenshots/ios/`.
 3. **Subscriptions:** create one subscription group (e.g. "MiJale Pro") with the four products from the main README. Give each a display name and description in both languages, set the prices, and upload a screenshot of the paywall (`screenshots/ios/es/6-paywall.png` works) for review.
 4. **App Privacy:** answer with `privacy-answers.md`. Privacy policy URL: see `listing.md`.
 5. **Age rating:** see `listing.md`.
 
 **Google Play Console** (Create app):
-1. App name `MiJale: Cotizaciones y Trabajo`; default language Spanish (Latin America) – es-419; App; Free.
+1. App name `MiJale: Cotizaciones y Empleo`; default language Spanish (Latin America) – es-419; App; Free.
 2. Store listing: paste from `listing.md`; upload `google-play/icon-512.png`, the feature graphic and `screenshots/android/`. Add an English (United States) translation.
 3. **Monetize → Subscriptions:** create the four subscriptions with matching product IDs.
 4. **App content:** privacy policy, ads (none), Data safety (`privacy-answers.md`), target audience (18+), content rating questionnaire.
