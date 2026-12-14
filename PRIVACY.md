@@ -4,7 +4,7 @@ _Last updated / Última actualización: December 11, 2026_
 
 > **Draft for the app owner to review.** Fill in the bracketed details and have it checked before publishing. It describes what the app does as built.
 
-**Owner / Responsable:** Armando M, [contact email]
+**Owner / Responsable:** Armando M, armandocmata@gmail.com
 
 ## English
 
@@ -30,7 +30,7 @@ MiJale helps contractors write translated quotes and post job openings, and help
 
 **Children:** MiJale is not intended for children under 13.
 
-**Contact:** [contact email]
+**Contact:** armandocmata@gmail.com
 
 ## Español
 
@@ -56,4 +56,4 @@ MiJale les ayuda a los contratistas a hacer cotizaciones traducidas y publicar t
 
 **Menores:** MiJale no está dirigida a menores de 13 años.
 
-**Contacto:** [correo de contacto]
+**Contacto:** armandocmata@gmail.com

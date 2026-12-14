@@ -18,7 +18,7 @@ export const config = {
   /** Apple's standard EULA unless you publish your own terms. */
   termsUrl:
     env.EXPO_PUBLIC_TERMS_URL ?? 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',
-  supportEmail: env.EXPO_PUBLIC_SUPPORT_EMAIL ?? '',
+  supportEmail: env.EXPO_PUBLIC_SUPPORT_EMAIL ?? 'armandocmata@gmail.com',
 };
 
 /** Without Supabase credentials the app runs fully on-device (demo mode). */
