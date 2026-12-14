@@ -101,6 +101,6 @@ Privacy: https://github.com/AlbertAmado71/Mijale/blob/main/PRIVACY.md
 | Google Play category | Business |
 | Price | Free (with in-app subscriptions) |
 | Age rating | 4+ (App Store) / Everyone (Google Play). The questionnaire answers are all "No" or "None", except that users can communicate: apply messages reach contractors, so answer **Yes** to "users can interact or exchange information". |
-| Support URL | https://github.com/AlbertAmado71/Mijale (replace with your website or support page when you have one) |
+| Support URL | https://github.com/AlbertAmado71/Mijale/blob/main/SUPPORT.md |
 | Privacy policy URL | https://github.com/AlbertAmado71/Mijale/blob/main/PRIVACY.md |
-| Copyright | 2026 (your name or company) |
+| Copyright | 2026 Armando M |
