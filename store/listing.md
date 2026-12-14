@@ -7,7 +7,7 @@ Paste these into App Store Connect and Google Play Console. Spanish is the prima
 ## Español (Latinoamérica)
 
 **App name** (App Store ≤30, Google Play ≤30)
-MiJale: Cotizaciones y Empleo
+MiJale: Cotizaciones y Trabajo
 
 **Subtitle** (App Store ≤30)
 Tus cotizaciones, en inglés
