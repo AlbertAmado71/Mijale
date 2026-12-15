@@ -33,7 +33,8 @@ export default function QuoteDetail() {
   const share = async (bilingual: boolean) => {
     setSharing(bilingual ? 'bilingual' : 'customer');
     try {
-      await shareQuotePdf(q, profile, bilingual);
+      const logo = await backend.getLogo().catch(() => null);
+      await shareQuotePdf(q, profile, bilingual, logo);
       if (q.status === 'draft') await setStatus('sent');
     } catch (e) {
       Alert.alert(t.error, (e as Error).message);

@@ -1,12 +1,13 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { Alert, Text, View } from 'react-native';
+import { Alert, Image, Platform, Text, View } from 'react-native';
 import { Button, Card, Chip, Field, H2, LegalLinks, Muted, Screen, Segmented } from '../../components/ui';
 import { useApp } from '../../context/AppContext';
 import { useSubscription } from '../../context/SubscriptionContext';
 import { backend, type BlockedUser } from '../../lib/backend';
 import { isDemoMode } from '../../lib/config';
-import { colors, spacing } from '../../lib/theme';
+import { pickLogo, type LogoSource } from '../../lib/logo';
+import { colors, radius, spacing } from '../../lib/theme';
 import { TRADES } from '../../lib/trades';
 import type { Lang } from '../../lib/types';
 
@@ -17,6 +18,9 @@ export default function ProfileTab() {
     full_name: '',
     business_name: '',
     license_number: '',
+    business_address: '',
+    business_email: '',
+    website: '',
     phone: '',
     city: '',
     zip: '',
@@ -24,10 +28,13 @@ export default function ProfileTab() {
   });
   const [busy, setBusy] = useState(false);
   const [blocked, setBlocked] = useState<BlockedUser[]>([]);
+  const [logo, setLogo] = useState<string | null>(null);
+  const [logoBusy, setLogoBusy] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
       backend.listBlocked().then(setBlocked).catch(() => setBlocked([]));
+      backend.getLogo().then(setLogo).catch(() => setLogo(null));
     }, []),
   );
 
@@ -37,6 +44,9 @@ export default function ProfileTab() {
         full_name: profile.full_name,
         business_name: profile.business_name,
         license_number: profile.license_number,
+        business_address: profile.business_address ?? '',
+        business_email: profile.business_email ?? '',
+        website: profile.website ?? '',
         phone: profile.phone,
         city: profile.city,
         zip: profile.zip,
@@ -53,6 +63,24 @@ export default function ProfileTab() {
       ...f,
       trades: f.trades.includes(k) ? f.trades.filter((x) => x !== k) : [...f.trades, k],
     }));
+
+  const changeLogo = async (source: LogoSource | null) => {
+    setLogoBusy(true);
+    try {
+      const dataUrl = source ? await pickLogo(source) : null;
+      if (source && !dataUrl) return; // cancelled
+      await backend.setLogo(dataUrl);
+      setLogo(dataUrl);
+    } catch (e) {
+      const msg = (e as Error).message;
+      Alert.alert(
+        t.error,
+        msg === 'PERMISSION_DENIED' ? t.logoPermission : msg === 'LOGO_TOO_LARGE' ? t.logoTooLarge : msg,
+      );
+    } finally {
+      setLogoBusy(false);
+    }
+  };
 
   const save = async () => {
     setBusy(true);
@@ -107,12 +135,6 @@ export default function ProfileTab() {
       <H2>{t.profile}</H2>
       <Muted style={{ marginBottom: spacing.md }}>{profile.email}</Muted>
       <Field label={t.fullName} value={form.full_name} onChangeText={set('full_name')} />
-      {isContractor && (
-        <>
-          <Field label={t.businessName} value={form.business_name} onChangeText={set('business_name')} />
-          <Field label={t.license} value={form.license_number} onChangeText={set('license_number')} />
-        </>
-      )}
       <Field label={t.phone} value={form.phone} onChangeText={set('phone')} keyboardType="phone-pad" />
       <View style={{ flexDirection: 'row', gap: spacing.sm }}>
         <Field label={t.city} value={form.city} onChangeText={set('city')} style={{ flex: 2 }} />
@@ -127,6 +149,78 @@ export default function ProfileTab() {
           </View>
         ))}
       </View>
+
+      {isContractor && (
+        <>
+          <H2>{t.letterhead}</H2>
+          <Muted style={{ marginBottom: spacing.md }}>{t.letterheadHint}</Muted>
+          <Card style={{ alignItems: 'center' }}>
+            <View
+              style={{
+                width: 200,
+                height: 100,
+                borderRadius: radius.md,
+                borderWidth: 1,
+                borderStyle: logo ? 'solid' : 'dashed',
+                borderColor: colors.border,
+                backgroundColor: '#fff',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: spacing.sm,
+              }}
+            >
+              {logo ? (
+                <Image
+                  source={{ uri: logo }}
+                  style={{ width: '100%', height: '100%' }}
+                  resizeMode="contain"
+                  accessibilityLabel={t.logo}
+                />
+              ) : (
+                <Muted>{t.noLogo}</Muted>
+              )}
+            </View>
+            <View style={{ flexDirection: 'row', gap: spacing.sm, marginTop: spacing.md, flexWrap: 'wrap', justifyContent: 'center' }}>
+              <Button
+                title={t.chooseLogo}
+                icon="image-outline"
+                variant="secondary"
+                loading={logoBusy}
+                onPress={() => void changeLogo('library')}
+              />
+              {Platform.OS !== 'web' && (
+                <Button
+                  title={t.takeLogoPhoto}
+                  icon="camera-outline"
+                  variant="secondary"
+                  disabled={logoBusy}
+                  onPress={() => void changeLogo('camera')}
+                />
+              )}
+            </View>
+            {logo ? (
+              <Button title={t.removeLogo} variant="ghost" disabled={logoBusy} onPress={() => void changeLogo(null)} />
+            ) : null}
+          </Card>
+          <Field label={t.businessName} value={form.business_name} onChangeText={set('business_name')} />
+          <Field label={t.license} value={form.license_number} onChangeText={set('license_number')} />
+          <Field label={t.businessAddress} value={form.business_address} onChangeText={set('business_address')} multiline />
+          <Field
+            label={t.businessEmail}
+            value={form.business_email}
+            onChangeText={set('business_email')}
+            keyboardType="email-address"
+            autoCapitalize="none"
+          />
+          <Field
+            label={t.website}
+            value={form.website}
+            onChangeText={set('website')}
+            keyboardType="url"
+            autoCapitalize="none"
+          />
+        </>
+      )}
 
       <Button title={t.save} onPress={save} loading={busy} />
       <H2>{t.blockedUsers}</H2>

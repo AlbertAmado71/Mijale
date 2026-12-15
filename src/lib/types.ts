@@ -10,6 +10,10 @@ export interface Profile {
   phone: string;
   business_name: string;
   license_number: string;
+  /** Letterhead details printed on quote PDFs (contractors). */
+  business_address?: string;
+  business_email?: string;
+  website?: string;
   trades: string[];
   city: string;
   zip: string;

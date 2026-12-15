@@ -75,6 +75,14 @@
         {
           "locationWhenInUsePermission": "MiJale usa tu ubicación para mostrarte trabajos cerca de ti y ubicar los trabajos que publicas. / MiJale uses your location to show nearby jobs and place your job postings."
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "MiJale usa tus fotos para agregar el logo de tu negocio a tus cotizaciones. / MiJale uses your photos to add your business logo to your quotes.",
+          "cameraPermission": "MiJale usa la cámara para tomar una foto del logo de tu negocio para tus cotizaciones. / MiJale uses the camera to photograph your business logo for your quotes.",
+          "microphonePermission": false
+        }
       ]
     ],
     "scheme": "mijale",
