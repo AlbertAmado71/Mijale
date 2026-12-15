@@ -40,7 +40,7 @@
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
     "lint": "expo lint",
-    "build:quote-page": "node scripts/build-quote-page.mjs"
+    "build:web": "node scripts/build-web.mjs"
   },
   "private": true
 }
