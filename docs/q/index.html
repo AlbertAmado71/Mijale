@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="referrer" content="no-referrer" />
+<title>MiJale</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #FAF7F2; color: #1c1917; font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  #app { max-width: 760px; margin: 0 auto; padding: 16px; }
+  .card { background: #fff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 20px; margin-bottom: 14px; }
+  .center { text-align: center; }
+  .muted { color: #78716c; }
+  .small { font-size: 12px; }
+  .top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-bottom: 3px solid #C2410C; padding-bottom: 14px; }
+  .head { display: flex; align-items: center; gap: 14px; }
+  .logo { max-width: 140px; max-height: 70px; object-fit: contain; }
+  .biz { font-size: 19px; font-weight: 700; }
+  .badge h1 { margin: 0; color: #C2410C; letter-spacing: 2px; font-size: 20px; }
+  .badge { text-align: right; }
+  .row { display: flex; gap: 10px; margin-top: 14px; }
+  .row .btn { flex: 1; }
+  .grid { display: flex; flex-wrap: wrap; gap: 18px; margin: 18px 0 6px; }
+  .grid > div { flex: 1; min-width: 200px; }
+  .label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #78716c; margin-bottom: 3px; }
+  .scope { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+  .scope h2 { margin: 0; font-size: 16px; }
+  .tbadge { width: 42px; height: 42px; border-radius: 21px; background: #FFEDD5; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .trade { font-size: 11px; font-weight: 700; color: #C2410C; text-transform: uppercase; letter-spacing: 1px; }
+  .title { margin: 8px 0 4px; font-size: 16px; }
+  .sec { margin-top: 14px; }
+  .sechead { display: flex; align-items: center; gap: 8px; font-weight: 800; background: #FFF7ED; border-bottom: 2px solid #FED7AA; padding: 8px 10px; border-radius: 8px 8px 0 0; }
+  .item { display: flex; justify-content: space-between; gap: 12px; padding: 10px; border-bottom: 1px solid #f5f5f4; }
+  .amt { font-weight: 700; white-space: nowrap; }
+  .secsub { text-align: right; color: #78716c; font-size: 12px; padding: 6px 10px 0; }
+  .totals { margin: 16px 0 0 auto; max-width: 300px; }
+  .totals div { display: flex; justify-content: space-between; padding: 4px 4px; }
+  .totals .grand { font-size: 19px; font-weight: 800; border-top: 2px solid #1c1917; margin-top: 4px; padding-top: 8px; }
+  .notes { background: #faf7f2; border-radius: 10px; padding: 12px; margin-top: 16px; white-space: pre-wrap; }
+  .respond h2 { margin: 0 0 12px; font-size: 18px; }
+  label { display: block; font-size: 13px; font-weight: 600; color: #78716c; margin: 10px 0 6px; }
+  input, textarea { width: 100%; font: inherit; padding: 12px; border: 1px solid #e7e5e4; border-radius: 10px; background: #fff; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 50px; margin-top: 10px; border: 0; border-radius: 12px; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; text-decoration: none; }
+  .btn:disabled { opacity: .6; }
+  .approve { background: #15803D; color: #fff; }
+  .secondary { background: #FFEDD5; color: #9A3412; }
+  .ghost { background: transparent; color: #57534e; width: auto; }
+  .error { color: #B91C1C; font-weight: 600; min-height: 1em; margin: 8px 0 0; }
+  .answer { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+  .answer.ok { background: #F0FDF4; border-color: #86EFAC; color: #14532D; }
+  .answer.no { background: #F5F5F4; color: #44403c; }
+  .thanks { background: #F0FDF4; border-color: #86EFAC; color: #14532D; font-weight: 700; }
+  .foot { text-align: center; color: #a8a29e; font-size: 12px; }
+  .biz, .muted { overflow-wrap: anywhere; }
+  @media (max-width: 560px) {
+    .top { flex-direction: column; }
+    .head { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .logo { max-width: 200px; max-height: 80px; }
+    .badge { text-align: left; }
+  }
+  @media print { body { background: #fff; } .no-print { display: none !important; } .card { border: 0; padding: 0; } #app { padding: 0; } }
+</style>
+</head>
+<body>
+<main id="app"><div class="card center muted">…</div></main>
+<script src="app.js"></script>
+</body>
+</html>

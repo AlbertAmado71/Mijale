@@ -63,6 +63,14 @@ export interface Quote {
   target_lang: Lang;
   status: QuoteStatus;
   created_at: string;
+  /** Random token in the customer link (set by the server). */
+  share_token?: string;
+  /** First time the customer opened the link. */
+  viewed_at?: string | null;
+  /** When the customer approved or declined from the link, and the name they typed. */
+  responded_at?: string | null;
+  response_name?: string;
+  response_note?: string;
 }
 
 export type PayType = 'hour' | 'day' | 'job';

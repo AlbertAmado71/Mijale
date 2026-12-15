@@ -314,6 +314,9 @@ interface DemoDb {
 
 const DEMO_KEY = 'mijale.demo.db.v1';
 
+const uuidish = () =>
+  'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, () => Math.floor(Math.random() * 16).toString(16));
+
 function seedJobs(): DemoDb['jobs'] {
   const now = Date.now();
   const mk = (
@@ -557,6 +560,7 @@ function createDemoBackend(): Backend {
         ...q,
         id: uid(),
         owner_id: owner,
+        share_token: `${uuidish()}`,
         quote_number: 1000 + mine.length + 1,
         created_at: new Date().toISOString(),
       } as Quote;

@@ -20,7 +20,7 @@ MiJale helps contractors write translated quotes and post job openings, and help
 **Who can see it**
 - Job postings (except the contact phone) are visible to signed-in users. The contact phone is shown only to users with an active trial or subscription.
 - Your applications, with your name, phone and message, are visible to the contractor who posted the job.
-- Your quotes, business logo and letterhead details are visible only to you, until you share a quote PDF yourself.
+- Your quotes, business logo and letterhead details are visible only to you, until you share a quote PDF yourself or send the customer a quote link. A quote link opens a web page with that one quote and your letterhead; anyone who has the link can see it, so send it only to your customer. When the customer approves or declines it there, we save their typed name, optional message and the time, and show them to you.
 
 **Service providers:** Supabase (hosting and database), Anthropic (automatic translation; the text to translate is sent for processing), RevenueCat (subscription management), and Apple and Google (payments).
 
@@ -46,7 +46,7 @@ MiJale les ayuda a los contratistas a hacer cotizaciones traducidas y publicar t
 **Quién los ve**
 - Los trabajos publicados (excepto el teléfono de contacto) son visibles para los usuarios registrados. El teléfono sólo lo ven usuarios con prueba gratis o suscripción activa.
 - Tus solicitudes, con tu nombre, teléfono y mensaje, las ve el contratista que publicó el trabajo.
-- Tus cotizaciones, tu logo y los datos de tu membrete sólo los ves tú, hasta que tú compartas el PDF de una cotización.
+- Tus cotizaciones, tu logo y los datos de tu membrete sólo los ves tú, hasta que tú compartas el PDF de una cotización o le envíes al cliente el enlace de una cotización. El enlace abre una página web con esa cotización y tu membrete; cualquiera que tenga el enlace puede verla, así que envíalo sólo a tu cliente. Cuando el cliente la aprueba o la rechaza ahí, guardamos el nombre que escribe, su mensaje opcional y la hora, y te los mostramos.
 
 **Proveedores:** Supabase (servidores y base de datos), Anthropic (traducción automática; el texto a traducir se envía para procesarlo), RevenueCat (suscripciones), y Apple y Google (pagos).
 

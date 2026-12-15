@@ -1,12 +1,13 @@
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { ActivityIndicator, Alert, Linking, Text, View } from 'react-native';
+import * as SMS from 'expo-sms';
+import { ActivityIndicator, Alert, Linking, Share, Text, View } from 'react-native';
 import { Button, Card, H2, Muted, Screen } from '../../components/ui';
 import { useApp } from '../../context/AppContext';
 import { backend } from '../../lib/backend';
 import { money } from '../../lib/i18n';
-import { quoteTotals, shareQuotePdf } from '../../lib/quote';
+import { quoteLink, quoteTextMessage, quoteTotals, shareQuotePdf } from '../../lib/quote';
 import { colors, quoteStatusColor, radius, spacing } from '../../lib/theme';
 import { groupBySection, tradeIcon, tradeLabel } from '../../lib/trades';
 import type { Quote, QuoteStatus } from '../../lib/types';
@@ -14,6 +15,7 @@ import type { Quote, QuoteStatus } from '../../lib/types';
 export default function QuoteDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { t, lang, profile } = useApp();
+  const [texting, setTexting] = useState(false);
   const [q, setQ] = useState<Quote | null>(null);
   const [sharing, setSharing] = useState<null | 'customer' | 'bilingual'>(null);
 
@@ -40,6 +42,43 @@ export default function QuoteDetail() {
       Alert.alert(t.error, (e as Error).message);
     } finally {
       setSharing(null);
+    }
+  };
+
+  const fmtDate = (iso: string) =>
+    new Date(iso).toLocaleDateString(lang === 'es' ? 'es-US' : 'en-US', {
+      month: 'short',
+      day: 'numeric',
+      hour: 'numeric',
+      minute: '2-digit',
+    });
+
+  const markSentIfDraft = async () => {
+    if (q.status === 'draft') await setStatus('sent');
+  };
+
+  const sendText = async () => {
+    if (!quoteLink(q)) return Alert.alert(t.error, t.noShareLink);
+    setTexting(true);
+    try {
+      if (!(await SMS.isAvailableAsync())) return Alert.alert(t.error, t.smsUnavailable);
+      const to = q.customer_phone ? [q.customer_phone] : [];
+      const { result } = await SMS.sendSMSAsync(to, quoteTextMessage(q, profile));
+      if (result !== 'cancelled') await markSentIfDraft();
+    } catch (e) {
+      Alert.alert(t.error, (e as Error).message);
+    } finally {
+      setTexting(false);
+    }
+  };
+
+  const shareLink = async () => {
+    if (!quoteLink(q)) return Alert.alert(t.error, t.noShareLink);
+    try {
+      const res = await Share.share({ message: quoteTextMessage(q, profile) });
+      if (res.action !== Share.dismissedAction) await markSentIfDraft();
+    } catch (e) {
+      Alert.alert(t.error, (e as Error).message);
     }
   };
 
@@ -126,6 +165,40 @@ export default function QuoteDetail() {
         ) : null}
       </View>
 
+      {q.responded_at && (q.status === 'accepted' || q.status === 'declined') ? (
+        <Card
+          style={{
+            marginTop: spacing.md,
+            backgroundColor: q.status === 'accepted' ? '#F0FDF4' : colors.card,
+            borderColor: q.status === 'accepted' ? '#86EFAC' : colors.border,
+          }}
+        >
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+            <Ionicons
+              name={q.status === 'accepted' ? 'checkmark-circle' : 'close-circle'}
+              size={26}
+              color={q.status === 'accepted' ? '#15803D' : colors.muted}
+            />
+            <Text style={{ flex: 1, fontWeight: '700', color: colors.text }}>
+              {q.status === 'accepted'
+                ? t.customerApproved(q.response_name ?? '', fmtDate(q.responded_at))
+                : t.customerDeclined(q.response_name ?? '', fmtDate(q.responded_at))}
+            </Text>
+          </View>
+          {q.response_note ? (
+            <View style={{ marginTop: spacing.sm }}>
+              <Muted style={{ fontSize: 12 }}>{t.customerNote}</Muted>
+              <Text style={{ color: colors.text, marginTop: 2 }}>{q.response_note}</Text>
+            </View>
+          ) : null}
+        </Card>
+      ) : q.status === 'sent' ? (
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: spacing.md }}>
+          <Ionicons name={q.viewed_at ? 'eye' : 'eye-off-outline'} size={16} color={colors.muted} />
+          <Muted>{q.viewed_at ? t.customerViewed(fmtDate(q.viewed_at)) : t.notOpenedYet}</Muted>
+        </View>
+      ) : null}
+
       <H2>{t.workTitle}</H2>
       <Card>
         {tr && <Text style={{ fontSize: 12, fontWeight: '700', color: colors.accent }}>{q.target_lang.toUpperCase()}</Text>}
@@ -188,11 +261,26 @@ export default function QuoteDetail() {
       ) : null}
 
       <Button
+        title={t.sendText}
+        icon="chatbubble-ellipses"
+        onPress={() => void sendText()}
+        loading={texting}
+        style={{ marginTop: spacing.md }}
+      />
+      <Button
+        title={t.shareLink}
+        icon="link"
+        variant="secondary"
+        onPress={() => void shareLink()}
+        style={{ marginTop: spacing.sm }}
+      />
+      <Button
         title={`${t.shareQuote} · ${t.customerPdf}`}
         icon="share-outline"
+        variant="secondary"
         onPress={() => void share(false)}
         loading={sharing === 'customer'}
-        style={{ marginTop: spacing.md }}
+        style={{ marginTop: spacing.sm }}
       />
       {tr && (
         <Button

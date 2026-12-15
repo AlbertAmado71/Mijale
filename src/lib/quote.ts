@@ -1,5 +1,6 @@
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
+import { config } from './config';
 import { money, STRINGS } from './i18n';
 import { ICON_PATHS } from './iconPaths';
 import { groupBySection, tradeIcon, tradeLabel } from './trades';
@@ -7,6 +8,22 @@ import type { Lang, LineItem, Profile, Quote } from './types';
 
 const svgIcon = (name: string, size: number, color = '#C2410C') =>
   `<svg width="${size}" height="${size}" viewBox="0 0 24 24"><path fill="${color}" d="${ICON_PATHS[name] ?? ''}"/></svg>`;
+
+/** Link the customer opens to view and approve the quote. */
+export function quoteLink(q: Quote): string | null {
+  return q.share_token ? `${config.quoteLinkBase}?t=${q.share_token}` : null;
+}
+
+/** Text message for the customer, in the customer's language. */
+export function quoteTextMessage(q: Quote, contractor: Profile | null): string {
+  const link = quoteLink(q) ?? '';
+  const first = q.customer_name.trim().split(/\s+/)[0] ?? '';
+  const biz = contractor?.business_name || contractor?.full_name || 'MiJale';
+  const total = money(quoteTotals(q.items, q.tax_rate).total, q.target_lang);
+  return q.target_lang === 'es'
+    ? `Hola ${first}, ${biz} le envió la cotización #${q.quote_number} por ${total}. Véala y apruébela aquí: ${link}`
+    : `Hi ${first}, ${biz} sent you estimate #${q.quote_number} for ${total}. View and approve it here: ${link}`;
+}
 
 export function quoteTotals(items: LineItem[], taxRate: number) {
   const subtotal = items.reduce((s, i) => s + (Number(i.qty) || 0) * (Number(i.unit_price) || 0), 0);
