@@ -2,7 +2,7 @@
   "expo": {
     "name": "MiJale",
     "slug": "mijale",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -54,7 +54,8 @@
       "permissions": [
         "ACCESS_COARSE_LOCATION",
         "ACCESS_FINE_LOCATION",
-        "com.android.vending.BILLING"
+        "com.android.vending.BILLING",
+        "RECORD_AUDIO"
       ],
       "blockedPermissions": [
         "android.permission.SYSTEM_ALERT_WINDOW",
@@ -81,7 +82,17 @@
         {
           "photosPermission": "MiJale usa tus fotos para agregar el logo de tu negocio a tus cotizaciones. / MiJale uses your photos to add your business logo to your quotes.",
           "cameraPermission": "MiJale usa la cámara para tomar una foto del logo de tu negocio para tus cotizaciones. / MiJale uses the camera to photograph your business logo for your quotes.",
-          "microphonePermission": false
+          "microphonePermission": "MiJale usa el micrófono para que dictes tu cotización en voz alta. / MiJale uses the microphone so you can dictate your quote out loud."
+        }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "MiJale usa el micrófono para que dictes tu cotización en voz alta. / MiJale uses the microphone so you can dictate your quote out loud.",
+          "speechRecognitionPermission": "MiJale convierte lo que dices en texto para preparar tu cotización. / MiJale turns what you say into text to prepare your quote.",
+          "androidSpeechServicePackages": [
+            "com.google.android.googlequicksearchbox"
+          ]
         }
       ]
     ],

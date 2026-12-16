@@ -206,6 +206,24 @@ const es = {
   confirmDelete: '¿Seguro que la quieres borrar?',
   locationDenied: 'No diste permiso para usar tu ubicación.',
   placeNotFound: 'No encontramos ese lugar.',
+  voiceTitle: 'Díctala en voz alta',
+  voiceSub: 'Di el cliente, el trabajo y los precios. MiJale prepara la cotización.',
+  voiceListening: 'Te escucho…',
+  voiceExample:
+    'Ejemplo: “Cotización para Jennifer Smith, en el 1234 de Oak Street. Pintar sala y comedor, mano de obra mil cuatrocientos cincuenta. Nueve galones de pintura a setenta y ocho cada uno.”',
+  voicePlaceholder: 'Lo que digas aparecerá aquí. También puedes escribirlo.',
+  voiceStop: 'Listo',
+  voiceEditHint: 'Revisa el texto y corrige lo que haga falta.',
+  voicePrepare: 'Preparar cotización',
+  voicePreparing: 'Preparando tu cotización…',
+  voiceAgain: 'Volver a grabar',
+  voiceReplace: '¿Reemplazar lo que ya escribiste con la cotización dictada?',
+  voiceReplaceOk: 'Reemplazar',
+  voiceDone: '¡Listo! Revisa la cotización antes de guardarla.',
+  voiceMissingPrices: 'Algunos conceptos no tienen precio. Revisa los que están en $0.',
+  voiceDenied: 'Necesitamos permiso para usar el micrófono y el reconocimiento de voz. Actívalo en Ajustes.',
+  voiceUnavailable: 'El dictado no está disponible en este dispositivo. Puedes escribirlo aquí.',
+  voiceFailed: 'No pudimos preparar la cotización. Intenta de nuevo.',
 };
 
 export type Strings = typeof es;
@@ -416,6 +434,24 @@ const en: Strings = {
   confirmDelete: 'Are you sure you want to delete it?',
   locationDenied: 'Location permission denied.',
   placeNotFound: "We couldn't find that place.",
+  voiceTitle: 'Dictate it out loud',
+  voiceSub: 'Say the customer, the work and the prices. MiJale prepares the quote.',
+  voiceListening: 'Listening…',
+  voiceExample:
+    'Example: “Quote for Jennifer Smith, at 1234 Oak Street. Paint living room and dining room, labor fourteen fifty. Nine gallons of paint at seventy-eight each.”',
+  voicePlaceholder: 'What you say will appear here. You can also type it.',
+  voiceStop: 'Done',
+  voiceEditHint: 'Check the text and fix anything needed.',
+  voicePrepare: 'Prepare quote',
+  voicePreparing: 'Preparing your quote…',
+  voiceAgain: 'Record again',
+  voiceReplace: 'Replace what you already entered with the dictated quote?',
+  voiceReplaceOk: 'Replace',
+  voiceDone: 'Done! Review the quote before saving it.',
+  voiceMissingPrices: 'Some items have no price. Check the ones at $0.',
+  voiceDenied: 'We need permission to use the microphone and speech recognition. Turn it on in Settings.',
+  voiceUnavailable: "Dictation isn't available on this device. You can type it here.",
+  voiceFailed: "We couldn't prepare the quote. Please try again.",
 };
 
 export const STRINGS: Record<Lang, Strings> = { es, en };

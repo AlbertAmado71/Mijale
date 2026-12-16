@@ -2,10 +2,11 @@ import 'react-native-url-polyfill/auto';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { config, isDemoMode } from './config';
+import { demoDraft } from './demoDraft';
 import { glossaryTranslate } from './glossary';
 import { distanceMiles } from './geo';
 import { TRIAL_DAYS } from './theme';
-import type { Application, Job, JobSearch, Lang, Profile, Quote, Role } from './types';
+import type { Application, Job, JobSearch, Lang, Profile, Quote, QuoteDraft, Role } from './types';
 
 export type TranslateKind = 'quote' | 'job' | 'message';
 export type ReportReason = 'offensive' | 'spam' | 'scam' | 'other';
@@ -65,6 +66,8 @@ export interface Backend {
   hasApplied(jobId: string): Promise<boolean>;
 
   translate(texts: string[], from: Lang, to: Lang, kind: TranslateKind): Promise<string[]>;
+  /** Turn a dictated description of a job (speech transcript) into a quote draft, translated for the customer. */
+  draftQuote(transcript: string, from: Lang, to: Lang): Promise<QuoteDraft>;
 
   /** Records acceptance of the terms of use for the signed-in user. */
   acceptTerms(): Promise<void>;
@@ -266,6 +269,15 @@ function createSupabaseBackend(): Backend {
         return texts.map((t) => glossaryTranslate(t, from, to));
       }
       return data.translations as string[];
+    },
+    async draftQuote(transcript, from, to) {
+      const { data, error } = await sb.functions.invoke('draft-quote', { body: { transcript, from, to } });
+      if (error || !data?.draft) {
+        const ctx = (error as { context?: Response } | null)?.context;
+        if (ctx?.status === 402) throw new Error('SUBSCRIPTION_REQUIRED');
+        throw new Error('DRAFT_FAILED');
+      }
+      return data.draft as QuoteDraft;
     },
 
     async acceptTerms() {
@@ -662,6 +674,9 @@ function createDemoBackend(): Backend {
 
     async translate(texts, from, to) {
       return texts.map((t) => glossaryTranslate(t, from, to));
+    },
+    async draftQuote(transcript, from, to) {
+      return demoDraft(transcript, from, to);
     },
     async acceptTerms() {
       const db = await load();

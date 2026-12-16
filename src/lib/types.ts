@@ -38,6 +38,22 @@ export interface LineItem {
 
 export type QuoteSection = 'labor' | 'materials' | 'equipment' | 'permits' | 'cleanup' | 'other';
 
+/** A quote prepared by MiJale from a dictated (spoken) description. */
+export interface QuoteDraft {
+  customer_name: string;
+  customer_phone: string;
+  customer_email: string;
+  job_address: string;
+  trade: string;
+  title: string;
+  title_tr: string;
+  notes: string;
+  notes_tr: string;
+  /** Percent, or -1 when it was not said. */
+  tax_rate: number;
+  items: (Omit<LineItem, 'id'> & { section: QuoteSection; price_missing: boolean })[];
+}
+
 export type QuoteStatus = 'draft' | 'sent' | 'accepted' | 'declined';
 
 export interface Quote {
