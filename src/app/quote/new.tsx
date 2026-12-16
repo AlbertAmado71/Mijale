@@ -1,15 +1,16 @@
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Alert, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Button, Card, Chip, Field, H2, Muted, Screen, Segmented, TradePicker } from '../../components/ui';
+import { VoiceDraft } from '../../components/VoiceDraft';
 import { useApp } from '../../context/AppContext';
 import { backend } from '../../lib/backend';
 import { money, otherLang } from '../../lib/i18n';
 import { quoteTotals } from '../../lib/quote';
 import { colors, radius, spacing } from '../../lib/theme';
 import { groupBySection, QUOTE_SECTIONS, tradeIcon, tradeLabel } from '../../lib/trades';
-import type { Lang, LineItem, Quote, QuoteSection } from '../../lib/types';
+import type { Lang, LineItem, Quote, QuoteDraft, QuoteSection } from '../../lib/types';
 
 const newItem = (section: QuoteSection = 'labor'): LineItem => ({
   id: Math.random().toString(36).slice(2),
@@ -101,6 +102,51 @@ export default function QuoteEditor() {
     }
   };
 
+  /** Fill the form from a dictated quote. Asks first when the form already has work in it. */
+  const applyDraft = (d: QuoteDraft) => {
+    const apply = () => {
+      if (d.customer_name) setCustomerName(d.customer_name);
+      if (d.customer_phone) setCustomerPhone(d.customer_phone);
+      if (d.customer_email) setCustomerEmail(d.customer_email);
+      if (d.job_address) setAddress(d.job_address);
+      setTrade(d.trade || 'general');
+      setTitle(d.title);
+      setNotes(d.notes);
+      if (d.tax_rate >= 0) setTaxRate(String(d.tax_rate));
+      const newItems: LineItem[] = d.items.length
+        ? d.items.map((i) => ({
+            ...newItem(i.section),
+            description: i.description,
+            description_tr: needsTranslation ? i.description_tr : '',
+            qty: i.qty || 1,
+            unit_price: i.unit_price || 0,
+          }))
+        : [newItem()];
+      setItems(newItems);
+      if (needsTranslation) {
+        setTitleTr(d.title_tr);
+        setNotesTr(d.notes_tr);
+        const complete =
+          (!d.title || d.title_tr) && (!d.notes || d.notes_tr) && newItems.every((i) => !i.description || i.description_tr);
+        translatedFrom.current = complete ? sourceKey(d.title, d.notes, newItems) : null;
+      }
+      const missing = d.items.some((i) => i.price_missing || !i.unit_price);
+      const msg = missing ? `${t.voiceDone}\n\n${t.voiceMissingPrices}` : t.voiceDone;
+      if (Platform.OS === 'web') globalThis.alert?.(msg);
+      else Alert.alert('MiJale', msg);
+    };
+    const hasWork = title.trim() || items.some((i) => i.description.trim());
+    if (!hasWork) return apply();
+    if (Platform.OS === 'web') {
+      if (globalThis.confirm?.(t.voiceReplace)) apply();
+      return;
+    }
+    Alert.alert(t.voiceTitle, t.voiceReplace, [
+      { text: t.cancel, style: 'cancel' },
+      { text: t.voiceReplaceOk, onPress: apply },
+    ]);
+  };
+
   const save = async () => {
     const filled = items.filter((i) => i.description.trim());
     if (!customerName.trim() || !title.trim() || filled.length === 0) {
@@ -147,6 +193,7 @@ export default function QuoteEditor() {
 
   return (
     <Screen>
+      <VoiceDraft from={sourceLang} to={targetLang} onDraft={applyDraft} />
       <H2>{t.customer}</H2>
       <Field label={`${t.customerName} *`} value={customerName} onChangeText={setCustomerName} />
       <View style={{ flexDirection: 'row', gap: spacing.sm }}>
