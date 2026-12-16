@@ -20,7 +20,7 @@ export const config = {
     env.EXPO_PUBLIC_TERMS_URL ?? 'https://github.com/AlbertAmado71/Mijale/blob/main/TERMS.md',
   supportEmail: env.EXPO_PUBLIC_SUPPORT_EMAIL ?? 'armandocmata@gmail.com',
   /** Web page where customers view and approve a quote (docs/q, served by GitHub Pages). */
-  quoteLinkBase: env.EXPO_PUBLIC_QUOTE_LINK_BASE ?? 'https://albertamado71.github.io/Mijale/q/',
+  quoteLinkBase: env.EXPO_PUBLIC_QUOTE_LINK_BASE ?? 'https://mijale.com/q/',
 };
 
 /** Without Supabase credentials the app runs fully on-device (demo mode). */
