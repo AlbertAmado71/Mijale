@@ -1,5 +1,6 @@
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
+import { config } from './config';
 import { money, STRINGS } from './i18n';
 import { ICON_PATHS } from './iconPaths';
 import { groupBySection, tradeIcon, tradeLabel } from './trades';
@@ -7,6 +8,22 @@ import type { Lang, LineItem, Profile, Quote } from './types';
 
 const svgIcon = (name: string, size: number, color = '#C2410C') =>
   `<svg width="${size}" height="${size}" viewBox="0 0 24 24"><path fill="${color}" d="${ICON_PATHS[name] ?? ''}"/></svg>`;
+
+/** Link the customer opens to view and approve the quote. */
+export function quoteLink(q: Quote): string | null {
+  return q.share_token ? `${config.quoteLinkBase}?t=${q.share_token}` : null;
+}
+
+/** Text message for the customer, in the customer's language. */
+export function quoteTextMessage(q: Quote, contractor: Profile | null): string {
+  const link = quoteLink(q) ?? '';
+  const first = q.customer_name.trim().split(/\s+/)[0] ?? '';
+  const biz = contractor?.business_name || contractor?.full_name || 'MiJale';
+  const total = money(quoteTotals(q.items, q.tax_rate).total, q.target_lang);
+  return q.target_lang === 'es'
+    ? `Hola ${first}, ${biz} le envió la cotización #${q.quote_number} por ${total}. Véala y apruébela aquí: ${link}`
+    : `Hi ${first}, ${biz} sent you estimate #${q.quote_number} for ${total}. View and approve it here: ${link}`;
+}
 
 export function quoteTotals(items: LineItem[], taxRate: number) {
   const subtotal = items.reduce((s, i) => s + (Number(i.qty) || 0) * (Number(i.unit_price) || 0), 0);
@@ -67,7 +84,16 @@ const PDF_LABELS: Record<Lang, Record<string, string>> = {
   },
 };
 
-export function quoteHtml(q: Quote, contractor: Profile | null, bilingual: boolean): string {
+/** Only embed images we produced ourselves (PNG/JPEG data URLs). */
+const safeLogo = (logo?: string | null) =>
+  logo && /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(logo) ? logo : null;
+
+export function quoteHtml(
+  q: Quote,
+  contractor: Profile | null,
+  bilingual: boolean,
+  logo?: string | null,
+): string {
   const lang = q.target_lang;
   const L = PDF_LABELS[lang];
   const S = STRINGS[lang];
@@ -99,6 +125,9 @@ export function quoteHtml(q: Quote, contractor: Profile | null, bilingual: boole
   const trade = q.trade || 'general';
 
   const biz = contractor?.business_name || contractor?.full_name || '';
+  const logoSrc = safeLogo(logo);
+  const bizEmail = contractor?.business_email || contractor?.email || '';
+  const website = contractor?.website || '';
 
   return `<!DOCTYPE html><html><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -106,6 +135,8 @@ export function quoteHtml(q: Quote, contractor: Profile | null, bilingual: boole
   * { box-sizing: border-box; }
   body { font-family: -apple-system, Helvetica, Arial, sans-serif; color: #1c1917; margin: 0; padding: 36px; font-size: 13px; }
   .top { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid #C2410C; padding-bottom: 16px; }
+  .head { display: flex; align-items: center; gap: 16px; }
+  .logo { max-width: 170px; max-height: 80px; object-fit: contain; }
   .biz { font-size: 20px; font-weight: 700; }
   .muted { color: #78716c; }
   .badge { text-align: right; }
@@ -134,11 +165,16 @@ export function quoteHtml(q: Quote, contractor: Profile | null, bilingual: boole
   .foot { margin-top: 32px; font-size: 10px; color: #a8a29e; text-align: center; }
 </style></head><body>
   <div class="top">
-    <div>
-      <div class="biz">${esc(biz)}</div>
-      ${contractor?.phone ? `<div class="muted">${esc(contractor.phone)}</div>` : ''}
-      ${contractor?.email ? `<div class="muted">${esc(contractor.email)}</div>` : ''}
-      ${contractor?.license_number ? `<div class="muted">${L.license}: ${esc(contractor.license_number)}</div>` : ''}
+    <div class="head">
+      ${logoSrc ? `<img class="logo" src="${logoSrc}" alt=""/>` : ''}
+      <div>
+        <div class="biz">${esc(biz)}</div>
+        ${contractor?.business_address ? `<div class="muted">${esc(contractor.business_address)}</div>` : ''}
+        ${contractor?.phone ? `<div class="muted">${esc(contractor.phone)}</div>` : ''}
+        ${bizEmail ? `<div class="muted">${esc(bizEmail)}</div>` : ''}
+        ${website ? `<div class="muted">${esc(website)}</div>` : ''}
+        ${contractor?.license_number ? `<div class="muted">${L.license}: ${esc(contractor.license_number)}</div>` : ''}
+      </div>
     </div>
     <div class="badge">
       <h1>${L.quote}</h1>
@@ -175,8 +211,13 @@ export function quoteHtml(q: Quote, contractor: Profile | null, bilingual: boole
 </body></html>`;
 }
 
-export async function shareQuotePdf(q: Quote, contractor: Profile | null, bilingual: boolean) {
-  const { uri } = await Print.printToFileAsync({ html: quoteHtml(q, contractor, bilingual) });
+export async function shareQuotePdf(
+  q: Quote,
+  contractor: Profile | null,
+  bilingual: boolean,
+  logo?: string | null,
+) {
+  const { uri } = await Print.printToFileAsync({ html: quoteHtml(q, contractor, bilingual, logo) });
   if (await Sharing.isAvailableAsync()) {
     await Sharing.shareAsync(uri, {
       mimeType: 'application/pdf',

@@ -43,6 +43,10 @@ export interface Backend {
 
   getProfile(userId: string): Promise<Profile | null>;
   updateProfile(userId: string, patch: Partial<Profile>): Promise<Profile>;
+  /** The signed-in user's business logo as a data URL (data:image/...;base64,...), or null. */
+  getLogo(): Promise<string | null>;
+  /** Save (or with null, remove) the signed-in user's business logo. */
+  setLogo(dataUrl: string | null): Promise<void>;
 
   listQuotes(): Promise<Quote[]>;
   getQuote(id: string): Promise<Quote | null>;
@@ -150,6 +154,23 @@ function createSupabaseBackend(): Backend {
       return check(
         await sb.from('profiles').update(safe).eq('id', userId).select('*').single(),
       ) as Profile;
+    },
+
+    async getLogo() {
+      const row = check(await sb.from('business_logos').select('data_url').maybeSingle()) as { data_url: string } | null;
+      return row?.data_url ?? null;
+    },
+    async setLogo(dataUrl) {
+      const owner_id = await me();
+      if (dataUrl) {
+        check(
+          await sb
+            .from('business_logos')
+            .upsert({ owner_id, data_url: dataUrl, updated_at: new Date().toISOString() }),
+        );
+      } else {
+        check(await sb.from('business_logos').delete().eq('owner_id', owner_id));
+      }
     },
 
     async listQuotes() {
@@ -287,9 +308,14 @@ interface DemoDb {
   session: string | null;
   blocks?: { blocker_id: string; blocked_id: string; blocked_name: string }[];
   reports?: (ReportInput & { reporter_id: string; created_at: string })[];
+  /** Business logos by user id (data URLs). */
+  logos?: Record<string, string>;
 }
 
 const DEMO_KEY = 'mijale.demo.db.v1';
+
+const uuidish = () =>
+  'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, () => Math.floor(Math.random() * 16).toString(16));
 
 function seedJobs(): DemoDb['jobs'] {
   const now = Date.now();
@@ -476,6 +502,7 @@ function createDemoBackend(): Backend {
       db.applications = db.applications.filter((a) => a.worker_id !== id && !myJobs.has(a.job_id));
       db.blocks = (db.blocks ?? []).filter((b) => b.blocker_id !== id && b.blocked_id !== id);
       db.reports = (db.reports ?? []).filter((r) => r.reporter_id !== id);
+      if (db.logos) delete db.logos[id];
       db.session = null;
       await persist();
       emit(null);
@@ -491,6 +518,19 @@ function createDemoBackend(): Backend {
       db.profiles[i] = { ...db.profiles[i], ...safe };
       await persist();
       return db.profiles[i];
+    },
+
+    async getLogo() {
+      const db = await load();
+      return (db.session && db.logos?.[db.session]) || null;
+    },
+    async setLogo(dataUrl) {
+      const db = await load();
+      const id = await me();
+      db.logos = { ...(db.logos ?? {}) };
+      if (dataUrl) db.logos[id] = dataUrl;
+      else delete db.logos[id];
+      await persist();
     },
 
     async listQuotes() {
@@ -520,6 +560,7 @@ function createDemoBackend(): Backend {
         ...q,
         id: uid(),
         owner_id: owner,
+        share_token: `${uuidish()}`,
         quote_number: 1000 + mine.length + 1,
         created_at: new Date().toISOString(),
       } as Quote;

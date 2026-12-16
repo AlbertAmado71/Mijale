@@ -10,7 +10,7 @@ MiJale helps contractors write translated quotes and post job openings, and help
 
 **What we collect**
 - **Account information:** your name, email address, password (stored encrypted by our hosting provider), role (contractor or worker) and preferred language.
-- **Profile information you choose to add:** phone number, business name, license number, city, ZIP code and trades.
+- **Profile information you choose to add:** phone number, business name, license number, city, ZIP code and trades. Contractors can also add a business address, business email, website and a business logo (an image you pick from your photos or take with the camera), which are printed on the quotes you share.
 - **Content you create:** quotes, including the customer details you enter (name, phone, email, job address); job postings, including their location and contact phone; and job applications and their messages.
 - **Location:** with your permission, your device location is used to search for nearby jobs and to fill in a job posting's address. The location of a job posting is stored with the posting. Your location while searching is not stored.
 - **Subscription status:** whether you have an active subscription, received from Apple or Google through our subscription provider. We do not receive your payment card details.
@@ -20,7 +20,7 @@ MiJale helps contractors write translated quotes and post job openings, and help
 **Who can see it**
 - Job postings (except the contact phone) are visible to signed-in users. The contact phone is shown only to users with an active trial or subscription.
 - Your applications, with your name, phone and message, are visible to the contractor who posted the job.
-- Your quotes are visible only to you, until you share the PDF yourself.
+- Your quotes, business logo and letterhead details are visible only to you, until you share a quote PDF yourself or send the customer a quote link. A quote link opens a web page with that one quote and your letterhead; anyone who has the link can see it, so send it only to your customer. When the customer approves or declines it there, we save their typed name, optional message and the time, and show them to you.
 
 **Service providers:** Supabase (hosting and database), Anthropic (automatic translation; the text to translate is sent for processing), RevenueCat (subscription management), and Apple and Google (payments).
 
@@ -36,7 +36,7 @@ MiJale les ayuda a los contratistas a hacer cotizaciones traducidas y publicar t
 
 **Qué recopilamos**
 - **Datos de la cuenta:** nombre, correo electrónico, contraseña (guardada cifrada por nuestro proveedor), rol (contratista o trabajador) e idioma.
-- **Datos de perfil que decides agregar:** teléfono, nombre del negocio, número de licencia, ciudad, código postal y oficios.
+- **Datos de perfil que decides agregar:** teléfono, nombre del negocio, número de licencia, ciudad, código postal y oficios. Los contratistas también pueden agregar la dirección, el correo y el sitio web del negocio, y un logo (una imagen que eliges de tus fotos o tomas con la cámara), que salen en las cotizaciones que compartes.
 - **Contenido que creas:** cotizaciones, incluidos los datos del cliente que escribas (nombre, teléfono, correo, dirección de la obra); trabajos publicados, con su ubicación y teléfono de contacto; y solicitudes de trabajo con sus mensajes.
 - **Ubicación:** con tu permiso, usamos la ubicación de tu teléfono para buscar trabajos cercanos y llenar la dirección de un trabajo que publicas. La ubicación de un trabajo publicado se guarda con él. Tu ubicación al buscar no se guarda.
 - **Estado de la suscripción:** si tienes una suscripción activa, información que Apple o Google nos envían a través de nuestro proveedor de suscripciones. No recibimos los datos de tu tarjeta.
@@ -46,7 +46,7 @@ MiJale les ayuda a los contratistas a hacer cotizaciones traducidas y publicar t
 **Quién los ve**
 - Los trabajos publicados (excepto el teléfono de contacto) son visibles para los usuarios registrados. El teléfono sólo lo ven usuarios con prueba gratis o suscripción activa.
 - Tus solicitudes, con tu nombre, teléfono y mensaje, las ve el contratista que publicó el trabajo.
-- Tus cotizaciones sólo las ves tú, hasta que tú compartas el PDF.
+- Tus cotizaciones, tu logo y los datos de tu membrete sólo los ves tú, hasta que tú compartas el PDF de una cotización o le envíes al cliente el enlace de una cotización. El enlace abre una página web con esa cotización y tu membrete; cualquiera que tenga el enlace puede verla, así que envíalo sólo a tu cliente. Cuando el cliente la aprueba o la rechaza ahí, guardamos el nombre que escribe, su mensaje opcional y la hora, y te los mostramos.
 
 **Proveedores:** Supabase (servidores y base de datos), Anthropic (traducción automática; el texto a traducir se envía para procesarlo), RevenueCat (suscripciones), y Apple y Google (pagos).
 
