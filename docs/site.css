@@ -89,6 +89,7 @@ details p { margin: 10px 0 0; color: #44403C; }
 .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .feat { background: var(--bg); border: 1px solid var(--border); border-radius: 18px; padding: 22px; }
 .feat h3 { font-size: 18px; margin: 12px 0 6px; }
+.feat .new { display: inline-block; vertical-align: 2px; margin-left: 6px; background: #0F766E; color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; border-radius: 999px; padding: 3px 8px; }
 .feat p { margin: 0; color: #44403C; font-size: 16px; }
 .ic { display: inline-flex; width: 48px; height: 48px; border-radius: 14px; background: var(--primary-soft); align-items: center; justify-content: center; }
 
