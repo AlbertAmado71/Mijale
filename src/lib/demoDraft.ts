@@ -26,7 +26,7 @@ export function demoDraft(transcript: string, from: Lang, to: Lang): QuoteDraft 
   const items: QuoteDraft['items'] = [];
   const scope: string[] = [];
   for (const p of parts) {
-    const c = p.match(/(?:cotizaci[oó]n|quote|presupuesto)\s+(?:para|for)\s+([^,]+)/i);
+    const c = p.match(/(?:cotizaci[oó]n|estimado|quote|presupuesto)\s+(?:para|for)\s+([^,]+)/i);
     if (c) { customer = c[1].trim(); const a = p.match(/(?:en el|en la|at)\s+(.+)$/i); if (a) address = a[1].trim(); continue; }
     const tx = p.match(/(?:impuesto|tax)\D*([\d.]+)/i);
     if (tx) { tax = Number(tx[1]); continue; }

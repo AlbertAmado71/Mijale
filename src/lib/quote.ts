@@ -21,7 +21,7 @@ export function quoteTextMessage(q: Quote, contractor: Profile | null): string {
   const biz = contractor?.business_name || contractor?.full_name || 'MiJale';
   const total = money(quoteTotals(q.items, q.tax_rate).total, q.target_lang);
   return q.target_lang === 'es'
-    ? `Hola ${first}, ${biz} le envió la cotización #${q.quote_number} por ${total}. Véala y apruébela aquí: ${link}`
+    ? `Hola ${first}, ${biz} le envió el estimado #${q.quote_number} por ${total}. Véalo y apruébelo aquí: ${link}`
     : `Hi ${first}, ${biz} sent you estimate #${q.quote_number} for ${total}. View and approve it here: ${link}`;
 }
 
@@ -67,10 +67,10 @@ const PDF_LABELS: Record<Lang, Record<string, string>> = {
     sectionSubtotal: 'Section subtotal',
   },
   es: {
-    quote: 'COTIZACIÓN',
+    quote: 'ESTIMADO',
     date: 'Fecha',
-    validUntil: 'Válida hasta',
-    preparedFor: 'Preparada para',
+    validUntil: 'Válido hasta',
+    preparedFor: 'Preparado para',
     jobSite: 'Dirección de la obra',
     scope: 'Trabajo a realizar',
     desc: 'Descripción',
