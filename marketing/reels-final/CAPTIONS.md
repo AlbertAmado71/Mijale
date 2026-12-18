@@ -1,0 +1,114 @@
+# MiJale: reels finales (15 s) con texto para Facebook
+
+## 01-traducir
+Video: `01-traducir/mijale-traducir.mp4`
+
+```
+¿Te cuesta hacer estimados en inglés? 🤔
+Con MiJale lo escribes en español y tu cliente lo recibe en inglés, bien profesional 💼
+
+📲 Prueba 14 días gratis: https://apps.apple.com/app/id6847269745
+
+#contratistas #hispanosenusa #construccion #MiJale #estimados #pintores
+```
+
+## 02-buscar-trabajo
+Video: `02-buscar-trabajo/mijale-buscar-trabajo.mp4`
+
+```
+¿Buscas trabajo? 👷
+Encuentra trabajos cerca de ti, ve cuánto pagan y manda tu solicitud o llama directo 📍
+
+📲 Prueba 14 días gratis: https://apps.apple.com/app/id6847269745
+
+#contratistas #hispanosenusa #construccion #MiJale #trabajo #empleo
+```
+
+## 03-publica-trabajo
+Video: `03-publica-trabajo/mijale-publica-trabajo.mp4`
+
+```
+¿Necesitas trabajadores? 🔨
+Publica tu trabajo en MiJale y los trabajadores de tu área lo pueden ver.
+
+📲 Prueba 14 días gratis: https://apps.apple.com/app/id6847269745
+
+#contratistas #hispanosenusa #construccion #MiJale #trabajo #contratando
+```
+
+## 04-estimados
+Video: `04-estimados/mijale-estimados.mp4`
+
+```
+Estimados que se ven profesionales 💼
+Mano de obra, materiales y equipo por secciones, con impuesto incluido. Y ves cuáles te aceptaron ✅
+
+📲 Prueba 14 días gratis: https://apps.apple.com/app/id6847269745
+
+#contratistas #hispanosenusa #construccion #MiJale #estimados #remodelacion
+```
+
+## 05-antes-y-despues
+Video: `05-antes-y-despues/mijale-antes-y-despues.mp4`
+
+```
+¿Tus estimados todavía son a mano? ✍️
+Con MiJale se ven así: en inglés, con los datos de tu negocio y bien profesional 🔥
+
+📲 Prueba 14 días gratis: https://apps.apple.com/app/id6847269745
+
+#contratistas #hispanosenusa #construccion #MiJale #estimados #negocio
+```
+
+## 06-todos-los-oficios
+Video: `06-todos-los-oficios/mijale-todos-los-oficios.mp4`
+
+```
+Pintor, techero, albañil, plomero… 🔨
+MiJale es para todos los oficios. Cada estimado lleva el ícono de tu oficio.
+
+📲 Prueba 14 días gratis: https://apps.apple.com/app/id6847269745
+
+#contratistas #hispanosenusa #construccion #MiJale #pintores #techeros #albañiles #plomeros
+```
+
+## 07-trabajos-en-ingles
+Video: `07-trabajos-en-ingles/mijale-trabajos-en-ingles.mp4`
+
+```
+¿Ves trabajos en inglés y no les entiendes? 🇺🇸
+MiJale te los traduce al español. Ve cuánto pagan, dónde es, y llama directo al contratista 📞
+
+📲 Prueba 14 días gratis: https://apps.apple.com/app/id6847269745
+
+#contratistas #hispanosenusa #construccion #MiJale #trabajo #empleo
+```
+
+## 08-precios
+Video: `08-precios/mijale-precios.mp4`
+
+```
+¿Cuánto cuesta MiJale? 💵
+✅ 14 días gratis, sin tarjeta
+👷 Trabajadores: $7.99 al mes
+🔨 Contratistas: $19.99 al mes
+Cancela cuando quieras.
+
+📲 Prueba 14 días gratis: https://apps.apple.com/app/id6847269745
+
+#contratistas #hispanosenusa #construccion #MiJale
+```
+
+## 09-tres-razones
+Video: `09-tres-razones/mijale-tres-razones.mp4`
+
+```
+3 razones para usar MiJale 👇
+1️⃣ Haces estimados en inglés, sin saber inglés
+2️⃣ Encuentras trabajo o trabajadores cerca de ti
+3️⃣ Te ves más profesional que la competencia 💪
+
+📲 Prueba 14 días gratis: https://apps.apple.com/app/id6847269745
+
+#contratistas #hispanosenusa #construccion #MiJale
+```
