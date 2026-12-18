@@ -76,7 +76,7 @@ export default function BusinessGuide() {
         ]}
       />
       <Card style={{ marginTop: spacing.sm }}>
-        <Compare T={T} state={st} />
+        <Compare T={T} state={st} lang={lang} />
       </Card>
 
       <View style={s.progressRow}>
@@ -115,9 +115,9 @@ export default function BusinessGuide() {
   );
 }
 
-function Compare({ T, state }: { T: (typeof BUSINESS_TEXT)['es']; state: (typeof BUSINESS_STATES)[number] | null }) {
+function Compare({ T, state, lang }: { T: (typeof BUSINESS_TEXT)['es']; state: (typeof BUSINESS_STATES)[number] | null; lang: 'es' | 'en' }) {
   const rows: [string, string, string][] = [
-    [T.cmpCost, state ? state.dba.fee : T.cmpVaries, state ? `$${state.llc.fee}` + (state.llc.feePlus ? '+' : '') : T.cmpVaries],
+    [T.cmpCost, state ? state.dba.fee[lang] : T.cmpVaries, state ? `$${state.llc.fee}` + (state.llc.feePlus ? '+' : '') : T.cmpVaries],
     [T.cmpProtect, T.cmpNo, T.cmpYes],
     [T.cmpTaxes, T.cmpTaxesDba, T.cmpTaxesLlc],
     [T.cmpPaper, T.cmpLow, T.cmpMore],
@@ -158,7 +158,7 @@ function StepCard({
 }) {
   const [open, setOpen] = useState(n === 1);
   return (
-    <Card style={[s.step, done && { borderColor: '#86EFAC', backgroundColor: '#F0FDF4' }]}>
+    <Card style={done ? { ...s.step, borderColor: '#86EFAC', backgroundColor: '#F0FDF4' } : s.step}>
       <Pressable style={s.stepHead} onPress={() => setOpen((o) => !o)} accessibilityRole="button">
         <View style={[s.num, done && { backgroundColor: colors.success }]}>
           {done ? <Ionicons name="checkmark" size={18} color="#fff" /> : <Text style={s.numText}>{n}</Text>}
