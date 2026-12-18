@@ -1,6 +1,7 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { Alert, Image, Platform, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { Alert, Image, Platform, Pressable, Text, View } from 'react-native';
 import { Button, Card, Chip, Field, H2, LegalLinks, Muted, Screen, Segmented } from '../../components/ui';
 import { useApp } from '../../context/AppContext';
 import { useSubscription } from '../../context/SubscriptionContext';
@@ -121,6 +122,32 @@ export default function ProfileTab() {
           />
         </View>
       </Card>
+
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => router.push('/negocio')}
+        style={({ pressed }) => ({
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: spacing.md,
+          backgroundColor: colors.card,
+          borderWidth: 1,
+          borderColor: '#FDBA74',
+          borderRadius: radius.md,
+          padding: spacing.md,
+          marginTop: spacing.md,
+          opacity: pressed ? 0.85 : 1,
+        })}
+      >
+        <View style={{ width: 44, height: 44, borderRadius: 12, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' }}>
+          <Ionicons name="business" size={24} color="#fff" />
+        </View>
+        <View style={{ flex: 1 }}>
+          <Text style={{ fontWeight: '800', fontSize: 16, color: colors.text }}>{t.businessGuide}</Text>
+          <Muted>{t.businessGuideSub}</Muted>
+        </View>
+        <Ionicons name="chevron-forward" size={20} color={colors.primary} />
+      </Pressable>
 
       <H2>{t.language}</H2>
       <Segmented<Lang>

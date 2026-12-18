@@ -26,6 +26,7 @@ function RootStack() {
       <Stack.Screen name="quote/[id]" options={{ title: t.quotes }} />
       <Stack.Screen name="job/new" options={{ title: t.postJob }} />
       <Stack.Screen name="job/[id]" options={{ title: t.jobs }} />
+      <Stack.Screen name="negocio" options={{ title: t.businessGuide }} />
       <Stack.Screen name="paywall" options={{ presentation: 'modal', headerShown: false }} />
     </Stack>
   );

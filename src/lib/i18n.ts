@@ -1,6 +1,8 @@
 import type { Lang } from './types';
 
 const es = {
+  businessGuide: 'Abre tu negocio',
+  businessGuideSub: 'Guía gratis para registrar tu negocio en tu estado',
   appTagline: 'Estimados profesionales y trabajo cerca de ti, en tu idioma.',
   chooseLanguage: 'Elige tu idioma',
   iAm: 'Soy…',
@@ -229,6 +231,8 @@ const es = {
 export type Strings = typeof es;
 
 const en: Strings = {
+  businessGuide: 'Start your business',
+  businessGuideSub: 'Free guide to register your business in your state',
   appTagline: 'Professional quotes and work, in your language.',
   chooseLanguage: 'Choose your language',
   iAm: 'I am a…',
