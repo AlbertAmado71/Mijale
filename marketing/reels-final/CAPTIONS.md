@@ -113,7 +113,8 @@ Video: `09-tres-razones/mijale-tres-razones.mp4`
 #contratistas #hispanosenusa #construccion #MiJale
 ```
 
-## 10 · Cliente aprueba (`10-cliente-aprueba/`)
+## 10-cliente-aprueba
+Video: `10-cliente-aprueba/mijale-cliente-aprueba.mp4`
 
 ```
 ¿Tu cliente no te contesta el estimado? 🤔
