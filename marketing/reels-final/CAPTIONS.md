@@ -112,3 +112,14 @@ Video: `09-tres-razones/mijale-tres-razones.mp4`
 
 #contratistas #hispanosenusa #construccion #MiJale
 ```
+
+## 10 · Cliente aprueba (`10-cliente-aprueba/`)
+
+```
+¿Tu cliente no te contesta el estimado? 🤔
+Con MiJale se lo mandas por mensaje de texto, lo aprueba con un toque y tú te enteras al instante ✅
+
+📲 Prueba 14 días gratis: https://apps.apple.com/app/id6847269745
+
+#contratistas #hispanosenusa #construccion #MiJale #estimados #negocio
+```
