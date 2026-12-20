@@ -124,3 +124,39 @@ Con MiJale se lo mandas por mensaje de texto, lo aprueba con un toque y tú te e
 
 #contratistas #hispanosenusa #construccion #MiJale #estimados #negocio
 ```
+
+## 11-en-espanol
+Video: `11-en-espanol/mijale-en-espanol.mp4`
+
+```
+¿Tu programa de estimados está todo en inglés? 🤯
+MiJale está en español de principio a fin. Tú escribes en español y tu cliente lo recibe en inglés 🇺🇸
+
+📲 Prueba 14 días gratis: https://apps.apple.com/app/id6847269745
+
+#contratistas #hispanosenusa #construccion #MiJale #estimados #ingles
+```
+
+## 12-tu-logo
+Video: `12-tu-logo/mijale-tu-logo.mp4`
+
+```
+¿Quieres verte como una compañía grande? 🏢
+Sube tu logo a MiJale y sale en cada estimado, con tu licencia y los datos de tu negocio 💼
+
+📲 Prueba 14 días gratis: https://apps.apple.com/app/id6847269745
+
+#contratistas #hispanosenusa #construccion #MiJale #estimados #negocio
+```
+
+## 13-primero-gana
+Video: `13-primero-gana/mijale-primero-gana.mp4`
+
+```
+¿Tu competencia te gana los trabajos? ⏰
+Con MiJale haces el estimado ahí mismo y se lo mandas por mensaje antes de irte. ¡El que manda primero, gana! 🏆
+
+📲 Prueba 14 días gratis: https://apps.apple.com/app/id6847269745
+
+#contratistas #hispanosenusa #construccion #MiJale #estimados #remodelacion
+```
