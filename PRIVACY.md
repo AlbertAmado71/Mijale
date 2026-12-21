@@ -1,6 +1,6 @@
 # MiJale Privacy Policy / Política de privacidad
 
-_Last updated / Última actualización: December 14, 2026_
+_Last updated / Última actualización: December 21, 2026_
 
 **Owner / Responsable:** Armando M, armandocmata@gmail.com
 
@@ -14,6 +14,7 @@ MiJale helps contractors write translated quotes and post job openings, and help
 - **Content you create:** quotes, including the customer details you enter (name, phone, email, job address); job postings, including their location and contact phone; and job applications and their messages.
 - **Location:** with your permission, your device location is used to search for nearby jobs and to fill in a job posting's address. The location of a job posting is stored with the posting. Your location while searching is not stored.
 - **Subscription status:** whether you have an active subscription, received from Apple or Google through our subscription provider. We do not receive your payment card details.
+- **Microphone:** if you choose to dictate a quote, your phone's speech recognition service (such as Google's or Apple's) turns your voice into text. We don't store the audio. The text is sent to Anthropic to prepare and translate your quote.
 
 **How we use it:** to run the app: your account, quotes, PDFs, job postings and applications, matching jobs by distance, translating text, and checking your free trial and subscription. We do not sell your data, use it for advertising, or track you across other apps or websites.
 
@@ -40,6 +41,7 @@ MiJale les ayuda a los contratistas a hacer cotizaciones traducidas y publicar t
 - **Contenido que creas:** cotizaciones, incluidos los datos del cliente que escribas (nombre, teléfono, correo, dirección de la obra); trabajos publicados, con su ubicación y teléfono de contacto; y solicitudes de trabajo con sus mensajes.
 - **Ubicación:** con tu permiso, usamos la ubicación de tu teléfono para buscar trabajos cercanos y llenar la dirección de un trabajo que publicas. La ubicación de un trabajo publicado se guarda con él. Tu ubicación al buscar no se guarda.
 - **Estado de la suscripción:** si tienes una suscripción activa, información que Apple o Google nos envían a través de nuestro proveedor de suscripciones. No recibimos los datos de tu tarjeta.
+- **Micrófono:** si decides dictar un estimado, el servicio de reconocimiento de voz de tu teléfono (como el de Google o Apple) convierte tu voz en texto. No guardamos el audio. El texto se envía a Anthropic para preparar y traducir tu estimado.
 
 **Para qué los usamos:** para que la app funcione: tu cuenta, cotizaciones, PDF, trabajos publicados y solicitudes, la búsqueda por distancia, la traducción de textos y la revisión de tu prueba gratis y suscripción. No vendemos tus datos, no los usamos para publicidad y no te rastreamos en otras apps o sitios.
 
