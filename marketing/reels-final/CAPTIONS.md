@@ -160,3 +160,15 @@ Con MiJale haces el estimado ahí mismo y se lo mandas por mensaje antes de irte
 
 #contratistas #hispanosenusa #construccion #MiJale #estimados #remodelacion
 ```
+
+## 14-ya-lo-vio
+Video: `14-ya-lo-vio/mijale-ya-lo-vio.mp4`
+
+```
+¿Mandaste el estimado y no sabes si lo vio? 👀
+Con MiJale sabes cuándo tu cliente lo abre. Así le llamas en el momento justo y cierras más trabajos 🤝
+
+📲 Prueba 14 días gratis: https://apps.apple.com/app/id6847269745
+
+#contratistas #hispanosenusa #construccion #MiJale #estimados #negocio
+```
