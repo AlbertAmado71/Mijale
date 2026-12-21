@@ -172,3 +172,39 @@ Con MiJale sabes cuándo tu cliente lo abre. Así le llamas en el momento justo 
 
 #contratistas #hispanosenusa #construccion #MiJale #estimados #negocio
 ```
+
+## 15-buscas-jale
+Video: `15-buscas-jale/mijale-buscas-jale.mp4`
+
+```
+¿Buscas jale? 👷
+Con MiJale ves trabajos cerca de ti, cuánto pagan y a cuántas millas. ¡Y mandas tu solicitud con un toque! 📍
+
+📲 Prueba 14 días gratis: https://apps.apple.com/app/id6847269745
+
+#trabajo #empleo #hispanosenusa #construccion #MiJale #latinosenusa
+```
+
+## 16-cuentas
+Video: `16-cuentas/mijale-cuentas.mp4`
+
+```
+¿Todavía haces las cuentas a mano? 😵‍💫
+MiJale suma todo por ti: mano de obra, materiales e impuesto. ¡Sin errores! ✅
+
+📲 Prueba 14 días gratis: https://apps.apple.com/app/id6847269745
+
+#contratistas #hispanosenusa #construccion #MiJale #estimados #negocio
+```
+
+## 17-bilingue
+Video: `17-bilingue/mijale-bilingue.mp4`
+
+```
+¿Tu cliente habla inglés y tú español? 🇺🇸🇲🇽
+Con MiJale tienes el estimado bilingüe: inglés y español en la misma hoja. ¡Así los dos entienden todo! 🤝
+
+📲 Prueba 14 días gratis: https://apps.apple.com/app/id6847269745
+
+#contratistas #hispanosenusa #construccion #MiJale #estimados #ingles
+```
