@@ -208,3 +208,51 @@ Con MiJale tienes el estimado bilingüe: inglés y español en la misma hoja. ¡
 
 #contratistas #hispanosenusa #construccion #MiJale #estimados #ingles
 ```
+
+## 18-ayudante
+Video: `18-ayudante/mijale-ayudante.mp4`
+
+```
+¿Necesitas ayudante para mañana? 👷
+Publica tu trabajo en MiJale. Los trabajadores de tu área lo ven al momento y te llaman directo 📞
+
+📲 Prueba 14 días gratis: https://apps.apple.com/app/id6847269745
+
+#contratistas #hispanosenusa #construccion #MiJale #trabajo #contratando
+```
+
+## 19-whatsapp
+Video: `19-whatsapp/mijale-whatsapp.mp4`
+
+```
+¿Tu cliente usa WhatsApp? 💬
+Mándale tu estimado por WhatsApp o por correo, con un toque desde MiJale. ¡Y lo abre en su celular! 📱
+
+📲 Prueba 14 días gratis: https://apps.apple.com/app/id6847269745
+
+#contratistas #hispanosenusa #construccion #MiJale #estimados #negocio
+```
+
+## 20-anticipo
+Video: `20-anticipo/mijale-anticipo.mp4`
+
+```
+¿Cómo le pides el anticipo en inglés? 💵
+Escríbelo en español en MiJale y tu cliente lo lee en inglés, bien claro. ¡Cero malentendidos! 🤝
+
+📲 Prueba 14 días gratis: https://apps.apple.com/app/id6847269745
+
+#contratistas #hispanosenusa #construccion #MiJale #estimados #ingles
+```
+
+## 21-trabajo-en-ingles
+Video: `21-trabajo-en-ingles/mijale-trabajo-en-ingles.mp4`
+
+```
+¿Viste un trabajo en inglés? 🤔
+MiJale te lo traduce al español, y tu solicitud le llega en inglés al contratista. ¡Aplica sin miedo! 💪
+
+📲 Prueba 14 días gratis: https://apps.apple.com/app/id6847269745
+
+#trabajo #empleo #hispanosenusa #construccion #MiJale #latinosenusa
+```
