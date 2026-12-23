@@ -112,7 +112,7 @@ export function SubscriptionProvider({ children }: { children: React.ReactNode }
         { id: 'demo-monthly', tier: 'pro', period: 'monthly', price: p.monthly },
         { id: 'demo-yearly', tier: 'pro', period: 'yearly', price: p.yearly },
       ];
-      if (role === 'contractor') {
+      if (role === 'contractor' && config.plusPlansEnabled) {
         out.push(
           { id: 'demo-plus-monthly', tier: 'plus', period: 'monthly', price: DEMO_PRICES.plus.monthly },
           { id: 'demo-plus-yearly', tier: 'plus', period: 'yearly', price: DEMO_PRICES.plus.yearly },
@@ -132,7 +132,7 @@ export function SubscriptionProvider({ children }: { children: React.ReactNode }
           if (y) out.push({ id: `${tier}:${y.identifier}`, tier, period: 'yearly', price: y.product.priceString, pkg: y });
         };
         add('pro', (o.all[role] ?? o.current)?.availablePackages ?? []);
-        if (role === 'contractor') add('plus', o.all[PLUS_OFFERING]?.availablePackages ?? []);
+        if (role === 'contractor' && config.plusPlansEnabled) add('plus', o.all[PLUS_OFFERING]?.availablePackages ?? []);
         setPlans(out);
       })
       .catch((e) => console.warn('RevenueCat offerings failed', e))

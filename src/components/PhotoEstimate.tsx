@@ -7,6 +7,7 @@ import { ActivityIndicator, Alert, Image, Modal, Platform, Pressable, ScrollView
 import { useApp } from '../context/AppContext';
 import { useSubscription } from '../context/SubscriptionContext';
 import { backend } from '../lib/backend';
+import { config } from '../lib/config';
 import { money } from '../lib/i18n';
 import { pickJobPhoto, type LogoSource } from '../lib/logo';
 import { colors, radius, spacing } from '../lib/theme';
@@ -87,6 +88,9 @@ export function PhotoEstimate({
     setOpen(false);
     onEstimate(result);
   };
+
+  // Without Plus for sale, a locked card would lead to a paywall that can't unlock it.
+  if (!hasPlus && !config.plusPlansEnabled) return null;
 
   return (
     <>

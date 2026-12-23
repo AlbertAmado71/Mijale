@@ -8,6 +8,7 @@ import { PhotoEstimate } from '../../components/PhotoEstimate';
 import { VoiceDraft } from '../../components/VoiceDraft';
 import { useApp } from '../../context/AppContext';
 import { backend } from '../../lib/backend';
+import { config } from '../../lib/config';
 import { money, otherLang } from '../../lib/i18n';
 import { quoteTotals } from '../../lib/quote';
 import { colors, radius, spacing } from '../../lib/theme';
@@ -217,7 +218,7 @@ export default function QuoteEditor() {
     <Screen>
       <VoiceDraft from={sourceLang} to={targetLang} onDraft={(d) => applyDraft(d)} />
       <PhotoEstimate from={sourceLang} to={targetLang} trade={trade} location={[profile?.city, profile?.zip].filter(Boolean).join(' ')} onEstimate={applyPhoto} />
-      <MeasureProperty address={address} trade={trade} onAdd={addMeasured} />
+      {config.satelliteEnabled && <MeasureProperty address={address} trade={trade} onAdd={addMeasured} />}
       <View style={{ height: spacing.md }} />
       <H2>{t.customer}</H2>
       <Field label={`${t.customerName} *`} value={customerName} onChangeText={setCustomerName} />

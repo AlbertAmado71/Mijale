@@ -21,6 +21,13 @@ export const config = {
   supportEmail: env.EXPO_PUBLIC_SUPPORT_EMAIL ?? 'armandocmata@gmail.com',
   /** Web page where customers view and approve a quote (docs/q, served by GitHub Pages). */
   quoteLinkBase: env.EXPO_PUBLIC_QUOTE_LINK_BASE ?? 'https://mijaleapp.com/q/',
+  /** "Measure by satellite". Off until the map imagery's terms of use are cleared for tracing. */
+  satelliteEnabled: false,
+  /**
+   * Selling Contractor Plus. Off until Android upgrades replace the old plan (no double billing) and the
+   * RevenueCat webhook handles an old Pro plan ending after an upgrade. Trial users still get Plus features.
+   */
+  plusPlansEnabled: false,
 };
 
 /** Without Supabase credentials the app runs fully on-device (demo mode). */
