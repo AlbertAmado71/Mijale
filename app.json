@@ -80,8 +80,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "MiJale usa tus fotos para agregar el logo de tu negocio a tus cotizaciones. / MiJale uses your photos to add your business logo to your quotes.",
-          "cameraPermission": "MiJale usa la cámara para tomar una foto del logo de tu negocio para tus cotizaciones. / MiJale uses the camera to photograph your business logo for your quotes.",
+          "photosPermission": "MiJale usa tus fotos para agregar el logo de tu negocio y para calcular estimados con fotos del trabajo. / MiJale uses your photos to add your business logo and to work out estimates from photos of the job.",
+          "cameraPermission": "MiJale usa la cámara para fotografiar el logo de tu negocio y el trabajo que vas a cotizar. / MiJale uses the camera to photograph your business logo and the job you are quoting.",
           "microphonePermission": "MiJale usa el micrófono para que dictes tu cotización en voz alta. / MiJale uses the microphone so you can dictate your quote out loud."
         }
       ],

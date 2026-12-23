@@ -1,4 +1,5 @@
-// Supabase Edge Function: keeps profiles.pro_until in sync with RevenueCat.
+// Supabase Edge Function: keeps profiles.pro_until (and plus_until for Contractor Plus) in sync with RevenueCat.
+// Contractor Plus products (ids starting with "mijale_plus", or entitlement "mijale_plus") set both columns.
 // In RevenueCat: Project settings → Integrations → Webhooks
 //   URL:    https://<project>.supabase.co/functions/v1/revenuecat-webhook
 //   Header: Authorization: Bearer <REVENUECAT_WEBHOOK_SECRET>
@@ -34,6 +35,9 @@ Deno.serve(async (req) => {
       original_app_user_id?: string;
       aliases?: string[];
       expiration_at_ms?: number | null;
+      product_id?: string;
+      new_product_id?: string;
+      entitlement_ids?: string[] | null;
     };
   };
   if (!event) return new Response('no event', { status: 400 });
@@ -52,8 +56,14 @@ Deno.serve(async (req) => {
     return new Response('ignored', { status: 200 });
   }
 
+  // A plan change takes effect on the new product; otherwise the event's product decides.
+  const product = (event.type === 'PRODUCT_CHANGE' && event.new_product_id) || event.product_id || '';
+  const isPlus = product.startsWith('mijale_plus') || (event.entitlement_ids ?? []).includes('mijale_plus');
+  // Plus includes the regular plan. Losing access (or moving to the regular plan) clears Plus.
+  const update = proUntil && isPlus ? { pro_until: proUntil, plus_until: proUntil } : { pro_until: proUntil, plus_until: null };
+
   const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
-  const { error } = await admin.from('profiles').update({ pro_until: proUntil }).in('id', ids);
+  const { error } = await admin.from('profiles').update(update).in('id', ids);
   if (error) {
     console.error(error);
     return new Response('db error', { status: 500 });

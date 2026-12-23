@@ -3,6 +3,8 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Button, Card, Chip, Field, H2, Muted, Screen, Segmented, TradePicker } from '../../components/ui';
+import { MeasureProperty, type MeasuredLine } from '../../components/MeasureProperty';
+import { PhotoEstimate } from '../../components/PhotoEstimate';
 import { VoiceDraft } from '../../components/VoiceDraft';
 import { useApp } from '../../context/AppContext';
 import { backend } from '../../lib/backend';
@@ -10,7 +12,7 @@ import { money, otherLang } from '../../lib/i18n';
 import { quoteTotals } from '../../lib/quote';
 import { colors, radius, spacing } from '../../lib/theme';
 import { groupBySection, QUOTE_SECTIONS, tradeIcon, tradeLabel } from '../../lib/trades';
-import type { Lang, LineItem, Quote, QuoteDraft, QuoteSection } from '../../lib/types';
+import type { Lang, LineItem, PhotoEstimate as PhotoEstimateResult, Quote, QuoteDraft, QuoteSection } from '../../lib/types';
 
 const newItem = (section: QuoteSection = 'labor'): LineItem => ({
   id: Math.random().toString(36).slice(2),
@@ -27,7 +29,7 @@ const sourceKey = (title: string, notes: string, items: LineItem[]) =>
 
 export default function QuoteEditor() {
   const { id } = useLocalSearchParams<{ id?: string }>();
-  const { t, lang } = useApp();
+  const { t, lang, profile } = useApp();
 
   const [customerName, setCustomerName] = useState('');
   const [customerEmail, setCustomerEmail] = useState('');
@@ -102,8 +104,8 @@ export default function QuoteEditor() {
     }
   };
 
-  /** Fill the form from a dictated quote. Asks first when the form already has work in it. */
-  const applyDraft = (d: QuoteDraft) => {
+  /** Fill the form from a dictated quote (or a photo estimate). Asks first when the form already has work in it. */
+  const applyDraft = (d: QuoteDraft, msgs = { title: t.voiceTitle, done: t.voiceDone, replace: t.voiceReplace }) => {
     const apply = () => {
       if (d.customer_name) setCustomerName(d.customer_name);
       if (d.customer_phone) setCustomerPhone(d.customer_phone);
@@ -131,19 +133,39 @@ export default function QuoteEditor() {
         translatedFrom.current = complete ? sourceKey(d.title, d.notes, newItems) : null;
       }
       const missing = d.items.some((i) => i.price_missing || !i.unit_price);
-      const msg = missing ? `${t.voiceDone}\n\n${t.voiceMissingPrices}` : t.voiceDone;
+      const msg = missing ? `${msgs.done}\n\n${t.voiceMissingPrices}` : msgs.done;
       if (Platform.OS === 'web') globalThis.alert?.(msg);
       else Alert.alert('MiJale', msg);
     };
     const hasWork = title.trim() || items.some((i) => i.description.trim());
     if (!hasWork) return apply();
     if (Platform.OS === 'web') {
-      if (globalThis.confirm?.(t.voiceReplace)) apply();
+      if (globalThis.confirm?.(msgs.replace)) apply();
       return;
     }
-    Alert.alert(t.voiceTitle, t.voiceReplace, [
+    Alert.alert(msgs.title, msgs.replace, [
       { text: t.cancel, style: 'cancel' },
       { text: t.voiceReplaceOk, onPress: apply },
+    ]);
+  };
+
+  /** Photo estimate → same as a dictated draft, keeping the customer details already entered. */
+  const applyPhoto = (e: PhotoEstimateResult) =>
+    applyDraft(
+      {
+        customer_name: '', customer_phone: '', customer_email: '', job_address: '', tax_rate: -1,
+        trade: e.trade, title: e.title, title_tr: e.title_tr, notes: e.notes, notes_tr: e.notes_tr, items: e.items,
+      },
+      { title: t.photoTitle, done: t.photoDone, replace: t.photoReplace },
+    );
+
+  /** Satellite measurement → new lines at the end of the quote (price left for the contractor). */
+  const addMeasured = (lines: MeasuredLine[], measuredAddress: string) => {
+    if (!address.trim()) setAddress(measuredAddress);
+    if (!title.trim() && lines[0]) setTrade((tr) => (tr === 'general' ? (lines.length > 1 ? 'roofing' : 'landscaping') : tr));
+    setItems((xs) => [
+      ...xs.filter((x) => x.description.trim()),
+      ...lines.map((l) => ({ ...newItem(l.section), description: l.description, qty: l.qty })),
     ]);
   };
 
@@ -193,7 +215,10 @@ export default function QuoteEditor() {
 
   return (
     <Screen>
-      <VoiceDraft from={sourceLang} to={targetLang} onDraft={applyDraft} />
+      <VoiceDraft from={sourceLang} to={targetLang} onDraft={(d) => applyDraft(d)} />
+      <PhotoEstimate from={sourceLang} to={targetLang} trade={trade} location={[profile?.city, profile?.zip].filter(Boolean).join(' ')} onEstimate={applyPhoto} />
+      <MeasureProperty address={address} trade={trade} onAdd={addMeasured} />
+      <View style={{ height: spacing.md }} />
       <H2>{t.customer}</H2>
       <Field label={`${t.customerName} *`} value={customerName} onChangeText={setCustomerName} />
       <View style={{ flexDirection: 'row', gap: spacing.sm }}>

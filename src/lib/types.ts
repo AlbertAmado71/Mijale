@@ -22,6 +22,8 @@ export interface Profile {
   trial_ends_at: string;
   /** Paid access until this date (ISO). Maintained by the RevenueCat webhook. */
   pro_until: string | null;
+  /** Contractor Plus (photo estimates, satellite measurements) until this date (ISO). Set by the webhook. */
+  plus_until?: string | null;
   /** When the user accepted the terms of use (required before using the app). */
   terms_accepted_at?: string | null;
 }
@@ -52,6 +54,48 @@ export interface QuoteDraft {
   /** Percent, or -1 when it was not said. */
   tax_rate: number;
   items: (Omit<LineItem, 'id'> & { section: QuoteSection; price_missing: boolean })[];
+}
+
+/** A starting quote worked out from photos of the job (Contractor Plus). */
+export interface PhotoEstimate extends Omit<QuoteDraft, 'customer_name' | 'customer_phone' | 'customer_email' | 'job_address' | 'tax_rate'> {
+  usable: boolean;
+  summary: string;
+  assumptions: string[];
+  confidence: 'low' | 'medium' | 'high';
+  total_low: number;
+  total_high: number;
+}
+
+/** Roof size from Google's 3D roof data. */
+export interface RoofMeasure {
+  area_sqft: number;
+  footprint_sqft: number | null;
+  squares: number;
+  waste_pct: number;
+  squares_with_waste: number;
+  pitch_degrees: number | null;
+  /** Rise per 12 in of run (6 means 6/12). */
+  pitch_rise: number | null;
+  facets: number;
+  quality: string;
+  imagery_date: string;
+  distance_m: number | null;
+}
+
+/** An aerial photo of a property with its scale, for tracing areas (Contractor Plus). */
+export interface PropertyMeasure {
+  address: string;
+  lat: number;
+  lng: number;
+  zoom: number;
+  /** JPEG, base64. */
+  image: string;
+  /** Demo mode only: a bundled image used instead of `image`. */
+  image_asset?: number;
+  /** Width and height of the square image in pixels. */
+  image_px: number;
+  meters_per_px: number;
+  roof: RoofMeasure | null;
 }
 
 export type QuoteStatus = 'draft' | 'sent' | 'accepted' | 'declined';

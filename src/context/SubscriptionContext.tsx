@@ -8,6 +8,8 @@ import { useApp } from './AppContext';
 
 export interface Plan {
   id: string;
+  /** 'plus' = Contractor Plus (photo estimates, satellite measurements). */
+  tier: 'pro' | 'plus';
   period: 'monthly' | 'yearly';
   price: string;
   /** RevenueCat package; absent in demo mode. */
@@ -18,6 +20,10 @@ interface SubState {
   /** True while the free trial is running or a subscription is active. */
   hasAccess: boolean;
   isPro: boolean;
+  /** Contractor Plus features unlocked (contractors: during the trial or with Plus). */
+  hasPlus: boolean;
+  /** Paying for Contractor Plus. */
+  isPlus: boolean;
   trialDaysLeft: number;
   plans: Plan[];
   loadingPlans: boolean;
@@ -32,18 +38,27 @@ const Ctx = createContext<SubState | null>(null);
 const DEMO_PRICES = {
   contractor: { monthly: '$19.99', yearly: '$179.99' },
   worker: { monthly: '$7.99', yearly: '$69.99' },
+  plus: { monthly: '$29.99', yearly: '$249.99' },
 };
+/** RevenueCat offering with the Contractor Plus packages, and its entitlement. */
+const PLUS_OFFERING = 'contractor_plus';
+const PLUS_ENTITLEMENT = 'mijale_plus';
 
 const rcEnabled = !!config.revenueCatKey && Platform.OS !== 'web';
 let rcConfigured = false;
 
+function plusActive(info: CustomerInfo | null) {
+  return !!info?.entitlements.active[PLUS_ENTITLEMENT];
+}
+/** Plus includes everything in the regular plan. */
 function entitlementActive(info: CustomerInfo | null) {
-  return !!info?.entitlements.active[config.entitlementId];
+  return !!info?.entitlements.active[config.entitlementId] || plusActive(info);
 }
 
 export function SubscriptionProvider({ children }: { children: React.ReactNode }) {
   const { userId, profile, refreshProfile } = useApp();
   const [rcPro, setRcPro] = useState(false);
+  const [rcPlus, setRcPlus] = useState(false);
   const [plans, setPlans] = useState<Plan[]>([]);
   const [loadingPlans, setLoadingPlans] = useState(false);
   const [tick, setTick] = useState(0);
@@ -66,12 +81,18 @@ export function SubscriptionProvider({ children }: { children: React.ReactNode }
         if (!rcConfigured) {
           Purchases.configure({ apiKey: config.revenueCatKey, appUserID: userId });
           rcConfigured = true;
-          Purchases.addCustomerInfoUpdateListener((info) => setRcPro(entitlementActive(info)));
+          Purchases.addCustomerInfoUpdateListener((info) => {
+            setRcPro(entitlementActive(info));
+            setRcPlus(plusActive(info));
+          });
         } else {
           await Purchases.logIn(userId);
         }
         const info = await Purchases.getCustomerInfo();
-        if (!cancelled) setRcPro(entitlementActive(info));
+        if (!cancelled) {
+          setRcPro(entitlementActive(info));
+          setRcPlus(plusActive(info));
+        }
       } catch (e) {
         console.warn('RevenueCat init failed', e);
       }
@@ -87,22 +108,31 @@ export function SubscriptionProvider({ children }: { children: React.ReactNode }
     const role = profile.role;
     if (!rcEnabled) {
       const p = DEMO_PRICES[role];
-      setPlans([
-        { id: 'demo-monthly', period: 'monthly', price: p.monthly },
-        { id: 'demo-yearly', period: 'yearly', price: p.yearly },
-      ]);
+      const out: Plan[] = [
+        { id: 'demo-monthly', tier: 'pro', period: 'monthly', price: p.monthly },
+        { id: 'demo-yearly', tier: 'pro', period: 'yearly', price: p.yearly },
+      ];
+      if (role === 'contractor') {
+        out.push(
+          { id: 'demo-plus-monthly', tier: 'plus', period: 'monthly', price: DEMO_PRICES.plus.monthly },
+          { id: 'demo-plus-yearly', tier: 'plus', period: 'yearly', price: DEMO_PRICES.plus.yearly },
+        );
+      }
+      setPlans(out);
       return;
     }
     setLoadingPlans(true);
     Purchases.getOfferings()
       .then((o) => {
-        const offering = o.all[role] ?? o.current;
-        const pkgs = offering?.availablePackages ?? [];
         const out: Plan[] = [];
-        const m = pkgs.find((p) => p.packageType === 'MONTHLY');
-        const y = pkgs.find((p) => p.packageType === 'ANNUAL');
-        if (m) out.push({ id: m.identifier, period: 'monthly', price: m.product.priceString, pkg: m });
-        if (y) out.push({ id: y.identifier, period: 'yearly', price: y.product.priceString, pkg: y });
+        const add = (tier: Plan['tier'], pkgs: PurchasesPackage[]) => {
+          const m = pkgs.find((p) => p.packageType === 'MONTHLY');
+          const y = pkgs.find((p) => p.packageType === 'ANNUAL');
+          if (m) out.push({ id: `${tier}:${m.identifier}`, tier, period: 'monthly', price: m.product.priceString, pkg: m });
+          if (y) out.push({ id: `${tier}:${y.identifier}`, tier, period: 'yearly', price: y.product.priceString, pkg: y });
+        };
+        add('pro', (o.all[role] ?? o.current)?.availablePackages ?? []);
+        if (role === 'contractor') add('plus', o.all[PLUS_OFFERING]?.availablePackages ?? []);
         setPlans(out);
       })
       .catch((e) => console.warn('RevenueCat offerings failed', e))
@@ -112,8 +142,11 @@ export function SubscriptionProvider({ children }: { children: React.ReactNode }
   const trialMs = profile ? Date.parse(profile.trial_ends_at) - now : 0;
   const trialDaysLeft = Math.min(TRIAL_DAYS, Math.max(0, Math.ceil(trialMs / 86400_000)));
   const serverPro = !!profile?.pro_until && Date.parse(profile.pro_until) > now;
-  const isPro = rcPro || serverPro;
+  const serverPlus = !!profile?.plus_until && Date.parse(profile.plus_until) > now;
+  const isPlus = rcPlus || serverPlus;
+  const isPro = rcPro || serverPro || isPlus;
   const hasAccess = isPro || trialMs > 0;
+  const hasPlus = profile?.role === 'contractor' && (isPlus || trialMs > 0);
 
   const purchase = useCallback(
     async (plan: Plan) => {
@@ -125,14 +158,15 @@ export function SubscriptionProvider({ children }: { children: React.ReactNode }
             'Las suscripciones aún no están disponibles. / Subscriptions are not available yet.',
           );
         }
-        await backend.demoGrantPro(userId, plan.period === 'yearly' ? 365 : 30);
+        await backend.demoGrantPro(userId, plan.period === 'yearly' ? 365 : 30, plan.tier === 'plus');
         await refreshProfile();
         return true;
       }
       try {
         const { customerInfo } = await Purchases.purchasePackage(plan.pkg);
-        const ok = entitlementActive(customerInfo);
-        setRcPro(ok);
+        const ok = plan.tier === 'plus' ? plusActive(customerInfo) : entitlementActive(customerInfo);
+        setRcPro(entitlementActive(customerInfo));
+        setRcPlus(plusActive(customerInfo));
         // The webhook updates the server; refresh so server-side checks agree soon.
         setTimeout(() => void refreshProfile(), 3000);
         return ok;
@@ -152,6 +186,7 @@ export function SubscriptionProvider({ children }: { children: React.ReactNode }
     const info = await Purchases.restorePurchases();
     const ok = entitlementActive(info);
     setRcPro(ok);
+    setRcPlus(plusActive(info));
     return ok;
   }, [refreshProfile, serverPro]);
 
@@ -160,8 +195,8 @@ export function SubscriptionProvider({ children }: { children: React.ReactNode }
   }, []);
 
   const value = useMemo(
-    () => ({ hasAccess, isPro, trialDaysLeft, plans, loadingPlans, purchase, restore, manage }),
-    [hasAccess, isPro, trialDaysLeft, plans, loadingPlans, purchase, restore, manage],
+    () => ({ hasAccess, isPro, hasPlus, isPlus, trialDaysLeft, plans, loadingPlans, purchase, restore, manage }),
+    [hasAccess, isPro, hasPlus, isPlus, trialDaysLeft, plans, loadingPlans, purchase, restore, manage],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

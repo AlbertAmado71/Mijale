@@ -2,11 +2,13 @@ import 'react-native-url-polyfill/auto';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { config, isDemoMode } from './config';
-import { demoDraft } from './demoDraft';
+import { demoDraft, demoMeasure, demoPhotoEstimate } from './demoDraft';
 import { glossaryTranslate } from './glossary';
 import { distanceMiles } from './geo';
 import { TRIAL_DAYS } from './theme';
-import type { Application, Job, JobSearch, Lang, Profile, Quote, QuoteDraft, Role } from './types';
+import type {
+  Application, Job, JobSearch, Lang, PhotoEstimate, Profile, PropertyMeasure, Quote, QuoteDraft, Role,
+} from './types';
 
 export type TranslateKind = 'quote' | 'job' | 'message';
 export type ReportReason = 'offensive' | 'spam' | 'scam' | 'other';
@@ -68,6 +70,10 @@ export interface Backend {
   translate(texts: string[], from: Lang, to: Lang, kind: TranslateKind): Promise<string[]>;
   /** Turn a dictated description of a job (speech transcript) into a quote draft, translated for the customer. */
   draftQuote(transcript: string, from: Lang, to: Lang): Promise<QuoteDraft>;
+  /** Contractor Plus: a starting quote from 1-3 photos (base64 JPEG). Errors: PLUS_REQUIRED, LIMIT. */
+  photoEstimate(input: PhotoEstimateInput): Promise<PhotoEstimate>;
+  /** Contractor Plus: aerial photo and roof data for an address. Errors: PLUS_REQUIRED, LIMIT, NOT_FOUND, NOT_CONFIGURED. */
+  measureProperty(address: string): Promise<PropertyMeasure>;
 
   /** Records acceptance of the terms of use for the signed-in user. */
   acceptTerms(): Promise<void>;
@@ -78,7 +84,26 @@ export interface Backend {
   unblockUser(userId: string): Promise<void>;
   listBlocked(): Promise<BlockedUser[]>;
   /** Demo mode only: simulate a successful purchase. */
-  demoGrantPro?(userId: string, days: number): Promise<void>;
+  demoGrantPro?(userId: string, days: number, plus?: boolean): Promise<void>;
+}
+
+export interface PhotoEstimateInput {
+  images: string[];
+  note: string;
+  trade: string;
+  location: string;
+  from: Lang;
+  to: Lang;
+}
+
+/** Maps an edge function error to the error message the app understands. */
+function plusError(error: unknown, fallback: string): Error {
+  const status = (error as { context?: Response } | null)?.context?.status;
+  if (status === 402) return new Error('PLUS_REQUIRED');
+  if (status === 429) return new Error('LIMIT');
+  if (status === 404) return new Error('NOT_FOUND');
+  if (status === 503) return new Error('NOT_CONFIGURED');
+  return new Error(fallback);
 }
 
 const uid = () => Math.random().toString(36).slice(2) + Date.now().toString(36);
@@ -279,6 +304,16 @@ function createSupabaseBackend(): Backend {
       }
       return data.draft as QuoteDraft;
     },
+    async photoEstimate(input) {
+      const { data, error } = await sb.functions.invoke('photo-estimate', { body: input });
+      if (error || !data?.estimate) throw plusError(error, 'PHOTO_FAILED');
+      return data.estimate as PhotoEstimate;
+    },
+    async measureProperty(address) {
+      const { data, error } = await sb.functions.invoke('measure-property', { body: { address } });
+      if (error || !data?.image) throw plusError(error, 'MEASURE_FAILED');
+      return data as PropertyMeasure;
+    },
 
     async acceptTerms() {
       check(await sb.rpc('accept_terms'));
@@ -441,7 +476,13 @@ function createDemoBackend(): Backend {
   const emit = (id: string | null) => listeners.forEach((l) => l(id));
   const hasAccess = (p?: Profile) =>
     !!p &&
-    (Date.parse(p.trial_ends_at) > Date.now() || (!!p.pro_until && Date.parse(p.pro_until) > Date.now()));
+    (Date.parse(p.trial_ends_at) > Date.now() ||
+      (!!p.pro_until && Date.parse(p.pro_until) > Date.now()) ||
+      (!!p.plus_until && Date.parse(p.plus_until) > Date.now()));
+  const hasPlus = (p?: Profile) =>
+    !!p &&
+    p.role === 'contractor' &&
+    (Date.parse(p.trial_ends_at) > Date.now() || (!!p.plus_until && Date.parse(p.plus_until) > Date.now()));
   const strip = ({ contact_phone: _c, ...j }: Job & { contact_phone: string }): Job => j;
   const blockedEither = (db: DemoDb, a: string | null, b: string) =>
     !!a && (db.blocks ?? []).some((x) => (x.blocker_id === a && x.blocked_id === b) || (x.blocker_id === b && x.blocked_id === a));
@@ -678,6 +719,18 @@ function createDemoBackend(): Backend {
     async draftQuote(transcript, from, to) {
       return demoDraft(transcript, from, to);
     },
+    async photoEstimate(input) {
+      const db = await load();
+      if (!hasPlus(db.profiles.find((p) => p.id === db.session))) throw new Error('PLUS_REQUIRED');
+      await new Promise((r) => setTimeout(r, 1200));
+      return demoPhotoEstimate(input.note, input.from, input.to);
+    },
+    async measureProperty(address) {
+      const db = await load();
+      if (!hasPlus(db.profiles.find((p) => p.id === db.session))) throw new Error('PLUS_REQUIRED');
+      await new Promise((r) => setTimeout(r, 900));
+      return demoMeasure(address);
+    },
     async acceptTerms() {
       const db = await load();
       // Replace the object (not mutate it) so React sees the profile change.
@@ -711,10 +764,12 @@ function createDemoBackend(): Backend {
         .filter((b) => b.blocker_id === db.session)
         .map(({ blocked_id, blocked_name }) => ({ blocked_id, blocked_name }));
     },
-    async demoGrantPro(userId, days) {
+    async demoGrantPro(userId, days, plus) {
       const db = await load();
       const pro_until = new Date(Date.now() + days * 86400_000).toISOString();
-      db.profiles = db.profiles.map((p) => (p.id === userId ? { ...p, pro_until } : p));
+      db.profiles = db.profiles.map((p) =>
+        p.id === userId ? { ...p, pro_until, plus_until: plus ? pro_until : p.plus_until ?? null } : p,
+      );
       await persist();
     },
   };
