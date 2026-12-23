@@ -256,3 +256,47 @@ MiJale te lo traduce al español, y tu solicitud le llega en inglés al contrati
 
 #trabajo #empleo #hispanosenusa #construccion #MiJale #latinosenusa
 ```
+
+
+> ⚠️ Reels 22–24 (MiJale Plus): publícalos cuando la actualización con MiJale Plus ya esté en el App Store.
+
+## 22-foto-estimado
+Video: `22-foto-estimado/mijale-foto-estimado.mp4`
+
+```
+¿Cuánto material y cuánta mano de obra lleva ese trabajo? 🤔
+Con MiJale Plus, tómale una foto al trabajo 📸 y MiJale te sugiere materiales, mano de obra y un rango de precio. Tú lo revisas, lo ajustas y se lo mandas a tu cliente. ✅
+Es un cálculo aproximado: la última palabra siempre es tuya.
+
+✨ Nuevo: MiJale Plus para contratistas
+📲 Prueba 14 días gratis: https://apps.apple.com/app/id6847269745
+
+#contratistas #pintores #estimados #MiJale #construccion #hispanosenusa
+```
+
+## 23-techo-satelite
+Video: `23-techo-satelite/mijale-techo-satelite.mp4`
+
+```
+¿Eres techero? 🏠
+Escribe la dirección en MiJale Plus y ve los pies cuadrados del techo, los cuadros (squares) con desperdicio y la inclinación, medidos desde el satélite. 🛰️ Lo agregas a tu estimado con un toque.
+Confirma siempre en el sitio antes de comprar material.
+
+✨ Nuevo: MiJale Plus para contratistas
+📲 Prueba 14 días gratis: https://apps.apple.com/app/id6847269745
+
+#techeros #roofing #contratistas #MiJale #construccion #hispanosenusa
+```
+
+## 24-medir-patio
+Video: `24-medir-patio/mijale-medir-patio.mp4`
+
+```
+¿Cuánto mide ese patio? 🌳
+Busca la casa en MiJale Plus, toca las esquinas en la foto aérea y listo: los pies cuadrados al momento. 📏 Perfecto para jardinería, pasto, cercas y concreto.
+
+✨ Nuevo: MiJale Plus para contratistas
+📲 Prueba 14 días gratis: https://apps.apple.com/app/id6847269745
+
+#jardineria #landscaping #contratistas #MiJale #construccion #hispanosenusa
+```
