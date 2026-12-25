@@ -55,9 +55,20 @@ supabase functions deploy translate
 4. Server sync: deploy the webhook and point RevenueCat at it.
    ```bash
    supabase secrets set REVENUECAT_WEBHOOK_SECRET=<random string>
+   supabase secrets set REVENUECAT_SECRET_API_KEY=<RevenueCat secret API key, version V1>
    supabase functions deploy revenuecat-webhook --no-verify-jwt
    ```
    In RevenueCat → Integrations → Webhooks, use the URL `https://<project>.supabase.co/functions/v1/revenuecat-webhook` and set the Authorization header to `Bearer <same random string>`. The app signs users into RevenueCat with their Supabase user id, so the webhook updates `profiles.pro_until` for the right account.
+
+#### Contractor Plus
+
+Before setting `plusPlansEnabled` to `true` in `src/lib/config.ts`:
+
+1. **App Store Connect:** put the Plus products in the **same subscription group** as the contractor plans, on a **higher level**. In a different group, Apple would bill both plans.
+2. **Google Play Console:** create the Plus subscriptions. The app replaces the old plan when someone upgrades.
+3. **RevenueCat:** product ids start with `mijale_plus`; attach them to the entitlements `mijale_pro` and `mijale_plus`, and add them to an offering named `contractor_plus` (Monthly and Annual).
+4. **Supabase:** run the `contractor_plus` migration, set `REVENUECAT_SECRET_API_KEY`, then deploy `revenuecat-webhook`. Without the key, no purchase reaches the database.
+5. Test an upgrade from Pro to Plus on both stores with test accounts: one active subscription afterwards, and Plus still on after the old plan's end date.
 
 The free trial is managed by the app and the database (14 days from sign-up, no card), not by the stores. Don't also add a store introductory free trial, or users would get two trials.
 

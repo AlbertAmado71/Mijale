@@ -3,6 +3,7 @@ import { Platform } from 'react-native';
 import Purchases, { type CustomerInfo, type PurchasesPackage } from 'react-native-purchases';
 import { backend } from '../lib/backend';
 import { config } from '../lib/config';
+import { planChange } from '../lib/planChange';
 import { TRIAL_DAYS } from '../lib/theme';
 import { useApp } from './AppContext';
 
@@ -56,7 +57,7 @@ function entitlementActive(info: CustomerInfo | null) {
 }
 
 export function SubscriptionProvider({ children }: { children: React.ReactNode }) {
-  const { userId, profile, refreshProfile } = useApp();
+  const { t, userId, profile, refreshProfile } = useApp();
   const [rcPro, setRcPro] = useState(false);
   const [rcPlus, setRcPlus] = useState(false);
   const [plans, setPlans] = useState<Plan[]>([]);
@@ -163,7 +164,30 @@ export function SubscriptionProvider({ children }: { children: React.ReactNode }
         return true;
       }
       try {
-        const { customerInfo } = await Purchases.purchasePackage(plan.pkg);
+        // Fresh data, not the cache: the current plan may have been bought on another phone.
+        await Purchases.invalidateCustomerInfoCache();
+        const current = await Purchases.getCustomerInfo();
+        const change = planChange(current.subscriptionsByProductIdentifier, Platform.OS, plan.pkg.product.identifier);
+        if (change.otherStore) {
+          throw new Error(
+            change.otherStore === 'PLAY_STORE'
+              ? t.planInGoogle
+              : change.otherStore === 'APP_STORE' || change.otherStore === 'MAC_APP_STORE'
+                ? t.planInApple
+                : t.planElsewhere,
+          );
+        }
+        // Google Play: the new plan starts now at full price and the unused time of the old one is added to it.
+        const { customerInfo } = await Purchases.purchasePackage(
+          plan.pkg,
+          null,
+          change.replace
+            ? {
+                oldProductIdentifier: change.replace,
+                replacementMode: Purchases.STORE_REPLACEMENT_MODE.CHARGE_FULL_PRICE,
+              }
+            : null,
+        );
         const ok = plan.tier === 'plus' ? plusActive(customerInfo) : entitlementActive(customerInfo);
         setRcPro(entitlementActive(customerInfo));
         setRcPlus(plusActive(customerInfo));
@@ -175,7 +199,7 @@ export function SubscriptionProvider({ children }: { children: React.ReactNode }
         throw e;
       }
     },
-    [userId, refreshProfile],
+    [t, userId, refreshProfile],
   );
 
   const restore = useCallback(async () => {

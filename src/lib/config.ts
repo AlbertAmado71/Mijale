@@ -24,8 +24,8 @@ export const config = {
   /** "Measure by satellite". Off until the map imagery's terms of use are cleared for tracing. */
   satelliteEnabled: false,
   /**
-   * Selling Contractor Plus. Off until Android upgrades replace the old plan (no double billing) and the
-   * RevenueCat webhook handles an old Pro plan ending after an upgrade. Trial users still get Plus features.
+   * Selling Contractor Plus. Off until the store setup in README.md ("Contractor Plus") is done and an
+   * upgrade was tested on a real iPhone and Android phone. Trial users still get Plus features.
    */
   plusPlansEnabled: false,
 };

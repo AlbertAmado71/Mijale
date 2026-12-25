@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button, LegalLinks, Muted, Segmented } from '../components/ui';
 import { useApp } from '../context/AppContext';
 import { useSubscription, type Plan } from '../context/SubscriptionContext';
+import { config } from '../lib/config';
 import { colors, radius, spacing } from '../lib/theme';
 
 export default function Paywall() {
@@ -29,7 +30,8 @@ export default function Paywall() {
 
   const perks =
     shownTier === 'plus'
-      ? [t.plusPerk1, t.plusPerk2, t.plusPerk3, t.plusPerk4]
+      ? // Don't sell satellite measurements while they are switched off.
+        [t.plusPerk1, ...(config.satelliteEnabled ? [t.plusPerk2, t.plusPerk3] : []), t.plusPerk4]
       : isContractor
         ? [t.paywallContractor1, t.paywallContractor2, t.paywallContractor3]
         : [t.paywallWorker1, t.paywallWorker2, t.paywallWorker3];
@@ -61,7 +63,7 @@ export default function Paywall() {
           <Ionicons name={shownTier === 'plus' ? 'diamond' : 'star'} size={32} color="#fff" />
         </View>
         <Text style={s.title}>{shownTier === 'plus' ? t.plusTitle : t.paywallTitle}</Text>
-        {shownTier === 'plus' && <Muted style={{ textAlign: 'center', marginTop: spacing.xs }}>{t.plusSub}</Muted>}
+        {shownTier === 'plus' && <Muted style={{ textAlign: 'center', marginTop: spacing.xs }}>{config.satelliteEnabled ? t.plusSub : t.plusSubPhoto}</Muted>}
         {!isPro && trialDaysLeft <= 0 && <Text style={s.over}>{t.paywallTrialOver}</Text>}
         {!isPro && trialDaysLeft > 0 && <Muted style={{ textAlign: 'center' }}>{t.trialActive(trialDaysLeft)}</Muted>}
 
