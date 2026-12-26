@@ -17,6 +17,8 @@ function RootStack() {
         headerTitleStyle: { color: colors.text, fontWeight: '700' },
         contentStyle: { backgroundColor: colors.bg },
         headerShadowVisible: false,
+        // Arrow only: iOS would otherwise show the previous route's name, "(tabs)".
+        headerBackButtonDisplayMode: 'minimal',
       }}
     >
       <Stack.Screen name="index" options={{ headerShown: false }} />

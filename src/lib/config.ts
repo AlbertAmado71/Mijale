@@ -1,26 +1,26 @@
 import { Platform } from 'react-native';
 
-const env = process.env;
-
+// Expo only fills in EXPO_PUBLIC_ values written out in full as process.env.EXPO_PUBLIC_NAME.
+// Shortening it (const env = process.env) leaves them empty in store builds, which then run in demo mode.
 export const config = {
-  supabaseUrl: env.EXPO_PUBLIC_SUPABASE_URL ?? '',
-  supabaseAnonKey: env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? '',
+  supabaseUrl: process.env.EXPO_PUBLIC_SUPABASE_URL ?? '',
+  supabaseAnonKey: process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? '',
   revenueCatKey:
     Platform.OS === 'ios'
-      ? env.EXPO_PUBLIC_REVENUECAT_IOS_KEY ?? ''
-      : env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY ?? '',
+      ? process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY ?? ''
+      : process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY ?? '',
   /** RevenueCat entitlement identifier that unlocks the app. */
-  entitlementId: env.EXPO_PUBLIC_REVENUECAT_ENTITLEMENT ?? 'mijale_pro',
+  entitlementId: process.env.EXPO_PUBLIC_REVENUECAT_ENTITLEMENT ?? 'mijale_pro',
   /** 'production' in store builds (set in eas.json). */
-  appEnv: env.EXPO_PUBLIC_APP_ENV ?? 'development',
+  appEnv: process.env.EXPO_PUBLIC_APP_ENV ?? 'development',
   privacyUrl:
-    env.EXPO_PUBLIC_PRIVACY_URL ?? 'https://github.com/AlbertAmado71/Mijale/blob/main/PRIVACY.md',
+    process.env.EXPO_PUBLIC_PRIVACY_URL ?? 'https://github.com/AlbertAmado71/Mijale/blob/main/PRIVACY.md',
   /** Our terms (zero tolerance for objectionable content; also incorporates Apple's standard EULA). */
   termsUrl:
-    env.EXPO_PUBLIC_TERMS_URL ?? 'https://github.com/AlbertAmado71/Mijale/blob/main/TERMS.md',
-  supportEmail: env.EXPO_PUBLIC_SUPPORT_EMAIL ?? 'armandocmata@gmail.com',
+    process.env.EXPO_PUBLIC_TERMS_URL ?? 'https://github.com/AlbertAmado71/Mijale/blob/main/TERMS.md',
+  supportEmail: process.env.EXPO_PUBLIC_SUPPORT_EMAIL ?? 'armandocmata@gmail.com',
   /** Web page where customers view and approve a quote (docs/q, served by GitHub Pages). */
-  quoteLinkBase: env.EXPO_PUBLIC_QUOTE_LINK_BASE ?? 'https://mijaleapp.com/q/',
+  quoteLinkBase: process.env.EXPO_PUBLIC_QUOTE_LINK_BASE ?? 'https://mijaleapp.com/q/',
   /** "Measure by satellite". Off until the map imagery's terms of use are cleared for tracing. */
   satelliteEnabled: false,
   /**
