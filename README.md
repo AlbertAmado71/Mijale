@@ -70,6 +70,11 @@ Before setting `plusPlansEnabled` to `true` in `src/lib/config.ts`:
 4. **Supabase:** run the `contractor_plus` migration, set `REVENUECAT_SECRET_API_KEY`, then deploy `revenuecat-webhook`. Without the key, no purchase reaches the database.
 5. Test an upgrade from Pro to Plus on both stores with test accounts: one active subscription afterwards, and Plus still on after the old plan's end date.
 
+**Measure from the air** uses public state aerial photos and the U.S. Census address lookup, with no keys. Before releasing it:
+
+1. Deploy the function: `supabase functions deploy measure-property`.
+2. Test one real address in every state in `supabase/functions/measure-property/providers.ts`. Check that the photo opens, is sharp, and that a known length measures correctly. Remove any state that fails there and in `src/lib/measure.ts`.
+
 The free trial is managed by the app and the database (14 days from sign-up, no card), not by the stores. Don't also add a store introductory free trial, or users would get two trials.
 
 ### 4. Build and publish

@@ -34,6 +34,8 @@ export interface SignUpInput {
   terms_accepted: boolean;
 }
 
+export type MeasureMove = Pick<PropertyMeasure, 'lat' | 'lng' | 'state' | 'zoom'>;
+
 export interface Backend {
   mode: 'demo' | 'supabase';
   currentUserId(): Promise<string | null>;
@@ -73,8 +75,12 @@ export interface Backend {
   draftQuote(transcript: string, from: Lang, to: Lang): Promise<QuoteDraft>;
   /** Contractor Plus: a starting quote from 1-3 photos (base64 JPEG). Errors: PLUS_REQUIRED, LIMIT. */
   photoEstimate(input: PhotoEstimateInput): Promise<PhotoEstimate>;
-  /** Contractor Plus: aerial photo and roof data for an address. Errors: PLUS_REQUIRED, LIMIT, NOT_FOUND, NOT_CONFIGURED. */
-  measureProperty(address: string): Promise<PropertyMeasure>;
+  /**
+   * Contractor Plus: aerial photo for an address. Pass `move` to get the photo around another point of a property
+   * that was already found (does not count toward the monthly limit).
+   * Errors: PLUS_REQUIRED, LIMIT, NOT_FOUND, STATE_NOT_COVERED, MEASURE_FAILED.
+   */
+  measureProperty(address: string, move?: MeasureMove): Promise<PropertyMeasure>;
 
   /** Records acceptance of the terms of use for the signed-in user. */
   acceptTerms(): Promise<void>;
@@ -103,7 +109,7 @@ function plusError(error: unknown, fallback: string): Error {
   if (status === 402) return new Error('PLUS_REQUIRED');
   if (status === 429) return new Error('LIMIT');
   if (status === 404) return new Error('NOT_FOUND');
-  if (status === 503) return new Error('NOT_CONFIGURED');
+  if (status === 422) return new Error('STATE_NOT_COVERED');
   return new Error(fallback);
 }
 
@@ -315,8 +321,8 @@ function createSupabaseBackend(): Backend {
       if (error || !data?.estimate) throw plusError(error, 'PHOTO_FAILED');
       return data.estimate as PhotoEstimate;
     },
-    async measureProperty(address) {
-      const { data, error } = await sb.functions.invoke('measure-property', { body: { address } });
+    async measureProperty(address, move) {
+      const { data, error } = await sb.functions.invoke('measure-property', { body: { address, ...move } });
       if (error || !data?.image) throw plusError(error, 'MEASURE_FAILED');
       return data as PropertyMeasure;
     },
@@ -731,11 +737,11 @@ function createDemoBackend(): Backend {
       await new Promise((r) => setTimeout(r, 1200));
       return demoPhotoEstimate(input.note, input.from, input.to);
     },
-    async measureProperty(address) {
+    async measureProperty(address, move) {
       const db = await load();
       if (!hasPlus(db.profiles.find((p) => p.id === db.session))) throw new Error('PLUS_REQUIRED');
       await new Promise((r) => setTimeout(r, 900));
-      return demoMeasure(address);
+      return demoMeasure(address, move);
     },
     async acceptTerms() {
       const db = await load();

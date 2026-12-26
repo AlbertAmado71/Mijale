@@ -9,7 +9,7 @@ import { useApp } from './AppContext';
 
 export interface Plan {
   id: string;
-  /** 'plus' = Contractor Plus (photo estimates, satellite measurements). */
+  /** 'plus' = Contractor Plus (photo estimates, aerial measurements). */
   tier: 'pro' | 'plus';
   period: 'monthly' | 'yearly';
   price: string;
