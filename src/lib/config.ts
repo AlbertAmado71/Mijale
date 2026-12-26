@@ -24,10 +24,10 @@ export const config = {
   /** "Measure by satellite". Off until the map imagery's terms of use are cleared for tracing. */
   satelliteEnabled: false,
   /**
-   * Selling Contractor Plus. Off until the store setup in README.md ("Contractor Plus") is done and an
-   * upgrade was tested on a real iPhone and Android phone. Trial users still get Plus features.
+   * Selling Contractor Plus. Before releasing a build with this on, finish the store setup in README.md
+   * ("Contractor Plus") and test an upgrade on a real iPhone and Android phone.
    */
-  plusPlansEnabled: false,
+  plusPlansEnabled: true,
 };
 
 /** Without Supabase credentials the app runs fully on-device (demo mode). */
