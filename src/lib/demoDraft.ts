@@ -99,23 +99,22 @@ export function demoPhotoEstimate(note: string, from: Lang, to: Lang): PhotoEsti
   };
 }
 
-/** A drawn top-down view of a house and yard, so measuring can be tried without Google (demo mode only). */
+/** A drawn top-down view of a house and yard, so measuring can be tried without the server (demo mode only). */
 const DEMO_AERIAL = require('../../assets/demo/aerial.jpg');
 
-export function demoMeasure(address: string): PropertyMeasure {
+export function demoMeasure(address: string, move?: Partial<PropertyMeasure>): PropertyMeasure {
   return {
-    address: address.trim() || '1234 Main St, Houston, TX',
-    lat: 29.7604,
-    lng: -95.3698,
-    zoom: 20,
+    address: address.trim() || '1234 Main St, Raleigh, NC',
+    lat: 35.7796,
+    lng: -78.6382,
+    state: 'NC',
+    zoom: 'far',
+    ...move,
     image: '',
     image_asset: DEMO_AERIAL,
     image_px: 1280,
-    // At this scale the house outline (520 × 380 px) is about 43 × 31 ft.
+    // At this scale the house outline (520 × 380 px) is about 43 × 31 ft. The drawing does not move or zoom.
     meters_per_px: 0.0252,
-    roof: {
-      area_sqft: 2240, footprint_sqft: 1960, squares: 22.4, waste_pct: 10, squares_with_waste: 24.7,
-      pitch_degrees: 26.6, pitch_rise: 6, facets: 4, quality: 'HIGH', imagery_date: '2025-03-14', distance_m: 3,
-    },
+    credit: 'Demo',
   };
 }

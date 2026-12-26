@@ -21,8 +21,11 @@ export const config = {
   supportEmail: process.env.EXPO_PUBLIC_SUPPORT_EMAIL ?? 'armandocmata@gmail.com',
   /** Web page where customers view and approve a quote (docs/q, served by GitHub Pages). */
   quoteLinkBase: process.env.EXPO_PUBLIC_QUOTE_LINK_BASE ?? 'https://mijaleapp.com/q/',
-  /** "Measure by satellite". Off until the map imagery's terms of use are cleared for tracing. */
-  satelliteEnabled: false,
+  /**
+   * "Measure from the air" with public state aerial photos (src/lib/measure.ts lists the states).
+   * Before releasing a build with this on, deploy the measure-property function and test an address in every state.
+   */
+  measureEnabled: true,
   /**
    * Selling Contractor Plus. Before releasing a build with this on, finish the store setup in README.md
    * ("Contractor Plus") and test an upgrade on a real iPhone and Android phone.

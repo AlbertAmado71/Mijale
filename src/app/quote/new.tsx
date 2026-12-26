@@ -163,7 +163,7 @@ export default function QuoteEditor() {
       { title: t.photoTitle, done: t.photoDone, replace: t.photoReplace },
     );
 
-  /** Satellite measurement → new lines at the end of the quote (price left for the contractor). */
+  /** Aerial measurement → new lines at the end of the quote (price left for the contractor). */
   const addMeasured = (lines: MeasuredLine[], measuredAddress: string) => {
     if (!address.trim()) setAddress(measuredAddress);
     if (!title.trim() && lines[0]) setTrade((tr) => (tr === 'general' ? (lines.length > 1 ? 'roofing' : 'landscaping') : tr));
@@ -221,7 +221,7 @@ export default function QuoteEditor() {
     <Screen>
       <VoiceDraft from={sourceLang} to={targetLang} onDraft={(d) => applyDraft(d)} />
       <PhotoEstimate from={sourceLang} to={targetLang} trade={trade} location={[profile?.city, profile?.zip].filter(Boolean).join(' ')} onEstimate={applyPhoto} />
-      {config.satelliteEnabled && <MeasureProperty address={address} trade={trade} onAdd={addMeasured} />}
+      {config.measureEnabled && <MeasureProperty address={address} trade={trade} onAdd={addMeasured} />}
       <View style={{ height: spacing.md }} />
       <H2>{t.customer}</H2>
       <Field label={`${t.customerName} *`} value={customerName} onChangeText={setCustomerName} />

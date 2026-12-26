@@ -7,10 +7,11 @@ import { Button, LegalLinks, Muted, Segmented } from '../components/ui';
 import { useApp } from '../context/AppContext';
 import { useSubscription, type Plan } from '../context/SubscriptionContext';
 import { config } from '../lib/config';
+import { stateList } from '../lib/measure';
 import { colors, radius, spacing } from '../lib/theme';
 
 export default function Paywall() {
-  const { t, profile } = useApp();
+  const { t, lang, profile } = useApp();
   const { plan: wanted } = useLocalSearchParams<{ plan?: string }>();
   const { plans, loadingPlans, purchase, restore, trialDaysLeft, isPro, isPlus } = useSubscription();
   const [selected, setSelected] = useState<Plan | null>(null);
@@ -30,8 +31,8 @@ export default function Paywall() {
 
   const perks =
     shownTier === 'plus'
-      ? // Don't sell satellite measurements while they are switched off.
-        [t.plusPerk1, ...(config.satelliteEnabled ? [t.plusPerk2, t.plusPerk3] : []), t.plusPerk4]
+      ? // Don't sell aerial measurements while they are switched off.
+        [t.plusPerk1, ...(config.measureEnabled ? [t.plusPerk2, t.plusPerk3] : []), t.plusPerk4]
       : isContractor
         ? [t.paywallContractor1, t.paywallContractor2, t.paywallContractor3]
         : [t.paywallWorker1, t.paywallWorker2, t.paywallWorker3];
@@ -63,7 +64,7 @@ export default function Paywall() {
           <Ionicons name={shownTier === 'plus' ? 'diamond' : 'star'} size={32} color="#fff" />
         </View>
         <Text style={s.title}>{shownTier === 'plus' ? t.plusTitle : t.paywallTitle}</Text>
-        {shownTier === 'plus' && <Muted style={{ textAlign: 'center', marginTop: spacing.xs }}>{config.satelliteEnabled ? t.plusSub : t.plusSubPhoto}</Muted>}
+        {shownTier === 'plus' && <Muted style={{ textAlign: 'center', marginTop: spacing.xs }}>{config.measureEnabled ? t.plusSub : t.plusSubPhoto}</Muted>}
         {!isPro && trialDaysLeft <= 0 && <Text style={s.over}>{t.paywallTrialOver}</Text>}
         {!isPro && trialDaysLeft > 0 && <Muted style={{ textAlign: 'center' }}>{t.trialActive(trialDaysLeft)}</Muted>}
 
@@ -87,6 +88,9 @@ export default function Paywall() {
               <Text style={s.perkText}>{p}</Text>
             </View>
           ))}
+          {shownTier === 'plus' && config.measureEnabled && (
+            <Muted style={{ fontSize: 12, lineHeight: 17 }}>{t.measureStates(stateList(lang))}</Muted>
+          )}
         </View>
 
         {loadingPlans ? (
