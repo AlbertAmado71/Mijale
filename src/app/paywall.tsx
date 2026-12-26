@@ -1,27 +1,40 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Button, LegalLinks, Muted } from '../components/ui';
+import { Button, LegalLinks, Muted, Segmented } from '../components/ui';
 import { useApp } from '../context/AppContext';
 import { useSubscription, type Plan } from '../context/SubscriptionContext';
+import { config } from '../lib/config';
 import { colors, radius, spacing } from '../lib/theme';
 
 export default function Paywall() {
   const { t, profile } = useApp();
-  const { plans, loadingPlans, purchase, restore, trialDaysLeft, isPro } = useSubscription();
+  const { plan: wanted } = useLocalSearchParams<{ plan?: string }>();
+  const { plans, loadingPlans, purchase, restore, trialDaysLeft, isPro, isPlus } = useSubscription();
   const [selected, setSelected] = useState<Plan | null>(null);
   const [busy, setBusy] = useState(false);
 
-  useEffect(() => {
-    if (!selected && plans.length) setSelected(plans.find((p) => p.period === 'yearly') ?? plans[0]);
-  }, [plans, selected]);
-
   const isContractor = profile?.role === 'contractor';
-  const perks = isContractor
-    ? [t.paywallContractor1, t.paywallContractor2, t.paywallContractor3]
-    : [t.paywallWorker1, t.paywallWorker2, t.paywallWorker3];
+  const hasPlusPlans = plans.some((p) => p.tier === 'plus');
+  const [tier, setTier] = useState<Plan['tier']>(wanted === 'plus' || isPro ? 'plus' : 'pro');
+  const shownTier = hasPlusPlans ? tier : 'pro';
+  const shown = plans.filter((p) => p.tier === shownTier);
+
+  useEffect(() => {
+    if (shown.length && (!selected || selected.tier !== shownTier)) {
+      setSelected(shown.find((p) => p.period === 'yearly') ?? shown[0]);
+    }
+  }, [shown, selected, shownTier]);
+
+  const perks =
+    shownTier === 'plus'
+      ? // Don't sell satellite measurements while they are switched off.
+        [t.plusPerk1, ...(config.satelliteEnabled ? [t.plusPerk2, t.plusPerk3] : []), t.plusPerk4]
+      : isContractor
+        ? [t.paywallContractor1, t.paywallContractor2, t.paywallContractor3]
+        : [t.paywallWorker1, t.paywallWorker2, t.paywallWorker3];
 
   const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
@@ -30,7 +43,7 @@ export default function Paywall() {
     setBusy(true);
     try {
       if (await purchase(selected)) {
-        Alert.alert(t.thanksPro);
+        Alert.alert(selected.tier === 'plus' ? t.thanksPlus : t.thanksPro);
         close();
       }
     } catch (e) {
@@ -46,12 +59,26 @@ export default function Paywall() {
         <Pressable onPress={close} hitSlop={12} style={{ alignSelf: 'flex-end' }}>
           <Ionicons name="close" size={28} color={colors.muted} />
         </Pressable>
-        <View style={s.badge}>
-          <Ionicons name="star" size={32} color="#fff" />
+        <View style={[s.badge, shownTier === 'plus' && s.badgePlus]}>
+          <Ionicons name={shownTier === 'plus' ? 'diamond' : 'star'} size={32} color="#fff" />
         </View>
-        <Text style={s.title}>{t.paywallTitle}</Text>
+        <Text style={s.title}>{shownTier === 'plus' ? t.plusTitle : t.paywallTitle}</Text>
+        {shownTier === 'plus' && <Muted style={{ textAlign: 'center', marginTop: spacing.xs }}>{config.satelliteEnabled ? t.plusSub : t.plusSubPhoto}</Muted>}
         {!isPro && trialDaysLeft <= 0 && <Text style={s.over}>{t.paywallTrialOver}</Text>}
         {!isPro && trialDaysLeft > 0 && <Muted style={{ textAlign: 'center' }}>{t.trialActive(trialDaysLeft)}</Muted>}
+
+        {hasPlusPlans && !isPlus && (
+          <View style={{ marginTop: spacing.lg }}>
+            <Segmented
+              options={[
+                { value: 'pro', label: t.planRegular },
+                { value: 'plus', label: t.plusName },
+              ]}
+              value={tier}
+              onChange={setTier}
+            />
+          </View>
+        )}
 
         <View style={{ marginVertical: spacing.xl }}>
           {perks.map((p) => (
@@ -65,7 +92,7 @@ export default function Paywall() {
         {loadingPlans ? (
           <ActivityIndicator color={colors.primary} />
         ) : (
-          plans.map((p) => {
+          shown.map((p) => {
             const active = selected?.id === p.id;
             return (
               <Pressable key={p.id} onPress={() => setSelected(p)} style={[s.plan, active && s.planActive]}>
@@ -121,6 +148,7 @@ const s = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: spacing.lg,
   },
+  badgePlus: { backgroundColor: '#7C3AED' },
   title: { fontSize: 26, fontWeight: '900', textAlign: 'center', color: colors.text },
   over: { textAlign: 'center', color: colors.danger, fontWeight: '700', marginTop: spacing.sm },
   perk: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginBottom: spacing.md },

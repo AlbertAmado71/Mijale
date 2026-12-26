@@ -6,6 +6,7 @@ import { ExpoSpeechRecognitionModule, useSpeechRecognitionEvent } from 'expo-spe
 import { useRef, useState } from 'react';
 import { ActivityIndicator, Modal, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useApp } from '../context/AppContext';
+import { ensureAiConsent } from '../lib/aiConsent';
 import { backend } from '../lib/backend';
 import { colors, radius, spacing } from '../lib/theme';
 import type { Lang, QuoteDraft } from '../lib/types';
@@ -19,7 +20,7 @@ const CONTEXT_WORDS = ['MiJale', 'tablaroca', 'drywall', 'shingle', 'andamio', '
 const MAX_RESTARTS = 10;
 
 export function VoiceDraft({ from, to, onDraft }: { from: Lang; to: Lang; onDraft: (d: QuoteDraft) => void }) {
-  const { t } = useApp();
+  const { t, userId } = useApp();
   const [open, setOpen] = useState(false);
   const [phase, setPhase] = useState<Phase>('listening');
   const [finals, setFinals] = useState('');
@@ -73,6 +74,7 @@ export function VoiceDraft({ from, to, onDraft }: { from: Lang; to: Lang; onDraf
   });
 
   const begin = async () => {
+    if (!(await ensureAiConsent(userId, t, true))) return;
     setFinals('');
     setInterim('');
     setText('');
