@@ -1,6 +1,6 @@
 # MiJale Privacy Policy / Política de privacidad
 
-_Last updated / Última actualización: December 23, 2026_
+_Last updated / Última actualización: December 25, 2026_
 
 **Owner / Responsable:** Armando M, armandocmata@gmail.com
 
@@ -16,6 +16,7 @@ MiJale helps contractors write translated quotes and post job openings, and help
 - **Subscription status:** whether you have an active subscription, received from Apple or Google through our subscription provider. We do not receive your payment card details.
 - **Microphone:** if you choose to dictate a quote, your phone's speech recognition service (such as Google's or Apple's) turns your voice into text. We don't store the audio. The text is sent to Anthropic to prepare and translate your quote.
 - **Job photos (Contractor Plus):** if you use "Estimate from photos", the photos you take or choose, your optional note, the trade and your city and ZIP code are sent to Anthropic, whose AI looks at them and suggests materials, labor and prices. We don't store the photos; only the estimate you decide to save is kept, as part of your quote.
+- **Your permission for AI:** the app asks before it sends anything to Anthropic for the first time. If you say no, nothing is sent to Anthropic and you can still write quotes by hand. You can change your answer at any time in Profile → Artificial intelligence (AI).
 - **Property addresses (Contractor Plus):** if you use "Measure by satellite", the address you type is sent to Google (Maps and Solar services) to find the property, a satellite photo and roof measurements. We don't store the satellite photo; only the measurements you add to a quote are kept.
 - **Feature usage:** for Contractor Plus we record when you use a photo estimate or a measurement (only the date and type), to apply the monthly fair-use limits.
 
@@ -46,6 +47,7 @@ MiJale les ayuda a los contratistas a hacer cotizaciones traducidas y publicar t
 - **Estado de la suscripción:** si tienes una suscripción activa, información que Apple o Google nos envían a través de nuestro proveedor de suscripciones. No recibimos los datos de tu tarjeta.
 - **Micrófono:** si decides dictar un estimado, el servicio de reconocimiento de voz de tu teléfono (como el de Google o Apple) convierte tu voz en texto. No guardamos el audio. El texto se envía a Anthropic para preparar y traducir tu estimado.
 - **Fotos del trabajo (Contractor Plus):** si usas "Estimado con foto", las fotos que tomas o eliges, tu nota opcional, el oficio y tu ciudad y código postal se envían a Anthropic, cuya inteligencia artificial las revisa y sugiere materiales, mano de obra y precios. No guardamos las fotos; sólo se guarda el estimado que tú decidas guardar, como parte de tu cotización.
+- **Tu permiso para la IA:** la app te pregunta antes de enviar algo a Anthropic por primera vez. Si dices que no, no se envía nada a Anthropic y puedes seguir escribiendo tus estimados a mano. Puedes cambiar tu respuesta cuando quieras en Perfil → Inteligencia artificial (IA).
 - **Direcciones de propiedades (Contractor Plus):** si usas "Medir por satélite", la dirección que escribes se envía a Google (servicios de Maps y Solar) para encontrar la propiedad, una foto satelital y las medidas del techo. No guardamos la foto satelital; sólo se guardan las medidas que agregues a una cotización.
 - **Uso de funciones:** en Contractor Plus registramos cuándo usas un estimado con foto o una medición (sólo la fecha y el tipo), para aplicar los límites de uso justo de cada mes.
 

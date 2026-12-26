@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Alert, Text, View } from 'react-native';
 import { Button, Field, H2, Screen, Segmented, TradePicker } from '../../components/ui';
 import { useApp } from '../../context/AppContext';
+import { ensureAiConsent } from '../../lib/aiConsent';
 import { backend } from '../../lib/backend';
 import { otherLang } from '../../lib/i18n';
 import { currentPlace, geocode } from '../../lib/geo';
@@ -10,7 +11,7 @@ import { colors, spacing } from '../../lib/theme';
 import type { PayType } from '../../lib/types';
 
 export default function NewJob() {
-  const { t, lang, profile } = useApp();
+  const { t, lang, profile, userId } = useApp();
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [trade, setTrade] = useState<string | null>(profile?.trades?.[0] ?? null);
@@ -43,7 +44,8 @@ export default function NewJob() {
     }
     setBusy(true);
     try {
-      // Translate into the other language so every worker can read it.
+      // Translate into the other language so every worker can read it (word list only without AI permission).
+      await ensureAiConsent(userId, t);
       const [titleTr, descTr] = await backend.translate(
         [title.trim(), description.trim()],
         lang,

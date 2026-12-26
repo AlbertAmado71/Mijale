@@ -7,6 +7,7 @@ import { MeasureProperty, type MeasuredLine } from '../../components/MeasureProp
 import { PhotoEstimate } from '../../components/PhotoEstimate';
 import { VoiceDraft } from '../../components/VoiceDraft';
 import { useApp } from '../../context/AppContext';
+import { ensureAiConsent } from '../../lib/aiConsent';
 import { backend } from '../../lib/backend';
 import { config } from '../../lib/config';
 import { money, otherLang } from '../../lib/i18n';
@@ -30,7 +31,7 @@ const sourceKey = (title: string, notes: string, items: LineItem[]) =>
 
 export default function QuoteEditor() {
   const { id } = useLocalSearchParams<{ id?: string }>();
-  const { t, lang, profile } = useApp();
+  const { t, lang, profile, userId } = useApp();
 
   const [customerName, setCustomerName] = useState('');
   const [customerEmail, setCustomerEmail] = useState('');
@@ -82,8 +83,10 @@ export default function QuoteEditor() {
     setItems((xs) => xs.map((x) => (x.id === itemId ? { ...x, ...patch } : x)));
 
   /** Translate title, notes and every line item in one request. Returns the translated items. */
-  const translate = async (): Promise<{ title: string; notes: string; items: LineItem[] } | null> => {
+  const translate = async (tapped = false): Promise<{ title: string; notes: string; items: LineItem[] } | null> => {
     if (!needsTranslation) return { title, notes, items };
+    // Without permission the backend uses the built-in word list (which the contractor can edit) and sends nothing to the AI.
+    await ensureAiConsent(userId, t, tapped);
     setTranslating(true);
     try {
       const texts = [title, notes, ...items.map((i) => i.description)];
@@ -353,7 +356,7 @@ export default function QuoteEditor() {
             </Text>
             <Button
               title={translating ? t.translating : t.translateNow}
-              onPress={() => void translate()}
+              onPress={() => void translate(true)}
               loading={translating}
               variant={stale ? 'primary' : 'secondary'}
               style={{ minHeight: 36, paddingVertical: 6 }}

@@ -4,6 +4,7 @@ import { Alert, Image, Platform, Text, View } from 'react-native';
 import { Button, Card, Chip, Field, H2, LegalLinks, Muted, Screen, Segmented } from '../../components/ui';
 import { useApp } from '../../context/AppContext';
 import { useSubscription } from '../../context/SubscriptionContext';
+import { aiConsent, ensureAiConsent } from '../../lib/aiConsent';
 import { backend, type BlockedUser } from '../../lib/backend';
 import { isDemoMode } from '../../lib/config';
 import { pickLogo, type LogoSource } from '../../lib/logo';
@@ -12,7 +13,7 @@ import { TRADES } from '../../lib/trades';
 import type { Lang } from '../../lib/types';
 
 export default function ProfileTab() {
-  const { t, lang, setLang, profile, updateProfile } = useApp();
+  const { t, lang, setLang, profile, updateProfile, userId } = useApp();
   const { isPro, trialDaysLeft, restore, manage } = useSubscription();
   const [form, setForm] = useState({
     full_name: '',
@@ -30,12 +31,14 @@ export default function ProfileTab() {
   const [blocked, setBlocked] = useState<BlockedUser[]>([]);
   const [logo, setLogo] = useState<string | null>(null);
   const [logoBusy, setLogoBusy] = useState(false);
+  const [aiOn, setAiOn] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
       backend.listBlocked().then(setBlocked).catch(() => setBlocked([]));
       backend.getLogo().then(setLogo).catch(() => setLogo(null));
-    }, []),
+      if (userId) void aiConsent.get(userId).then((c) => setAiOn(c === 'yes'));
+    }, [userId]),
   );
 
   useEffect(() => {
@@ -223,6 +226,24 @@ export default function ProfileTab() {
       )}
 
       <Button title={t.save} onPress={save} loading={busy} />
+      <H2>{t.aiSetting}</H2>
+      <Muted style={{ marginBottom: spacing.md }}>{t.aiSettingHint}</Muted>
+      <Segmented<'on' | 'off'>
+        value={aiOn ? 'on' : 'off'}
+        onChange={async (v) => {
+          if (!userId) return;
+          if (v === 'on') {
+            setAiOn(await ensureAiConsent(userId, t, true));
+          } else {
+            await aiConsent.set(userId, false);
+            setAiOn(false);
+          }
+        }}
+        options={[
+          { value: 'on', label: t.aiOn },
+          { value: 'off', label: t.aiOff },
+        ]}
+      />
       <H2>{t.blockedUsers}</H2>
       {blocked.length === 0 ? (
         <Muted style={{ marginBottom: spacing.md }}>{t.noBlocked}</Muted>

@@ -1,6 +1,7 @@
 import 'react-native-url-polyfill/auto';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { aiConsent } from './aiConsent';
 import { config, isDemoMode } from './config';
 import { demoDraft, demoMeasure, demoPhotoEstimate } from './demoDraft';
 import { glossaryTranslate } from './glossary';
@@ -128,6 +129,8 @@ function createSupabaseBackend(): Backend {
     if (!id) throw new Error('Not signed in');
     return id;
   };
+  /** Last check before anything goes to the AI provider; the screens ask with ensureAiConsent(). */
+  const aiAllowed = async () => (await aiConsent.get(await me())) === 'yes';
 
   const check = <T>(res: { data: T; error: { message: string } | null }): T => {
     if (res.error) throw new Error(res.error.message);
@@ -284,6 +287,7 @@ function createSupabaseBackend(): Backend {
 
     async translate(texts, from, to, kind) {
       if (from === to) return texts;
+      if (!(await aiAllowed())) return texts.map((t) => glossaryTranslate(t, from, to));
       const { data, error } = await sb.functions.invoke('translate', {
         body: { texts, from, to, kind },
       });
@@ -296,6 +300,7 @@ function createSupabaseBackend(): Backend {
       return data.translations as string[];
     },
     async draftQuote(transcript, from, to) {
+      if (!(await aiAllowed())) throw new Error('DRAFT_FAILED');
       const { data, error } = await sb.functions.invoke('draft-quote', { body: { transcript, from, to } });
       if (error || !data?.draft) {
         const ctx = (error as { context?: Response } | null)?.context;
@@ -305,6 +310,7 @@ function createSupabaseBackend(): Backend {
       return data.draft as QuoteDraft;
     },
     async photoEstimate(input) {
+      if (!(await aiAllowed())) throw new Error('PHOTO_FAILED');
       const { data, error } = await sb.functions.invoke('photo-estimate', { body: input });
       if (error || !data?.estimate) throw plusError(error, 'PHOTO_FAILED');
       return data.estimate as PhotoEstimate;

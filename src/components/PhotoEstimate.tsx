@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { ActivityIndicator, Alert, Image, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useApp } from '../context/AppContext';
 import { useSubscription } from '../context/SubscriptionContext';
+import { ensureAiConsent } from '../lib/aiConsent';
 import { backend } from '../lib/backend';
 import { config } from '../lib/config';
 import { money } from '../lib/i18n';
@@ -32,7 +33,7 @@ export function PhotoEstimate({
   location: string;
   onEstimate: (e: Estimate) => void;
 }) {
-  const { t, lang } = useApp();
+  const { t, lang, userId } = useApp();
   const { hasPlus } = useSubscription();
   const [open, setOpen] = useState(false);
   const [photos, setPhotos] = useState<string[]>([]);
@@ -41,11 +42,12 @@ export function PhotoEstimate({
   const [result, setResult] = useState<Estimate | null>(null);
   const [error, setError] = useState('');
 
-  const start = () => {
+  const start = async () => {
     if (!hasPlus) {
       router.push('/paywall?plan=plus');
       return;
     }
+    if (!(await ensureAiConsent(userId, t, true))) return;
     setPhotos([]);
     setNote('');
     setResult(null);
@@ -94,7 +96,7 @@ export function PhotoEstimate({
 
   return (
     <>
-      <PlusCard icon="camera" title={t.photoTitle} sub={t.photoSub} onPress={start} />
+      <PlusCard icon="camera" title={t.photoTitle} sub={t.photoSub} onPress={() => void start()} />
       <Modal visible={open} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setOpen(false)} transparent={Platform.OS === 'web'}>
         <View style={s.sheet}>
           <View style={s.head}>

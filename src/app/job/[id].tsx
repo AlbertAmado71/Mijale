@@ -7,6 +7,7 @@ import { SafetyLinks, useSafetyActions } from '../../components/Safety';
 import { Button, Card, Field, H2, Muted, Screen } from '../../components/ui';
 import { useApp } from '../../context/AppContext';
 import { useSubscription } from '../../context/SubscriptionContext';
+import { ensureAiConsent } from '../../lib/aiConsent';
 import { backend } from '../../lib/backend';
 import { money, otherLang } from '../../lib/i18n';
 import { colors, spacing } from '../../lib/theme';
@@ -68,6 +69,7 @@ export default function JobDetail() {
     try {
       const msg = message.trim();
       // Translate the worker's message into the language the job was posted in.
+      if (msg && lang !== job.source_lang) await ensureAiConsent(userId, t);
       const [msgTr] = msg && lang !== job.source_lang
         ? await backend.translate([msg], lang, job.source_lang, 'message')
         : [''];
