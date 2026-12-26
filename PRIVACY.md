@@ -28,7 +28,7 @@ MiJale helps contractors write translated quotes and post job openings, and help
 
 **Service providers:** Supabase (hosting and database), Anthropic (automatic translation, dictated quotes and photo estimates; the text and photos are sent for processing), Google (address lookup, satellite photos and roof measurements; the address is sent), RevenueCat (subscription management), and Apple and Google (payments).
 
-**Keeping and deleting your data:** we keep your data while your account exists. You can delete your account at any time in the app (Profile → Delete my account). This permanently erases your profile, quotes, job postings and applications. To cancel a subscription, use your App Store or Google Play account settings.
+**Keeping and deleting your data:** we keep your data while your account exists. You can delete your account at any time in the app (Profile → Delete my account). This permanently erases your profile, quotes, job postings and applications. To cancel a subscription, use your App Store or Google Play account settings. You can also request deletion without the app by emailing armandocmata@gmail.com.
 
 **Children:** MiJale is not intended for children under 13.
 
@@ -58,7 +58,7 @@ MiJale les ayuda a los contratistas a hacer cotizaciones traducidas y publicar t
 
 **Proveedores:** Supabase (servidores y base de datos), Anthropic (traducción automática, estimados dictados y estimados con foto; el texto y las fotos se envían para procesarlos), Google (búsqueda de direcciones, fotos satelitales y medidas de techos; se envía la dirección), RevenueCat (suscripciones), y Apple y Google (pagos).
 
-**Conservación y eliminación:** guardamos tus datos mientras exista tu cuenta. Puedes eliminar tu cuenta cuando quieras desde la app (Perfil → Eliminar mi cuenta). Esto borra para siempre tu perfil, cotizaciones, trabajos publicados y solicitudes. Para cancelar una suscripción, usa la configuración de tu cuenta de App Store o Google Play.
+**Conservación y eliminación:** guardamos tus datos mientras exista tu cuenta. Puedes eliminar tu cuenta cuando quieras desde la app (Perfil → Eliminar mi cuenta). Esto borra para siempre tu perfil, cotizaciones, trabajos publicados y solicitudes. Para cancelar una suscripción, usa la configuración de tu cuenta de App Store o Google Play. También puedes pedir la eliminación sin usar la app, escribiendo a armandocmata@gmail.com.
 
 **Menores:** MiJale no está dirigida a menores de 13 años.
 
